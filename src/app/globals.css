@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9fc;
+  --foreground: #25232a;
+  --surface: #fcfbfd;
+  --charcoal: #25232a;
+  --muted: #696672;
+  --border: #e8e4ed;
+  --brand-plum: #48235c;
+  --brand-primary: #6d28d9;
+  --brand-primary-dark: #5520a8;
+  --lavender: #f1ecfb;
+  --brand-lilac: #c4b5fd;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--brand-lilac);
+  color: var(--brand-plum);
+}
