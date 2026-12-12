@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/brand/Logo";
 
 const navigation = [
-  { label: "Find Tutors", href: "#find-tutors" },
-  { label: "Explore Tuitions", href: "#explore" },
+  { label: "Browse Tuitions", href: "/tuitions" },
+  { label: "Pricing", href: "/pricing" },
   { label: "How it works", href: "#how-it-works" },
 ];
 
@@ -23,21 +24,21 @@ export function Navbar() {
 
         <div className="hidden items-center gap-8 lg:flex">
           {navigation.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               className="text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--brand-primary)]"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href="#login" variant="ghost" size="sm">
+          <Button href="/sign-in" variant="ghost" size="sm">
             Sign in
           </Button>
-          <Button href="#get-started" size="sm">
+          <Button href="/become-tutor" size="sm">
             Get started
           </Button>
         </div>
@@ -67,20 +68,20 @@ export function Navbar() {
         >
           <div className="mx-auto flex max-w-[1200px] flex-col">
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 className="border-b border-[var(--border)] py-4 text-sm font-semibold text-[var(--charcoal)]"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <Button href="#login" variant="secondary" size="md" onClick={() => setOpen(false)}>
+              <Button href="/sign-in" variant="secondary" size="md" onClick={() => setOpen(false)}>
                 Sign in
               </Button>
-              <Button href="#get-started" size="md" onClick={() => setOpen(false)}>
+              <Button href="/become-tutor" size="md" onClick={() => setOpen(false)}>
                 Get started
               </Button>
             </div>
