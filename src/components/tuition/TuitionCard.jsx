@@ -1,15 +1,9 @@
 import Link from "next/link";
 
 export function TuitionCard({ tuition }) {
-  const details = [
-    tuition.classLevel,
-    tuition.mode,
-    tuition.location || null,
-  ].filter(Boolean);
-
   return (
-    <article className="group flex min-h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-white transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-lilac)] hover:shadow-card">
-      <div className="relative h-44 overflow-hidden bg-[var(--lavender)]">
+    <article className="group flex min-h-[430px] flex-col overflow-hidden rounded-card border border-[var(--border)] bg-white transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-lilac)] hover:shadow-card">
+      <div className="relative h-40 shrink-0 overflow-hidden bg-[var(--lavender)]">
         <div className="absolute -right-10 -top-10 size-36 rounded-full border-[18px] border-white/55" />
         <div className="absolute bottom-5 left-5">
           <span className="inline-flex rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[var(--brand-plum)] shadow-sm">
@@ -22,28 +16,41 @@ export function TuitionCard({ tuition }) {
         <h3 className="line-clamp-2 text-card-title tracking-[-0.02em] text-[var(--charcoal)]">
           {tuition.title}
         </h3>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          {details.join(" • ") || "Learning opportunity"}
-        </p>
+        <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
+          <div className="flex gap-1">
+            <dt className="font-semibold">Class</dt>
+            <dd>{tuition.classLevel || "Not specified"}</dd>
+          </div>
+          <div className="flex gap-1">
+            <dt className="font-semibold">Mode</dt>
+            <dd>{tuition.mode || "Not specified"}</dd>
+          </div>
+        </dl>
         <p className="mt-4 line-clamp-2 text-sm leading-6 text-[var(--muted)]">
           {tuition.description}
         </p>
 
-        <div className="mt-auto flex items-end justify-between gap-4 border-t border-[var(--border)] pt-5">
-          <div>
-            <p className="text-xs text-[var(--muted)]">Monthly fee</p>
-            <p className="mt-1 font-bold text-[var(--charcoal)]">
-              {typeof tuition.monthlyFee === "number"
-                ? `$${tuition.monthlyFee}`
-                : "Not listed"}
-            </p>
+        <div className="mt-auto border-t border-[var(--border)] pt-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs text-[var(--muted)]">Monthly fee</p>
+              <p className="mt-1 font-bold text-[var(--charcoal)]">
+                {typeof tuition.monthlyFee === "number"
+                  ? `$${tuition.monthlyFee}`
+                  : "Not listed"}
+              </p>
+            </div>
+            <Link
+              href={`/tuitions/${tuition.id}`}
+              className="shrink-0 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-bold text-[var(--brand-primary)] transition hover:border-[var(--brand-lilac)] hover:bg-[var(--lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+            >
+              View details
+            </Link>
           </div>
-          <Link
-            href={`/tuitions/${tuition.id}`}
-            className="rounded-full border border-[var(--border)] px-4 py-2 text-sm font-bold text-[var(--brand-primary)] transition hover:border-[var(--brand-lilac)] hover:bg-[var(--lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
-          >
-            View details
-          </Link>
+          <p className="mt-3 truncate text-sm text-[var(--muted)]" title={tuition.tutorName || "Tutor not listed"}>
+            <span className="font-semibold text-[var(--charcoal)]">Tutor: </span>
+            {tuition.tutorName || "Not listed"}
+          </p>
         </div>
       </div>
     </article>

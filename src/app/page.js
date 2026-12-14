@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const subjects = [
   {
-    name: "Mathematics",
+    name: "Math",
     code: "MATH",
     description: "Build confidence through structured problem-solving.",
   },
@@ -28,18 +28,53 @@ const subjects = [
 const steps = [
   {
     number: "01",
-    title: "Share your goal",
-    description: "Tell us the subject, level, mode, or career direction you want to pursue.",
+    title: "Students: Find a match",
+    description: "Browse approved tuition posts by subject, class level, and learning mode.",
   },
   {
     number: "02",
-    title: "Explore the match",
-    description: "Review relevant tuition opportunities and the guidance they offer.",
+    title: "Students: Apply with clarity",
+    description: "Review the tutor, fee, and details before applying through the upcoming student account flow.",
   },
   {
     number: "03",
-    title: "Start learning",
-    description: "Connect with the right person and turn a clear plan into steady progress.",
+    title: "Tutors: Post an opportunity",
+    description: "Tutor posting is planned as a short submission followed by review; approved posts appear in the marketplace.",
+  },
+];
+
+const planGroups = [
+  {
+    audience: "For Students",
+    cta: "Explore student plans",
+    plans: [
+      {
+        name: "Free",
+        price: "$0",
+        description: "Browse approved public tuition listings.",
+      },
+      {
+        name: "Pro",
+        price: "$10",
+        description: "Student Pro benefits are being prepared.",
+      },
+    ],
+  },
+  {
+    audience: "For Tutors",
+    cta: "Explore tutor plans",
+    plans: [
+      {
+        name: "Free",
+        price: "$0",
+        description: "Create up to 2 tuition posts.",
+      },
+      {
+        name: "Pro",
+        price: "$15",
+        description: "Create tuition posts without the free-plan limit.",
+      },
+    ],
   },
 ];
 
@@ -117,10 +152,10 @@ export default function Home() {
         <div className="container-shell">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-              How it works
+              A simple path forward
             </p>
             <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
-              From a learning need to a practical plan
+              How MentorLagbe works
             </h2>
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -178,59 +213,77 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="pricing-preview" className="border-y border-[var(--border)] bg-[var(--surface)] py-section sm:py-section-lg">
+        <div className="container-shell">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
+              Simple plan preview
+            </p>
+            <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
+              Plans for learners and tutors
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {planGroups.map((group) => (
+              <article key={group.audience} className="rounded-panel border border-[var(--border)] bg-white p-5 sm:p-6">
+                <h3 className="text-card-title text-[var(--charcoal)]">{group.audience}</h3>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {group.plans.map((plan) => (
+                    <div key={plan.name} className="rounded-card bg-[var(--lavender)] p-5">
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
+                        {plan.name}
+                      </p>
+                      <p className="mt-2 text-3xl font-bold tracking-[-0.04em] text-[var(--charcoal)]">
+                        {plan.price}
+                      </p>
+                      <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+                        {plan.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5">
+                  <Button href="/pricing" variant="secondary" size="sm">
+                    {group.cta}
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm leading-6 text-[var(--muted)]">
+            Pricing is an informational preview. Payments and plan activation are not connected yet.
+          </p>
+        </div>
+      </section>
+
       <section className="bg-white py-section sm:py-section-lg">
         <div className="container-shell">
           <div className="grid gap-8 rounded-panel border border-[var(--border)] bg-[var(--lavender)] p-6 sm:p-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-                The MentorLagbe approach
+                Built around trust
               </p>
               <h2 className="mt-4 max-w-xl text-section-title text-[var(--charcoal)]">
-                Meaningful matches, clear communication, steady progress
+                Useful details, clear expectations
               </h2>
+              <p className="mt-4 max-w-xl leading-7 text-[var(--muted)]">
+                We focus on practical tuition information and avoid unverified counts or testimonials.
+              </p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            <ul className="grid gap-3">
               {[
-                "Relevant learning goals",
-                "Transparent tuition details",
-                "Separate paths for tutors and mentors",
+                "Public listings show approved, active opportunities",
+                "Review the subject, class level, mode, fee, and tutor",
+                "No unverified platform statistics or testimonials",
               ].map((item) => (
-                <div key={item} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-4 text-sm font-bold text-[var(--charcoal)]">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--brand-primary)] text-xs text-white">✓</span>
+                <li key={item} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-4 text-sm font-semibold text-[var(--charcoal)]">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--brand-primary)] text-xs text-white" aria-hidden="true">
+                    ✓
+                  </span>
                   {item}
-                </div>
+                </li>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="pricing-preview" className="border-y border-[var(--border)] bg-[var(--surface)] py-section sm:py-section-lg">
-        <div className="container-shell">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-              Pro plans
-            </p>
-            <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
-              Choose more room to grow
-            </h2>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
-            {[
-              { name: "Student Pro", price: "$10", description: "A flexible plan designed for learners seeking deeper support." },
-              { name: "Tutor Pro", price: "$15", description: "A focused plan designed for tutors building their presence." },
-            ].map((plan) => (
-              <article key={plan.name} className="rounded-panel border border-[var(--border)] bg-white p-6 sm:p-8">
-                <p className="text-sm font-bold text-[var(--brand-primary)]">{plan.name}</p>
-                <p className="mt-5 text-4xl font-bold tracking-[-0.04em] text-[var(--charcoal)]">{plan.price}</p>
-                <p className="mt-5 leading-7 text-[var(--muted)]">{plan.description}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Button href="/pricing" variant="secondary" size="lg">
-              View full pricing
-            </Button>
+            </ul>
           </div>
         </div>
       </section>

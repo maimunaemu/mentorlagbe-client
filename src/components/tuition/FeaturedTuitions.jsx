@@ -9,9 +9,9 @@ function TuitionSkeleton() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="h-[390px] animate-pulse rounded-card border border-[var(--border)] bg-white"
+          className="h-[430px] animate-pulse rounded-card border border-[var(--border)] bg-white"
         >
-          <div className="h-44 rounded-t-[24px] bg-[var(--lavender)]" />
+          <div className="h-40 rounded-t-[24px] bg-[var(--lavender)]" />
           <div className="m-5 h-5 w-3/4 rounded bg-[var(--lavender)]" />
           <div className="mx-5 h-3 w-1/2 rounded bg-[var(--lavender)]" />
         </div>

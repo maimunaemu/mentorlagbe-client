@@ -6,9 +6,10 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/brand/Logo";
 
 const navigation = [
+  { label: "Home", href: "/" },
   { label: "Browse Tuitions", href: "/tuitions" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "How it works", href: "/#how-it-works" },
+  { label: "Pricing / Pro Plans", href: "/pricing" },
+  { label: "How It Works / About", href: "/#how-it-works" },
 ];
 
 export function Navbar() {
@@ -18,16 +19,16 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/70 bg-[rgba(250,249,252,0.88)] backdrop-blur-xl">
       <nav
         aria-label="Primary navigation"
-        className="container-shell flex h-20 items-center justify-between"
+        className="container-shell grid h-18 grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[auto_1fr_auto]"
       >
         <Logo />
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden min-w-0 items-center justify-center gap-4 lg:flex xl:gap-6">
           {navigation.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--brand-primary)]"
+              className="whitespace-nowrap text-sm font-medium text-[var(--muted)] transition hover:text-[var(--brand-primary)]"
             >
               {item.label}
             </Link>
@@ -35,17 +36,17 @@ export function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href="/sign-in" variant="ghost" size="sm">
-            Sign in
+          <Button href="/sign-in" variant="secondary" size="sm">
+            Sign In
           </Button>
-          <Button href="/become-tutor" size="sm">
-            Get started
+          <Button href="/sign-up" size="sm">
+            Sign Up
           </Button>
         </div>
 
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-full border border-[var(--border)] bg-white text-[var(--charcoal)] lg:hidden"
+          className="grid size-11 place-items-center rounded-full border border-[var(--border)] bg-white text-[var(--charcoal)] transition hover:bg-[var(--lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Close navigation" : "Open navigation"}
@@ -79,10 +80,10 @@ export function Navbar() {
             ))}
             <div className="mt-5 grid grid-cols-2 gap-3">
               <Button href="/sign-in" variant="secondary" size="md" onClick={() => setOpen(false)}>
-                Sign in
+                Sign In
               </Button>
-              <Button href="/become-tutor" size="md" onClick={() => setOpen(false)}>
-                Get started
+              <Button href="/sign-up" size="md" onClick={() => setOpen(false)}>
+                Sign Up
               </Button>
             </div>
           </div>
