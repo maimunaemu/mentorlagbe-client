@@ -12,6 +12,21 @@
   --brand-primary-dark: #5520a8;
   --lavender: #f1ecfb;
   --brand-lilac: #c4b5fd;
+  --content-width: 75rem;
+  --page-gutter: 1.25rem;
+  --page-gutter-wide: 2rem;
+  --section-space: 5rem;
+  --section-space-lg: 6rem;
+  --page-space: 4rem;
+  --page-space-lg: 5rem;
+  --card-radius: 1.5rem;
+  --panel-radius: 1.75rem;
+  --control-radius: 1rem;
+  --card-shadow: 0 12px 32px rgba(72, 35, 92, 0.08);
+  --brand-shadow: 0 10px 24px rgba(109, 40, 217, 0.18);
+  --button-height-sm: 2.5rem;
+  --button-height-md: 3rem;
+  --button-height-lg: 3.5rem;
 }
 
 @theme inline {
@@ -19,6 +34,36 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --text-display: clamp(2.5rem, 4vw + 1rem, 3.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 700;
+  --text-page-title: clamp(2rem, 3vw + 1rem, 2.625rem);
+  --text-page-title--line-height: 1.15;
+  --text-page-title--letter-spacing: -0.035em;
+  --text-page-title--font-weight: 700;
+  --text-section-title: clamp(1.75rem, 2.2vw + 0.9rem, 2.25rem);
+  --text-section-title--line-height: 1.2;
+  --text-section-title--letter-spacing: -0.03em;
+  --text-section-title--font-weight: 700;
+  --text-card-title: 1.125rem;
+  --text-card-title--line-height: 1.5;
+  --text-card-title--font-weight: 650;
+  --text-button: 0.875rem;
+  --text-button-lg: 0.9375rem;
+  --spacing-section: var(--section-space);
+  --spacing-section-lg: var(--section-space-lg);
+  --spacing-page: var(--page-space);
+  --spacing-page-lg: var(--page-space-lg);
+  --spacing-button-sm: var(--button-height-sm);
+  --spacing-button-md: var(--button-height-md);
+  --spacing-button-lg: var(--button-height-lg);
+  --container-content: var(--content-width);
+  --radius-card: var(--card-radius);
+  --radius-panel: var(--panel-radius);
+  --radius-control: var(--control-radius);
+  --shadow-card: var(--card-shadow);
+  --shadow-brand: var(--brand-shadow);
 }
 
 * {
@@ -27,6 +72,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -34,7 +80,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
+}
+
+.container-shell {
+  width: min(calc(100% - var(--page-gutter) * 2), var(--content-width));
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .container-shell {
+    width: min(calc(100% - var(--page-gutter-wide) * 2), var(--content-width));
+  }
 }
 
 button,

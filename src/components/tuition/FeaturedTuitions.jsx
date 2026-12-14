@@ -9,7 +9,7 @@ function TuitionSkeleton() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="h-[390px] animate-pulse rounded-[24px] border border-[var(--border)] bg-white"
+          className="h-[390px] animate-pulse rounded-card border border-[var(--border)] bg-white"
         >
           <div className="h-44 rounded-t-[24px] bg-[var(--lavender)]" />
           <div className="m-5 h-5 w-3/4 rounded bg-[var(--lavender)]" />
@@ -25,8 +25,8 @@ async function TuitionList() {
 
   if (result.status === "error") {
     return (
-      <div className="rounded-[28px] border border-[var(--border)] bg-white px-6 py-12 text-center">
-        <p className="text-lg font-bold text-[var(--charcoal)]">
+      <div className="rounded-panel border border-[var(--border)] bg-white px-6 py-12 text-center">
+        <p className="text-base font-semibold text-[var(--charcoal)]">
           Tuition listings are temporarily unavailable
         </p>
         <p className="mx-auto mt-3 max-w-lg leading-7 text-[var(--muted)]">
@@ -38,8 +38,8 @@ async function TuitionList() {
 
   if (result.tuitions.length === 0) {
     return (
-      <div className="rounded-[28px] border border-[var(--border)] bg-white px-6 py-12 text-center">
-        <p className="text-lg font-bold text-[var(--charcoal)]">
+      <div className="rounded-panel border border-[var(--border)] bg-white px-6 py-12 text-center">
+        <p className="text-base font-semibold text-[var(--charcoal)]">
           New tuition opportunities are being prepared
         </p>
         <p className="mx-auto mt-3 max-w-lg leading-7 text-[var(--muted)]">
@@ -60,14 +60,14 @@ async function TuitionList() {
 
 export function FeaturedTuitions() {
   return (
-    <section id="featured-tuitions" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <section id="featured-tuitions" className="bg-white py-section sm:py-section-lg">
+      <div className="container-shell">
         <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
               Fresh opportunities
             </p>
-            <h2 className="mt-4 text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)] sm:text-5xl">
+            <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
               Featured tuitions
             </h2>
           </div>

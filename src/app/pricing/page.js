@@ -6,11 +6,11 @@ export const metadata = {
 
 export default function PricingPage() {
   return (
-    <main className="bg-[var(--surface)] py-16 sm:py-20">
-      <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+    <main className="bg-[var(--surface)] py-page sm:py-page-lg">
+      <div className="container-shell max-w-[1000px]">
         <div className="text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">Pricing</p>
-          <h1 className="mt-4 text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)] sm:text-5xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">Pricing</p>
+          <h1 className="mt-4 text-page-title text-[var(--charcoal)]">
             Flexible plans for learning and teaching
           </h1>
         </div>
@@ -19,9 +19,9 @@ export default function PricingPage() {
             { name: "Student Pro", price: "$10", description: "Focused tools and support for learners." },
             { name: "Tutor Pro", price: "$15", description: "A stronger presence for tutors building opportunities." },
           ].map((plan) => (
-            <article key={plan.name} className="rounded-[28px] border border-[var(--border)] bg-white p-8">
+            <article key={plan.name} className="rounded-panel border border-[var(--border)] bg-white p-8">
               <p className="text-sm font-bold text-[var(--brand-primary)]">{plan.name}</p>
-              <p className="mt-5 text-5xl font-bold tracking-[-0.05em] text-[var(--charcoal)]">{plan.price}</p>
+              <p className="mt-5 text-4xl font-bold tracking-[-0.04em] text-[var(--charcoal)]">{plan.price}</p>
               <p className="mt-5 leading-7 text-[var(--muted)]">{plan.description}</p>
             </article>
           ))}

@@ -9,18 +9,18 @@ async function TuitionDetails({ params }) {
   if (!tuition) notFound();
 
   return (
-    <main className="bg-[var(--surface)] py-16 sm:py-20">
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <article className="overflow-hidden rounded-[32px] border border-[var(--border)] bg-white">
+    <main className="bg-[var(--surface)] py-page sm:py-page-lg">
+      <div className="container-shell max-w-4xl">
+        <article className="overflow-hidden rounded-panel border border-[var(--border)] bg-white">
           <div className="h-56 bg-[var(--lavender)]" />
           <div className="p-6 sm:p-10">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--brand-primary)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
               {tuition.subject}
             </p>
-            <h1 className="mt-4 text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)]">
+            <h1 className="mt-4 text-page-title text-[var(--charcoal)]">
               {tuition.title}
             </h1>
-            <p className="mt-5 leading-8 text-[var(--muted)]">{tuition.description}</p>
+            <p className="mt-5 text-base leading-7 text-[var(--muted)]">{tuition.description}</p>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               {[
                 ["Level", tuition.classLevel],
@@ -50,9 +50,9 @@ export default function TuitionDetailsPage({ params }) {
   return (
     <Suspense
       fallback={
-        <main className="bg-[var(--surface)] py-16 sm:py-20">
-          <div className="mx-auto max-w-4xl px-5 sm:px-8">
-            <div className="h-[620px] animate-pulse rounded-[32px] border border-[var(--border)] bg-white" />
+        <main className="bg-[var(--surface)] py-page sm:py-page-lg">
+          <div className="container-shell max-w-4xl">
+            <div className="h-[620px] animate-pulse rounded-panel border border-[var(--border)] bg-white" />
           </div>
         </main>
       }

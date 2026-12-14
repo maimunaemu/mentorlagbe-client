@@ -47,17 +47,17 @@ export default function Home() {
   return (
     <main>
       <section className="overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
-        <div className="mx-auto grid min-h-[680px] max-w-[1200px] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+        <div className="container-shell grid items-center gap-12 py-16 lg:min-h-[640px] lg:grid-cols-[1.05fr_.95fr] lg:py-20">
           <div className="relative z-10 max-w-2xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--brand-lilac)] bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-plum)]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--brand-lilac)] bg-white px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-plum)]">
               <span className="size-2 rounded-full bg-[var(--brand-primary)]" />
               Smart tuition and mentorship
             </div>
-            <h1 className="text-[clamp(3.25rem,7vw,5.8rem)] font-bold leading-[0.96] tracking-[-0.065em] text-[var(--charcoal)]">
+            <h1 className="text-display text-[var(--charcoal)]">
               Find guidance.
               <span className="block text-[var(--brand-primary)]">Build confidence.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
+            <p className="mt-7 max-w-xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
               MentorLagbe connects learners with tutors and mentors for focused private tuition and purposeful growth.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -72,14 +72,14 @@ export default function Home() {
 
           <div className="relative mx-auto w-full max-w-[480px]" aria-label="MentorLagbe learning journey">
             <div className="absolute -inset-8 rounded-full bg-[var(--lavender)]/70 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[32px] border border-white bg-white p-5 shadow-[0_28px_80px_rgba(72,35,92,0.14)] sm:p-7">
-              <div className="rounded-[24px] bg-[var(--brand-plum)] p-6 text-white">
+            <div className="relative overflow-hidden rounded-panel border border-white bg-white p-5 shadow-card sm:p-7">
+              <div className="rounded-card bg-[var(--brand-plum)] p-6 text-white">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-lilac)]">
                   Your learning space
                 </p>
                 <div className="mt-8 flex items-center justify-between gap-5">
                   <div>
-                    <p className="text-2xl font-bold">A clearer next step</p>
+                    <p className="text-xl font-semibold">A clearer next step</p>
                     <p className="mt-2 text-sm text-white/70">Goals, sessions, and guidance</p>
                   </div>
                   <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white text-[var(--brand-plum)]">
@@ -113,13 +113,13 @@ export default function Home() {
 
       <FeaturedTuitions />
 
-      <section id="how-it-works" className="border-y border-[var(--border)] bg-[var(--lavender)] py-20 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <section id="how-it-works" className="border-y border-[var(--border)] bg-[var(--lavender)] py-section sm:py-section-lg">
+        <div className="container-shell">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
               How it works
             </p>
-            <h2 className="mt-4 text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)] sm:text-5xl">
+            <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
               From a learning need to a practical plan
             </h2>
           </div>
@@ -127,7 +127,7 @@ export default function Home() {
             {steps.map((step) => (
               <article
                 key={step.number}
-                className="relative min-h-72 rounded-[28px] border border-white/80 bg-white p-6 sm:p-8"
+                className="relative min-h-72 rounded-panel border border-white/80 bg-white p-6 sm:p-8"
               >
                 <span className="font-mono text-sm font-bold text-[var(--brand-primary)]">
                   {step.number}
@@ -137,7 +137,7 @@ export default function Home() {
                     <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <h3 className="mt-20 text-xl font-bold text-[var(--charcoal)]">{step.title}</h3>
+                <h3 className="mt-20 text-card-title text-[var(--charcoal)]">{step.title}</h3>
                 <p className="mt-3 leading-7 text-[var(--muted)]">{step.description}</p>
               </article>
             ))}
@@ -145,14 +145,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="popular-subjects" className="bg-[var(--surface)] py-20 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <section id="popular-subjects" className="bg-[var(--surface)] py-section sm:py-section-lg">
+        <div className="container-shell">
           <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
                 Popular subjects
               </p>
-              <h2 className="mt-4 text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)] sm:text-5xl">
+              <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
                 Start with what matters to you
               </h2>
             </div>
@@ -165,12 +165,12 @@ export default function Home() {
               <Link
                 key={subject.name}
                 href={`/tuitions?subject=${encodeURIComponent(subject.name)}`}
-                className="group min-h-64 rounded-[24px] border border-[var(--border)] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-lilac)] hover:shadow-[0_18px_50px_rgba(72,35,92,0.08)]"
+                className="group min-h-64 rounded-card border border-[var(--border)] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-lilac)] hover:shadow-card"
               >
                 <div className="grid size-14 place-items-center rounded-2xl bg-[var(--lavender)] font-mono text-xs font-bold tracking-[0.08em] text-[var(--brand-primary)] transition group-hover:bg-[var(--brand-primary)] group-hover:text-white">
                   {subject.code}
                 </div>
-                <h3 className="mt-12 text-xl font-bold text-[var(--charcoal)]">{subject.name}</h3>
+                <h3 className="mt-12 text-card-title text-[var(--charcoal)]">{subject.name}</h3>
                 <p className="mt-3 leading-7 text-[var(--muted)]">{subject.description}</p>
               </Link>
             ))}
@@ -178,14 +178,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="grid gap-8 rounded-[32px] border border-[var(--border)] bg-[var(--lavender)] p-6 sm:p-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
+      <section className="bg-white py-section sm:py-section-lg">
+        <div className="container-shell">
+          <div className="grid gap-8 rounded-panel border border-[var(--border)] bg-[var(--lavender)] p-6 sm:p-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
                 The MentorLagbe approach
               </p>
-              <h2 className="mt-4 max-w-xl text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)]">
+              <h2 className="mt-4 max-w-xl text-section-title text-[var(--charcoal)]">
                 Meaningful matches, clear communication, steady progress
               </h2>
             </div>
@@ -205,13 +205,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="pricing-preview" className="border-y border-[var(--border)] bg-[var(--surface)] py-20 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <section id="pricing-preview" className="border-y border-[var(--border)] bg-[var(--surface)] py-section sm:py-section-lg">
+        <div className="container-shell">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
               Pro plans
             </p>
-            <h2 className="mt-4 text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)] sm:text-5xl">
+            <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
               Choose more room to grow
             </h2>
           </div>
@@ -220,9 +220,9 @@ export default function Home() {
               { name: "Student Pro", price: "$10", description: "A flexible plan designed for learners seeking deeper support." },
               { name: "Tutor Pro", price: "$15", description: "A focused plan designed for tutors building their presence." },
             ].map((plan) => (
-              <article key={plan.name} className="rounded-[28px] border border-[var(--border)] bg-white p-6 sm:p-8">
+              <article key={plan.name} className="rounded-panel border border-[var(--border)] bg-white p-6 sm:p-8">
                 <p className="text-sm font-bold text-[var(--brand-primary)]">{plan.name}</p>
-                <p className="mt-5 text-5xl font-bold tracking-[-0.05em] text-[var(--charcoal)]">{plan.price}</p>
+                <p className="mt-5 text-4xl font-bold tracking-[-0.04em] text-[var(--charcoal)]">{plan.price}</p>
                 <p className="mt-5 leading-7 text-[var(--muted)]">{plan.description}</p>
               </article>
             ))}

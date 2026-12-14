@@ -8,7 +8,7 @@ import { Logo } from "@/components/brand/Logo";
 const navigation = [
   { label: "Browse Tuitions", href: "/tuitions" },
   { label: "Pricing", href: "/pricing" },
-  { label: "How it works", href: "#how-it-works" },
+  { label: "How it works", href: "/#how-it-works" },
 ];
 
 export function Navbar() {
@@ -18,7 +18,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/70 bg-[rgba(250,249,252,0.88)] backdrop-blur-xl">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-5 sm:px-8"
+        className="container-shell flex h-20 items-center justify-between"
       >
         <Logo />
 
@@ -64,9 +64,9 @@ export function Navbar() {
       {open && (
         <div
           id="mobile-navigation"
-          className="border-t border-[var(--border)] bg-white px-5 pb-6 pt-3 lg:hidden"
+          className="border-t border-[var(--border)] bg-white px-5 pb-6 pt-3 sm:px-8 lg:hidden"
         >
-          <div className="mx-auto flex max-w-[1200px] flex-col">
+          <div className="mx-auto flex w-full max-w-[var(--content-width)] flex-col">
             {navigation.map((item) => (
               <Link
                 key={item.label}

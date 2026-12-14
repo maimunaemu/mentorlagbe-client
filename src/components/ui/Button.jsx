@@ -2,16 +2,16 @@ import Link from "next/link";
 
 const variants = {
   primary:
-    "bg-[var(--brand-primary)] text-white shadow-[0_10px_24px_rgba(109,40,217,0.18)] hover:bg-[var(--brand-primary-dark)]",
+    "bg-[var(--brand-primary)] text-white shadow-brand hover:bg-[var(--brand-primary-dark)]",
   secondary:
     "border border-[var(--border)] bg-white text-[var(--charcoal)] hover:border-[var(--brand-lilac)] hover:bg-[var(--lavender)]",
   ghost: "text-[var(--charcoal)] hover:bg-[var(--lavender)]",
 };
 
 const sizes = {
-  sm: "h-10 px-4 text-sm",
-  md: "h-12 px-5 text-sm",
-  lg: "h-14 px-6 text-base",
+  sm: "h-button-sm px-4 text-button",
+  md: "h-button-md px-5 text-button",
+  lg: "h-button-lg px-6 text-button-lg",
 };
 
 export function Button({

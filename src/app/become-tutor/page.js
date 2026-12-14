@@ -4,10 +4,10 @@ export const metadata = { title: "Become a Tutor" };
 
 export default function BecomeTutorPage() {
   return (
-    <main className="bg-[var(--surface)] py-16 sm:py-20">
-      <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
-        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-primary)]">Tutor onboarding</p>
-        <h1 className="mt-4 text-4xl font-bold tracking-[-0.045em] text-[var(--charcoal)] sm:text-5xl">
+    <main className="bg-[var(--surface)] py-page sm:py-page-lg">
+      <div className="container-shell max-w-3xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">Tutor onboarding</p>
+        <h1 className="mt-4 text-page-title text-[var(--charcoal)]">
           Tutor registration is coming soon
         </h1>
         <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--muted)]">

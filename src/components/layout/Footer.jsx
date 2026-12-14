@@ -23,7 +23,7 @@ const footerGroups = [
 export function Footer() {
   return (
     <footer className="border-t border-[var(--border)] bg-white">
-      <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-16">
+      <div className="container-shell py-12 lg:py-16">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr]">
           <div className="max-w-sm">
             <Logo />

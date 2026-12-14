@@ -8,7 +8,7 @@ export function TuitionCard({ tuition }) {
   ].filter(Boolean);
 
   return (
-    <article className="group flex min-h-full flex-col overflow-hidden rounded-[24px] border border-[var(--border)] bg-white transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-lilac)] hover:shadow-[0_18px_50px_rgba(72,35,92,0.10)]">
+    <article className="group flex min-h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-white transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-lilac)] hover:shadow-card">
       <div className="relative h-44 overflow-hidden bg-[var(--lavender)]">
         <div className="absolute -right-10 -top-10 size-36 rounded-full border-[18px] border-white/55" />
         <div className="absolute bottom-5 left-5">
@@ -19,7 +19,7 @@ export function TuitionCard({ tuition }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="line-clamp-2 text-lg font-bold leading-7 tracking-[-0.02em] text-[var(--charcoal)]">
+        <h3 className="line-clamp-2 text-card-title tracking-[-0.02em] text-[var(--charcoal)]">
           {tuition.title}
         </h3>
         <p className="mt-2 text-sm text-[var(--muted)]">
