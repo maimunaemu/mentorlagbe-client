@@ -31,10 +31,19 @@ export async function getFeaturedTuitions() {
   }
 }
 
-export async function getTuitions(search = "") {
+export async function getTuitions(filters = {}) {
   try {
-    const query = new URLSearchParams({ page: "1", limit: "100" });
-    if (search) query.set("subject", search);
+    const page =
+      Number.isSafeInteger(filters.page) && filters.page > 0
+        ? filters.page
+        : 1;
+    const query = new URLSearchParams({ page: String(page), limit: "12" });
+    for (const field of ["search", "subject", "classLevel", "mode"]) {
+      const value = filters[field];
+      if (typeof value === "string" && value.trim()) {
+        query.set(field, value.trim());
+      }
+    }
 
     const response = await fetch(
       `${getApiBaseUrl()}/api/tuitions?${query.toString()}`,
@@ -46,9 +55,22 @@ export async function getTuitions(search = "") {
     if (!payload?.success || !Array.isArray(payload.data)) {
       return { status: "error", tuitions: [] };
     }
-    return { status: "success", tuitions: payload.data };
+
+    const pagination = payload.pagination;
+    return {
+      status: "success",
+      tuitions: payload.data,
+      totalItems:
+        Number.isSafeInteger(pagination?.totalItems) && pagination.totalItems >= 0
+          ? pagination.totalItems
+          : null,
+      totalPages:
+        Number.isSafeInteger(pagination?.totalPages) && pagination.totalPages >= 0
+          ? pagination.totalPages
+          : null,
+    };
   } catch {
-    return { status: "error", tuitions: [] };
+    return { status: "error", tuitions: [], totalItems: null, totalPages: null };
   }
 }
 

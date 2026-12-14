@@ -1,68 +1,35 @@
-import { getTuitions } from "@/lib/api";
-import { TuitionCard } from "@/components/tuition/TuitionCard";
 import { Suspense } from "react";
+import { TuitionMarketplace, TuitionMarketplaceSkeleton } from "@/components/tuition/TuitionMarketplace";
+import { getTuitions } from "@/lib/api";
 
 export const metadata = {
   title: "Browse Tuitions",
 };
 
+function readPage(value) {
+  if (typeof value !== "string" || !/^\d+$/.test(value)) return 1;
+  const parsedPage = Number(value);
+  return Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+}
+
 async function TuitionResults({ searchParams }) {
   const params = await searchParams;
-  const subject = typeof params?.subject === "string" ? params.subject : "";
-  const result = await getTuitions(subject);
+  const filters = {
+    search: typeof params?.search === "string" ? params.search : "",
+    subject: typeof params?.subject === "string" ? params.subject : "",
+    classLevel:
+      typeof params?.classLevel === "string" ? params.classLevel : "",
+    mode: typeof params?.mode === "string" ? params.mode : "",
+    page: readPage(params?.page),
+  };
+  const result = await getTuitions(filters);
 
-  return (
-    <main className="bg-[var(--surface)] py-page sm:py-page-lg">
-      <div className="container-shell">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-          Tuition marketplace
-        </p>
-        <h1 className="mt-4 text-page-title text-[var(--charcoal)]">
-          Browse tuitions
-        </h1>
-        {subject && (
-          <p className="mt-4 text-[var(--muted)]">Showing results for {subject}</p>
-        )}
-
-        {result.status === "error" ? (
-          <div className="mt-10 rounded-panel border border-[var(--border)] bg-white px-6 py-12 text-center">
-            <p className="text-base font-semibold text-[var(--charcoal)]">Tuition listings are temporarily unavailable</p>
-            <p className="mt-3 text-[var(--muted)]">Please check the connection and try again shortly.</p>
-          </div>
-        ) : result.tuitions.length === 0 ? (
-          <div className="mt-10 rounded-panel border border-[var(--border)] bg-white px-6 py-12 text-center">
-            <p className="text-base font-semibold text-[var(--charcoal)]">No approved tuition posts are available yet</p>
-            <p className="mt-3 text-[var(--muted)]">New opportunities will appear here when tutors publish and receive approval.</p>
-          </div>
-        ) : (
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {result.tuitions.map((tuition) => (
-              <TuitionCard key={tuition.id} tuition={tuition} />
-            ))}
-          </div>
-        )}
-      </div>
-    </main>
-  );
+  return <TuitionMarketplace initialFilters={filters} result={result} />;
 }
 
 export default function TuitionsPage({ searchParams }) {
   return (
-    <Suspense
-      fallback={
-        <main className="bg-[var(--surface)] py-page sm:py-page-lg">
-          <div className="container-shell">
-            <div className="h-5 w-40 rounded bg-[var(--lavender)]" />
-            <div className="mt-5 h-12 w-80 max-w-full rounded bg-[var(--lavender)]" />
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="h-[390px] animate-pulse rounded-card border border-[var(--border)] bg-white" />
-              ))}
-            </div>
-          </div>
-        </main>
-      }
-    >
+    <Suspense fallback={<TuitionMarketplaceSkeleton fullPage />}>
       <TuitionResults searchParams={searchParams} />
     </Suspense>
   );
