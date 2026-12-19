@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { Logo } from "@/components/brand/Logo";
 import { authClient, getAuthApiBaseUrl } from "@/lib/auth-client";
 import { getVerifiedDashboardSession } from "@/lib/dashboard-api";
+import { Button } from "@/components/ui/Button";
 
 const dashboardPaths = {
   student: "/dashboard/student",
@@ -17,7 +19,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const passwordMinimumLength = 6;
 
 const inputClasses =
-  "mt-1.5 block h-12 w-full rounded-xl border border-[var(--border)] bg-white px-3.5 text-sm text-[var(--charcoal)] outline-none transition placeholder:text-[var(--muted)]/70 focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15 disabled:cursor-not-allowed disabled:bg-[var(--surface)]";
+  "mt-1.5 block h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-3.5 text-sm text-[var(--charcoal)] outline-none transition placeholder:text-[var(--muted)]/70 focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15 disabled:cursor-not-allowed disabled:bg-[var(--surface)]";
 
 function FieldError({ id, children }) {
   if (!children) return null;
@@ -150,12 +152,17 @@ export function AuthForm({ mode }) {
   const isSignUp = mode === "sign-up";
   const router = useRouter();
   const searchParams = useSearchParams();
+  const requestedRole = searchParams.get("role");
   const submissionLock = useRef(false);
   const redirectTimer = useRef(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
+  const [role, setRole] = useState(() =>
+    isSignUp && ["student", "tutor"].includes(requestedRole)
+      ? requestedRole
+      : "",
+  );
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [notice, setNotice] = useState(null);
@@ -243,15 +250,17 @@ export function AuthForm({ mode }) {
           });
 
       if (request.error) {
+        const message = getErrorMessage(
+          request.error,
+          isSignUp
+            ? "We could not create your account. Please try again."
+            : "We could not sign you in. Please check your details and try again.",
+        );
         setNotice({
           type: "error",
-          message: getErrorMessage(
-            request.error,
-            isSignUp
-              ? "We could not create your account. Please try again."
-              : "We could not sign you in. Please check your details and try again.",
-          ),
+          message,
         });
+        toast.error(message);
         return;
       }
 
@@ -263,12 +272,14 @@ export function AuthForm({ mode }) {
 
       succeeded = true;
       setPendingAction("redirect");
+      const message = isSignUp
+        ? "Your account is ready. Opening your dashboard…"
+        : "You are signed in. Opening your dashboard…";
       setNotice({
         type: "success",
-        message: isSignUp
-          ? "Your account is ready. Opening your dashboard…"
-          : "You are signed in. Opening your dashboard…",
+        message,
       });
+      toast.success(message);
 
       if (isSignUp) {
         redirectTimer.current = window.setTimeout(
@@ -279,15 +290,17 @@ export function AuthForm({ mode }) {
         router.replace(destination);
       }
     } catch (error) {
+      const message = getErrorMessage(
+        error,
+        isSignUp
+          ? "We could not create your account. Please try again."
+          : "We could not verify your account. Please try again.",
+      );
       setNotice({
         type: "error",
-        message: getErrorMessage(
-          error,
-          isSignUp
-            ? "We could not create your account. Please try again."
-            : "We could not verify your account. Please try again.",
-        ),
+        message,
       });
+      toast.error(message);
     } finally {
       if (!succeeded) {
         submissionLock.current = false;
@@ -318,25 +331,29 @@ export function AuthForm({ mode }) {
       });
 
       if (request.error) {
+        const message = getErrorMessage(
+          request.error,
+          "Google authentication could not be started. Please try again.",
+        );
         setNotice({
           type: "error",
-          message: getErrorMessage(
-            request.error,
-            "Google authentication could not be started. Please try again.",
-          ),
+          message,
         });
+        toast.error(message);
       } else if (request.data?.url && !request.data.redirect) {
         window.location.assign(request.data.url);
         return;
       }
     } catch (error) {
+      const message = getErrorMessage(
+        error,
+        "Google authentication could not be started. Please try again.",
+      );
       setNotice({
         type: "error",
-        message: getErrorMessage(
-          error,
-          "Google authentication could not be started. Please try again.",
-        ),
+        message,
       });
+      toast.error(message);
     }
 
     submissionLock.current = false;
@@ -362,44 +379,86 @@ export function AuthForm({ mode }) {
       : null);
 
   return (
-    <main className="flex min-h-[68vh] items-center justify-center bg-[var(--surface)] px-4 py-10 sm:px-6 sm:py-14">
-      <section
-        aria-labelledby="auth-heading"
-        className={`w-full rounded-3xl border border-[var(--border)] bg-white p-5 shadow-[var(--card-shadow)] sm:p-8 ${
-          isSignUp ? "max-w-lg" : "max-w-md"
-        }`}
-      >
-        <div className="flex justify-center">
-          <Logo />
-        </div>
-
-        <div className="mt-7 text-center">
-          <h1
-            id="auth-heading"
-            className="text-2xl font-bold tracking-[-0.025em] text-[var(--charcoal)]"
-          >
-            {isSignUp ? "Create your account" : "Welcome back"}
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-            {isSignUp
-              ? "Join thousands of learners and educators across Bangladesh"
-              : "Sign in to your MentorLagbe account"}
+    <main className="bg-[var(--surface)] px-4 py-8 sm:px-6 sm:py-12">
+      <div className="container-shell grid min-h-[68vh] max-w-6xl items-center gap-7 lg:grid-cols-[.9fr_1.1fr] lg:gap-10">
+        <aside className="relative hidden min-h-[38rem] overflow-hidden rounded-3xl bg-[#1e1b4b] p-9 text-white lg:flex lg:flex-col lg:justify-between xl:p-12">
+          <div
+            aria-hidden="true"
+            className="absolute -right-20 -top-20 size-72 rounded-full border-[40px] border-white/10"
+          />
+          <div className="relative z-10 inline-flex w-fit rounded-xl bg-white px-4 py-3">
+            <Logo />
+          </div>
+          <div className="relative z-10">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-lilac)]">
+              Learn with intention
+            </p>
+            <h2 className="mt-4 max-w-md font-heading text-3xl font-bold leading-tight tracking-[-0.03em] xl:text-4xl">
+              {isSignUp
+                ? "Make room for your next big idea."
+                : "Your next learning step starts here."}
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-7 text-white/75">
+              Find a tutor, share your expertise, and keep your learning journey
+              organized in one place.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {[
+                "Thoughtful matches",
+                "Clear tuition details",
+                "Made for Bangladesh",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-white/85"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+          <p className="relative z-10 text-xs text-white/60">
+            MentorLagbe · Smart tuition and mentorship
           </p>
-        </div>
+        </aside>
 
-        {visibleNotice && (
-          <p
-            role={visibleNotice.type === "error" ? "alert" : "status"}
-            aria-live="polite"
-            className={`mt-5 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
-              visibleNotice.type === "error"
-                ? "border-red-200 bg-red-50 text-red-800"
-                : "border-emerald-200 bg-emerald-50 text-emerald-800"
-            }`}
-          >
-            {visibleNotice.message}
-          </p>
-        )}
+        <section
+          aria-labelledby="auth-heading"
+          className={`mx-auto w-full rounded-3xl border border-[var(--border)] bg-[var(--surface-card)] p-5 shadow-[var(--card-shadow)] sm:p-8 ${
+            isSignUp ? "max-w-xl" : "max-w-lg"
+          }`}
+        >
+          <div className="flex justify-center">
+            <Logo />
+          </div>
+
+          <div className="mt-7 text-center">
+            <h1
+              id="auth-heading"
+              className="text-2xl font-bold tracking-[-0.025em] text-[var(--charcoal)]"
+            >
+              {isSignUp ? "Create your account" : "Welcome back"}
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+              {isSignUp
+                ? "Join thousands of learners and educators across Bangladesh"
+                : "Sign in to your MentorLagbe account"}
+            </p>
+          </div>
+
+          {visibleNotice && (
+            <p
+              role={visibleNotice.type === "error" ? "alert" : "status"}
+              aria-live="polite"
+              className={`mt-5 rounded-xl border px-3.5 py-3 text-sm leading-5 ${
+                visibleNotice.type === "error"
+                  ? "border-red-200 bg-red-50 text-red-800"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-800"
+              }`}
+            >
+              {visibleNotice.message}
+            </p>
+          )}
 
         <form className="mt-6 space-y-4" noValidate onSubmit={handleSubmit}>
           {isSignUp && (
@@ -495,7 +554,7 @@ export function AuthForm({ mode }) {
                       className={`min-h-12 rounded-xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${
                         selected
                           ? "border-[var(--brand-primary)] bg-[var(--lavender)] text-[var(--brand-plum)] shadow-sm"
-                          : "border-[var(--border)] bg-white text-[var(--muted)] hover:border-[var(--brand-lilac)] hover:bg-[var(--surface)]"
+                          : "border-[var(--border)] bg-[var(--surface-card)] text-[var(--muted)] hover:border-[var(--brand-lilac)] hover:bg-[var(--surface)]"
                       }`}
                     >
                       {label}
@@ -507,29 +566,22 @@ export function AuthForm({ mode }) {
             </fieldset>
           )}
 
-          <button
+          <Button
             type="submit"
             disabled={Boolean(pendingAction)}
-            className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white shadow-[var(--brand-shadow)] transition hover:bg-[var(--brand-primary-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65"
+            loading={pendingAction === "email" || pendingAction === "redirect"}
+            className="mt-1 h-12 w-full rounded-xl"
           >
-            {pendingAction === "email" || pendingAction === "redirect" ? (
-              <>
-                <span
-                  aria-hidden="true"
-                  className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
-                />
-                {pendingAction === "redirect"
-                  ? "Opening your dashboard…"
-                  : isSignUp
-                    ? "Creating account…"
-                    : "Signing in…"}
-              </>
-            ) : isSignUp ? (
-              "Create Account"
-            ) : (
-              "Sign In"
-            )}
-          </button>
+            {pendingAction === "redirect"
+              ? "Opening your dashboard…"
+              : pendingAction === "email"
+                ? isSignUp
+                  ? "Creating account…"
+                  : "Signing in…"
+                : isSignUp
+                  ? "Create account"
+                  : "Sign in"}
+          </Button>
         </form>
 
         <div className="my-5 flex items-center gap-3" aria-hidden="true">
@@ -540,27 +592,22 @@ export function AuthForm({ mode }) {
           <span className="h-px flex-1 bg-[var(--border)]" />
         </div>
 
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           disabled={googleStatus !== "enabled" || Boolean(pendingAction)}
+          loading={pendingAction === "google"}
           onClick={handleGoogleSignIn}
-          className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-[var(--border)] bg-white px-4 text-sm font-semibold text-[var(--charcoal)] transition hover:border-[var(--brand-lilac)] hover:bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
+          className="h-12 w-full rounded-xl"
         >
           {pendingAction === "google" ? (
-            <>
-              <span
-                aria-hidden="true"
-                className="size-4 animate-spin rounded-full border-2 border-[var(--brand-lilac)] border-t-[var(--brand-primary)]"
-              />
-              Connecting to Google…
-            </>
+            "Connecting to Google…"
           ) : (
             <>
               <GoogleIcon />
               {isSignUp ? "Sign up with Google" : "Sign in with Google"}
             </>
           )}
-        </button>
+        </Button>
         {googleMessage && (
           <p className="mt-2.5 text-center text-xs leading-5 text-[var(--muted)]">
             {googleMessage}
@@ -589,8 +636,9 @@ export function AuthForm({ mode }) {
               </Link>
             </>
           )}
-        </p>
-      </section>
+          </p>
+        </section>
+      </div>
     </main>
   );
 }
@@ -600,7 +648,7 @@ export function AuthFormFallback() {
     <main className="flex min-h-[68vh] items-center justify-center bg-[var(--surface)] px-4 py-10 sm:px-6 sm:py-14">
       <section
         role="status"
-        className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-white p-8 text-center shadow-[var(--card-shadow)]"
+        className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--surface-card)] p-8 text-center shadow-[var(--card-shadow)]"
       >
         <div className="flex justify-center">
           <Logo />
