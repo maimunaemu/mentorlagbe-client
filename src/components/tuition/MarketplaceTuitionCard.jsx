@@ -3,22 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-
-function getSafeImageUrl(value) {
-  if (typeof value !== "string" || !value.trim()) return null;
-
-  const imageUrl = value.trim();
-  if (imageUrl.startsWith("/") && !imageUrl.startsWith("//")) return imageUrl;
-
-  try {
-    const parsedUrl = new URL(imageUrl);
-    return parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:"
-      ? imageUrl
-      : null;
-  } catch {
-    return null;
-  }
-}
+import { getSafeImageUrl } from "@/lib/safe-image-url";
 
 export function MarketplaceTuitionCard({ tuition }) {
   const [imageFailed, setImageFailed] = useState(false);

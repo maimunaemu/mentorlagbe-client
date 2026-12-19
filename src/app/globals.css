@@ -254,7 +254,9 @@ a {
 }
 
 .home-image-zoom:hover img,
-.home-image-zoom:hover svg {
+.home-image-zoom:hover svg,
+.group:hover .home-image-zoom img,
+.group:hover .home-image-zoom svg {
   transform: scale(1.05);
 }
 
