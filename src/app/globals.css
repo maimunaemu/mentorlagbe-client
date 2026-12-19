@@ -1,17 +1,22 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --background: #faf9fc;
-  --foreground: #25232a;
-  --surface: #fcfbfd;
-  --charcoal: #25232a;
-  --muted: #696672;
-  --border: #e8e4ed;
-  --brand-plum: #48235c;
+  color-scheme: light;
+  --background: #fbfaff;
+  --foreground: #242135;
+  --surface: #f5f3ff;
+  --surface-card: #ffffff;
+  --charcoal: #242135;
+  --muted: #686579;
+  --border: #e7e3f0;
+  --brand-plum: #1e1b4b;
   --brand-primary: #6d28d9;
-  --brand-primary-dark: #5520a8;
-  --lavender: #f1ecfb;
+  --brand-primary-dark: #5b21b6;
+  --lavender: #f5f3ff;
   --brand-lilac: #c4b5fd;
+  --accent-gold: #f59e0b;
+  --accent-gold-soft: #fffbeb;
   --content-width: 75rem;
   --page-gutter: 1.25rem;
   --page-gutter-wide: 2rem;
@@ -24,16 +29,41 @@
   --control-radius: 1rem;
   --card-shadow: 0 12px 32px rgba(72, 35, 92, 0.08);
   --brand-shadow: 0 10px 24px rgba(109, 40, 217, 0.18);
+  --hover-lift: 0 16px 38px rgba(30, 27, 75, 0.12);
   --button-height-sm: 2.5rem;
   --button-height-md: 3rem;
   --button-height-lg: 3.5rem;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #11101b;
+  --foreground: #f5f3ff;
+  --surface: #191727;
+  --surface-card: #211f31;
+  --charcoal: #f5f3ff;
+  --muted: #b7b3c9;
+  --border: #38354d;
+  --brand-plum: #ddd6fe;
+  --brand-primary: #a78bfa;
+  --brand-primary-dark: #8b5cf6;
+  --lavender: #29263d;
+  --brand-lilac: #7c6bb1;
+  --accent-gold: #fbbf24;
+  --accent-gold-soft: #3a2f1e;
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  --brand-shadow: 0 10px 24px rgba(139, 92, 246, 0.2);
+  --hover-lift: 0 16px 38px rgba(0, 0, 0, 0.34);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-card: var(--surface-card);
+  --color-accent-gold: var(--accent-gold);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-plus-jakarta);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --text-display: clamp(2.5rem, 4vw + 1rem, 3.75rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.05em;
@@ -79,10 +109,19 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
   text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
 }
 
 .container-shell {
@@ -104,4 +143,30 @@ a {
 ::selection {
   background: var(--brand-lilac);
   color: var(--brand-plum);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 500ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

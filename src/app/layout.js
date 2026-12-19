@@ -1,15 +1,20 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import { ToastProvider } from "@/components/ui/ToastProvider";
+import { Logo } from "@/components/brand/Logo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -22,16 +27,45 @@ export const metadata = {
     "Find the right tutor or mentor, discover tuition opportunities, and grow through focused learning.",
 };
 
+function NavbarFallback() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-xl">
+      <div className="container-shell flex min-h-18 items-center justify-between">
+        <Logo />
+        <span aria-hidden="true" className="h-9 w-28 animate-pulse rounded-xl bg-[var(--lavender)]" />
+      </div>
+    </header>
+  );
+}
+
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <Script id="theme-bootstrap" strategy="beforeInteractive">
+          {`try {
+            const savedTheme = localStorage.getItem("mentorlagbe-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+              document.documentElement.dataset.theme = savedTheme;
+            }
+          } catch {
+            document.documentElement.dataset.theme = "light";
+          }`}
+        </Script>
+        <ThemeProvider>
+          <ToastProvider>
+            <Suspense fallback={<NavbarFallback />}>
+              <Navbar />
+            </Suspense>
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
