@@ -199,7 +199,7 @@ export default function Home() {
               },
               {
                 name: "For Tutors",
-                free: "Create a profile and share tuition opportunities",
+                free: "Create a Tutor account and access a role-specific dashboard",
                 pro: "Tutor Pro — $15",
                 href: "/pricing?role=tutor",
                 accent: "border-[var(--accent-gold)]",
