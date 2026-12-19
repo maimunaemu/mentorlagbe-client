@@ -20,6 +20,79 @@ export class DashboardApiError extends Error {
   }
 }
 
+export class AdminModerationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "AdminModerationError";
+  }
+}
+
+async function requestAdminTuitions(path, accessToken, method = "GET") {
+  let response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}${path}`, {
+      method,
+      cache: "no-store",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+  } catch {
+    throw new DashboardApiError();
+  }
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new DashboardApiError();
+  }
+
+  if (response.status === 401) throw new DashboardAuthenticationError();
+  if (response.status === 403) {
+    throw new AdminModerationError(
+      "Your account is not authorized to manage tuition posts.",
+    );
+  }
+  if (!response.ok || !payload?.success) {
+    throw new AdminModerationError(
+      typeof payload?.message === "string"
+        ? payload.message
+        : "The tuition request could not be completed.",
+    );
+  }
+
+  return payload.data;
+}
+
+export async function getPendingAdminTuitions(accessToken) {
+  const tuitions = await requestAdminTuitions(
+    "/api/tuitions/admin/pending",
+    accessToken,
+  );
+  if (!Array.isArray(tuitions)) throw new DashboardApiError();
+  return tuitions;
+}
+
+export async function moderateAdminTuition(accessToken, id, decision) {
+  if (
+    typeof id !== "string" ||
+    !id ||
+    !["approve", "reject"].includes(decision)
+  ) {
+    throw new DashboardApiError();
+  }
+  const tuition = await requestAdminTuitions(
+    `/api/tuitions/admin/${encodeURIComponent(id)}/${decision}`,
+    accessToken,
+    "PATCH",
+  );
+  if (!tuition || typeof tuition !== "object") throw new DashboardApiError();
+  return tuition;
+}
+
 async function getAccessToken() {
   const response = await fetch(`${getApiBaseUrl()}/api/auth/token`, {
     method: "GET",
