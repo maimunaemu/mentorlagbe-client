@@ -6,6 +6,7 @@ import {
   DashboardAuthenticationError,
   getDashboardStatistics,
 } from "@/lib/dashboard-api";
+import { getStudentApplications } from "@/lib/applications-api";
 import { useDashboardSession } from "@/components/dashboard/DashboardShell";
 import { Button } from "@/components/ui/Button";
 
@@ -22,7 +23,7 @@ const overviewContent = {
     description: "Track your tuition applications and subscription plan.",
     cards: [
       {
-        label: "Total Applied Tuitions",
+        label: "Total Applied",
         key: "totalAppliedTuitions",
         description: "Applications you have submitted",
       },
@@ -256,7 +257,20 @@ export function DashboardOverview({ role }) {
 
   useEffect(() => {
     let active = true;
-    getDashboardStatistics(role, accessToken)
+    const request =
+      role === "student"
+        ? Promise.all([
+            getDashboardStatistics(role, accessToken),
+            getStudentApplications(accessToken, { page: 1, limit: 1 }),
+          ]).then(([data, applications]) => ({
+            ...data,
+            totalAppliedTuitions: applications.counts.all,
+            acceptedApplications: applications.counts.accepted,
+            pendingApplications: applications.counts.pending,
+          }))
+        : getDashboardStatistics(role, accessToken);
+
+    request
       .then((data) => {
         if (!active) return;
         setStatistics(data);

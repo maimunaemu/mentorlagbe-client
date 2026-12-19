@@ -2,7 +2,7 @@ import { authClient } from "@/lib/auth-client";
 
 const roles = new Set(["student", "tutor", "admin"]);
 
-function getApiBaseUrl() {
+export function getApiBaseUrl() {
   return (
     process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
   ).replace(/\/$/, "");
@@ -23,9 +23,10 @@ export class DashboardApiError extends Error {
 }
 
 export class TuitionApplicationError extends Error {
-  constructor(message) {
+  constructor(message, status) {
     super(message);
     this.name = "TuitionApplicationError";
+    this.status = status;
   }
 }
 
@@ -107,58 +108,6 @@ export async function moderateAdminTuition(accessToken, id, decision) {
   );
   if (!tuition || typeof tuition !== "object") throw new DashboardApiError();
   return tuition;
-}
-
-export async function submitTuitionApplication(
-  accessToken,
-  tuitionId,
-  message,
-) {
-  let response;
-  try {
-    response = await fetch(`${getApiBaseUrl()}/api/applications`, {
-      method: "POST",
-      cache: "no-store",
-      credentials: "include",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify({ tuitionId, message }),
-    });
-  } catch {
-    throw new DashboardApiError();
-  }
-
-  if (response.status === 401) throw new DashboardAuthenticationError();
-  if (response.status === 403) {
-    throw new TuitionApplicationError(
-      "Only student accounts can apply for a tuition.",
-    );
-  }
-  if (response.status === 404) {
-    throw new TuitionApplicationError(
-      "Tuition applications are not available right now.",
-    );
-  }
-
-  let payload;
-  try {
-    payload = await response.json();
-  } catch {
-    throw new DashboardApiError();
-  }
-
-  if (!response.ok || !payload?.success) {
-    throw new TuitionApplicationError(
-      typeof payload?.message === "string"
-        ? payload.message
-        : "Your application could not be submitted. Please try again.",
-    );
-  }
-
-  return payload.data;
 }
 
 async function getAccessToken() {
