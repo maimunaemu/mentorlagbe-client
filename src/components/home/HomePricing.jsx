@@ -58,7 +58,7 @@ export function HomePricing() {
                 onClick={() => setRole(value)}
                 className={`min-h-10 rounded-lg px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
                   role === value
-                    ? "bg-[var(--brand-primary)] text-white shadow-sm"
+                    ? "bg-[var(--brand-primary)] text-white shadow-sm dark:bg-violet-700"
                     : "text-[var(--muted)] hover:bg-[var(--lavender)] hover:text-[var(--charcoal)]"
                 }`}
               >

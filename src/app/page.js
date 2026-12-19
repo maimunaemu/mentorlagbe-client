@@ -7,7 +7,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { SubjectMarquee } from "@/components/home/SubjectMarquee";
 import { Button } from "@/components/ui/Button";
-import { Container, SectionHeading } from "@/components/ui/Primitives";
+import { Badge, Container, SectionHeading } from "@/components/ui/Primitives";
 
 const subjects = [
   {
@@ -77,10 +77,16 @@ const subjects = [
 ];
 
 const trustPoints = [
-  ["Admin-reviewed listings", "Tuition posts are reviewed before appearing publicly."],
-  ["Clear expectations", "Compare subject, level, mode, fee, and schedule details."],
-  ["Role-based workspaces", "Students, tutors, and admins see relevant account tools."],
-  ["Free to get started", "Browse the marketplace and create an account at no cost."],
+  ["Reviewed listings", "Tuition posts are reviewed before appearing publicly."],
+  ["Useful details", "Compare subject, level, mode, fee, and schedule information."],
+  ["Role-specific tools", "Students, tutors, and admins have relevant account workspaces."],
+  ["Free to explore", "Browse the marketplace and create an account at no cost."],
+];
+
+const sampleFeedback = [
+  "Clear details make it easier to compare tuition opportunities before reaching out.",
+  "The student and tutor steps make the process easier to understand.",
+  "It helps to see online and in-person options in one place.",
 ];
 
 const subjectIcons = {
@@ -329,15 +335,60 @@ export default function Home() {
 
       <HomePricing />
 
-      <section className="border-y border-[var(--border)] bg-[var(--surface)] py-section sm:py-section-lg">
-        <div className="container-shell grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+      <ScrollReveal
+        as="section"
+        className="bg-gradient-to-b from-[var(--surface)] to-[var(--background)] py-section sm:py-section-lg"
+      >
+        <Container>
           <SectionHeading
-            eyebrow="Built on clarity"
-            title="Trust the details, not inflated numbers"
-            subtitle="We focus on useful information and avoid displaying unverified platform statistics."
-            className="max-w-xl"
+            eyebrow="Sample feedback"
+            title="Clarity helps you choose your next step"
+            subtitle="These illustrative statements show the kind of experience we aim to support. They are samples, not real user testimonials."
+            align="center"
+            className="max-w-3xl"
           />
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ScrollReveal
+            as="div"
+            stagger
+            className="mt-10 grid gap-4 md:grid-cols-3"
+          >
+            {sampleFeedback.map((quote) => (
+              <article
+                key={quote}
+                className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/80 p-5 shadow-card backdrop-blur-md sm:p-6"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="size-8 text-[var(--brand-primary)]"
+                  >
+                    <path
+                      d="M10 11H5.5A1.5 1.5 0 0 1 4 9.5V6.8A1.8 1.8 0 0 1 5.8 5H10v6Zm10 0h-4.5A1.5 1.5 0 0 1 14 9.5V6.8A1.8 1.8 0 0 1 15.8 5H20v6Zm-10 0c0 4-1.6 6.4-5 8m15-8c0 4-1.6 6.4-5 8"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <Badge className="shrink-0">Sample feedback</Badge>
+                </div>
+                <blockquote className="mt-5 flex-1 text-base font-medium leading-7 text-[var(--charcoal)]">
+                  “{quote}”
+                </blockquote>
+                <p className="mt-5 border-t border-[var(--border)] pt-4 text-xs text-[var(--muted)]">
+                  Illustrative example · not attributed to a user
+                </p>
+              </article>
+            ))}
+          </ScrollReveal>
+
+          <ScrollReveal
+            as="ul"
+            stagger
+            className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {trustPoints.map(([title, detail], index) => (
               <li
                 key={title}
@@ -354,60 +405,55 @@ export default function Home() {
                 </p>
               </li>
             ))}
-          </ul>
-        </div>
-      </section>
+          </ScrollReveal>
+        </Container>
+      </ScrollReveal>
 
-      <section className="bg-[var(--background)] py-section sm:py-section-lg">
-        <div className="container-shell flex flex-col gap-6 rounded-panel border border-[var(--border)] bg-[var(--surface-card)] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-              Our approach
-            </p>
-            <h2 className="mt-3 text-section-title text-[var(--charcoal)]">
-              Built around clear learning goals
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-              MentorLagbe brings tuition details, review steps, and role-based
-              tools together without relying on unverified success claims.
-            </p>
-          </div>
-          <Button href="/about" variant="secondary">
-            About MentorLagbe
-          </Button>
-        </div>
-      </section>
-
-      <section className="bg-[var(--brand-plum)] py-12 text-white sm:py-16">
-        <div className="container-shell flex flex-col gap-6 rounded-2xl sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-lilac)]">
+      <ScrollReveal
+        as="section"
+        className="relative isolate overflow-hidden py-section sm:py-section-lg"
+      >
+        <div aria-hidden="true" className="home-hero-mesh absolute inset-0" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-32 size-80 rounded-full bg-fuchsia-400/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-36 left-1/4 size-96 rounded-full bg-amber-300/15 blur-3xl"
+        />
+        <Container className="relative">
+          <div className="flex flex-col gap-8 rounded-[2rem] border border-white/15 bg-white/[0.05] p-6 text-white shadow-[0_26px_80px_rgba(5,3,22,0.28)] backdrop-blur-md sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200">
               Take your next step
-            </p>
-            <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
-              Learning works better when it fits you.
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-white/75">
-              Join as a learner or tutor and build a profile around your goals.
-            </p>
+              </p>
+              <h2 className="mt-3 text-section-title text-white">
+                Find a learning path that feels right for you.
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-violet-100/80 sm:text-base">
+                Browse approved opportunities or create a profile to take your
+                next step as a student or tutor.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[340px] lg:flex-col">
+              <Button
+                href="/sign-up?role=student"
+                className="home-shine bg-white !text-[#17113b] shadow-none hover:bg-[var(--lavender)]"
+              >
+                Join as Student
+              </Button>
+              <Button
+                href="/sign-up?role=tutor"
+                variant="secondary"
+                className="border-white/30 bg-transparent text-white hover:bg-white/10"
+              >
+                Join as Tutor
+              </Button>
+            </div>
           </div>
-          <div className="flex flex-col gap-3 sm:min-w-48">
-            <Button
-              href="/sign-up?role=student"
-              className="bg-white text-[var(--brand-plum)] shadow-none hover:bg-[var(--lavender)]"
-            >
-              Join as a Student
-            </Button>
-            <Button
-              href="/sign-up?role=tutor"
-              variant="secondary"
-              className="border-white/30 bg-transparent text-white hover:bg-white/10"
-            >
-              Join as a Tutor
-            </Button>
-          </div>
-        </div>
-      </section>
+        </Container>
+      </ScrollReveal>
     </main>
   );
 }
