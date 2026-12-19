@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
 import { HomeSearchPanel } from "@/components/home/HomeSearchPanel";
+import { HomePricing } from "@/components/home/HomePricing";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { SubjectMarquee } from "@/components/home/SubjectMarquee";
 import { Button } from "@/components/ui/Button";
-import { Badge, Container, SectionHeading } from "@/components/ui/Primitives";
+import { Container, SectionHeading } from "@/components/ui/Primitives";
 
 const subjects = [
   {
@@ -326,65 +327,7 @@ export default function Home() {
 
       <HowItWorks />
 
-      <section className="bg-[var(--background)] py-section sm:py-section-lg">
-        <div className="container-shell">
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-            <SectionHeading
-              eyebrow="Simple, transparent plans"
-              title="Start free. Choose more when you need it."
-              subtitle="Plan details for students and tutors, shown clearly before you decide."
-              className="max-w-2xl"
-            />
-            <Button href="/pricing" variant="secondary">
-              Compare plans
-            </Button>
-          </div>
-          <div className="mt-9 grid gap-5 md:grid-cols-2">
-            {[
-              {
-                name: "For Students",
-                free: "Browse approved tuition posts",
-                pro: "Student Pro — $10",
-                href: "/pricing?role=student",
-                accent: "border-[var(--border)]",
-              },
-              {
-                name: "For Tutors",
-                free: "Create a Tutor account and access a role-specific dashboard",
-                pro: "Tutor Pro — $15",
-                href: "/pricing?role=tutor",
-                accent: "border-[var(--accent-gold)]",
-              },
-            ].map((plan) => (
-              <article
-                key={plan.name}
-                className={`rounded-2xl border bg-[var(--surface-card)] p-6 shadow-sm sm:p-7 ${plan.accent}`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-heading text-lg font-bold text-[var(--charcoal)]">
-                    {plan.name}
-                  </h3>
-                  <Badge variant={plan.name.includes("Tutor") ? "warning" : "default"}>
-                    Free + Pro
-                  </Badge>
-                </div>
-                <p className="mt-5 text-sm text-[var(--muted)]">{plan.free}</p>
-                <p className="mt-2 font-semibold text-[var(--charcoal)]">{plan.pro}</p>
-                <Link
-                  href={plan.href}
-                  className="mt-6 inline-flex min-h-10 items-center text-sm font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-dark)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
-                >
-                  View plan details <span className="ml-1" aria-hidden="true">→</span>
-                </Link>
-              </article>
-            ))}
-          </div>
-          <p className="mt-4 text-center text-xs text-[var(--muted)]">
-            Pro pricing is shown as listed; checkout and plan activation require
-            payment service support.
-          </p>
-        </div>
-      </section>
+      <HomePricing />
 
       <section className="border-y border-[var(--border)] bg-[var(--surface)] py-section sm:py-section-lg">
         <div className="container-shell grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
