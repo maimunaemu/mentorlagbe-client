@@ -11,46 +11,67 @@ import { Badge, Container, SectionHeading } from "@/components/ui/Primitives";
 const subjects = [
   {
     name: "Mathematics",
-    shortName: "Math",
-    code: "MATH",
+    query: "Math",
+    icon: "math",
     description: "Build problem-solving confidence, one concept at a time.",
-    className: "md:col-span-2 md:row-span-2",
-    tone: "bg-[var(--brand-plum)] text-white",
+    className: "col-span-2 row-span-1 md:row-span-2",
+    tone: "from-violet-700 via-indigo-700 to-fuchsia-600 text-white",
   },
   {
     name: "Physics",
-    code: "PHYS",
+    query: "Physics",
+    icon: "physics",
     description: "Connect equations with the world around you.",
-    className: "md:col-span-2",
-    tone: "bg-[var(--lavender)] text-[var(--charcoal)]",
+    className: "col-span-2 md:col-span-2",
+    tone: "from-blue-700 via-indigo-600 to-violet-600 text-white",
   },
   {
     name: "Programming",
-    code: "CODE",
+    query: "Programming",
+    icon: "code",
     description: "Learn by making useful things.",
-    className: "md:col-span-1",
-    tone: "bg-[var(--accent-gold-soft)] text-[var(--charcoal)]",
+    className: "col-span-1",
+    tone: "from-amber-300 via-orange-300 to-rose-300 text-slate-950",
   },
   {
     name: "IELTS",
-    code: "IELTS",
+    query: "IELTS",
+    icon: "language",
     description: "Prepare with a focused study plan.",
-    className: "md:col-span-1",
-    tone: "bg-[var(--surface-card)] text-[var(--charcoal)]",
+    className: "col-span-1",
+    tone: "from-pink-600 via-rose-600 to-fuchsia-600 text-white",
   },
   {
     name: "Chemistry",
-    code: "CHEM",
+    query: "Chemistry",
+    icon: "chemistry",
     description: "Make the details easier to understand.",
-    className: "md:col-span-2",
-    tone: "bg-[var(--surface-card)] text-[var(--charcoal)]",
+    className: "col-span-1",
+    tone: "from-emerald-700 via-teal-600 to-cyan-600 text-white",
   },
   {
     name: "Accounting",
-    code: "ACCT",
+    query: "Accounting",
+    icon: "accounting",
     description: "Practice with clear, step-by-step guidance.",
-    className: "md:col-span-2",
-    tone: "bg-[var(--lavender)] text-[var(--charcoal)]",
+    className: "col-span-2 md:col-span-2",
+    tone: "from-amber-100 via-orange-200 to-rose-200 text-slate-950",
+  },
+  {
+    name: "English",
+    query: "English",
+    icon: "english",
+    description: "Strengthen communication through practical learning.",
+    className: "col-span-1",
+    tone: "from-sky-700 via-blue-700 to-indigo-700 text-white",
+  },
+  {
+    name: "Biology",
+    query: "Biology",
+    icon: "biology",
+    description: "Explore living systems with clear explanations.",
+    className: "col-span-1",
+    tone: "from-lime-100 via-emerald-200 to-teal-200 text-slate-950",
   },
 ];
 
@@ -60,6 +81,77 @@ const trustPoints = [
   ["Role-based workspaces", "Students, tutors, and admins see relevant account tools."],
   ["Free to get started", "Browse the marketplace and create an account at no cost."],
 ];
+
+const subjectIcons = {
+  math: (
+    <path
+      d="M17 5H8l3 6-4 8h9m-6-8h5"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  physics: (
+    <>
+      <ellipse cx="12" cy="12" rx="8.5" ry="3.5" stroke="currentColor" strokeWidth="1.6" />
+      <ellipse cx="12" cy="12" rx="8.5" ry="3.5" stroke="currentColor" strokeWidth="1.6" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="8.5" ry="3.5" stroke="currentColor" strokeWidth="1.6" transform="rotate(120 12 12)" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+    </>
+  ),
+  code: (
+    <path
+      d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  language: (
+    <>
+      <path d="M4 5h11v9H9l-4 3v-3H4V5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M9 8v3m-1.5-1.5h3m4 1.5h4v7h-2l-2 2v-2h-1v-8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    </>
+  ),
+  chemistry: (
+    <>
+      <path d="M9 4h6m-5 0v6l-5 8a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 18l-5-8V4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7.5 15h9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </>
+  ),
+  accounting: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </>
+  ),
+  english: (
+    <>
+      <path d="M4 5.5c2.8-.7 5.5-.2 8 1.5v13c-2.5-1.7-5.2-2.2-8-1.5v-13Zm16 0c-2.8-.7-5.5-.2-8 1.5v13c2.5-1.7 5.2-2.2 8-1.5v-13Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    </>
+  ),
+  biology: (
+    <>
+      <path d="M19 4c-7.5.2-12 3.2-12 8.2A5.8 5.8 0 0 0 13 18c5 0 6-7.5 6-14Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M5 20c2.2-4 5.1-6.7 9-9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </>
+  ),
+};
+
+function SubjectIcon({ name }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="size-6"
+    >
+      {subjectIcons[name]}
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
@@ -193,31 +285,39 @@ export default function Home() {
           <ScrollReveal
             as="div"
             stagger
-            className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2"
+            className="mt-9 grid auto-rows-[150px] grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6"
           >
             {subjects.map((subject) => (
               <Link
                 key={subject.name}
-                href={`/tuitions?subject=${encodeURIComponent(subject.shortName || subject.name)}`}
-                className={`group flex min-h-48 flex-col rounded-2xl border border-[var(--border)] p-5 transition duration-300 hover:-translate-y-1 hover:shadow-card sm:p-6 ${subject.className} ${subject.tone}`}
+                href={`/tuitions?subject=${encodeURIComponent(subject.query)}`}
+                className={`home-bento-tile group relative isolate flex min-h-[150px] flex-col overflow-hidden rounded-3xl border border-white/30 bg-gradient-to-br p-5 shadow-sm sm:p-6 ${subject.className} ${subject.tone}`}
               >
                 <span
                   aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-xl border border-current/15 bg-white/10 font-mono text-[10px] font-bold tracking-wide"
-                >
-                  {subject.code}
+                  className="absolute -right-7 -top-8 size-28 rounded-full border-[18px] border-current/10"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-12 right-10 size-28 rounded-full border-[16px] border-current/10"
+                />
+                <span className="relative grid size-11 place-items-center rounded-xl border border-current/15 bg-white/15 backdrop-blur-sm">
+                  <SubjectIcon name={subject.icon} />
                 </span>
-                <div className="mt-auto pt-8">
-                  <h3 className="font-heading text-lg font-bold">
+                <div className="relative mt-auto pt-6">
+                  <h3 className="font-heading text-lg font-bold leading-tight">
                     {subject.name}
                   </h3>
-                  <p className="mt-2 max-w-sm text-sm leading-6 opacity-80">
+                  <p className="mt-1.5 max-w-sm text-xs leading-5 opacity-85 sm:text-sm">
                     {subject.description}
                   </p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold">
+                    Explore subject
+                    <span aria-hidden="true" className="transition group-hover:translate-x-1">
+                      →
+                    </span>
+                  </span>
                 </div>
-                <span className="mt-4 text-xs font-semibold opacity-80 transition group-hover:translate-x-1">
-                  See opportunities <span aria-hidden="true">→</span>
-                </span>
               </Link>
             ))}
           </ScrollReveal>
