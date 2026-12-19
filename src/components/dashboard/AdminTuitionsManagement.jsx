@@ -7,7 +7,7 @@ import {
   AdminModerationError,
   DashboardApiError,
   DashboardAuthenticationError,
-  getPendingAdminTuitions,
+  getAdminTuitions,
   moderateAdminTuition,
 } from "@/lib/dashboard-api";
 
@@ -59,8 +59,8 @@ function Toast({ notice, onDismiss }) {
       aria-live={notice.type === "error" ? "assertive" : "polite"}
       className={`fixed bottom-4 right-4 z-[70] flex max-w-[calc(100vw-2rem)] items-start gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg sm:bottom-6 sm:right-6 ${
         notice.type === "error"
-          ? "border-red-200 bg-white text-red-800"
-          : "border-emerald-200 bg-white text-emerald-800"
+          ? "border-red-200 bg-[var(--surface-card)] text-red-800 dark:border-red-900 dark:text-red-300"
+          : "border-emerald-200 bg-[var(--surface-card)] text-emerald-800 dark:border-emerald-900 dark:text-emerald-300"
       }`}
     >
       <p className="font-medium">{notice.message}</p>
@@ -84,13 +84,14 @@ export default function AdminTuitionsManagement() {
   const [errorMessage, setErrorMessage] = useState("");
   const [processing, setProcessing] = useState({});
   const [notice, setNotice] = useState(null);
+  const [activeStatus, setActiveStatus] = useState("pending");
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     if (user.role !== "admin") return undefined;
     let active = true;
 
-    getPendingAdminTuitions(accessToken)
+    getAdminTuitions(accessToken)
       .then((results) => {
         if (!active) return;
         setTuitions(results);
@@ -125,8 +126,16 @@ export default function AdminTuitionsManagement() {
   async function handleDecision(tuition, decision) {
     setProcessing((current) => ({ ...current, [tuition.id]: decision }));
     try {
-      await moderateAdminTuition(accessToken, tuition.id, decision);
-      setTuitions((current) => current.filter((item) => item.id !== tuition.id));
+      const updatedTuition = await moderateAdminTuition(
+        accessToken,
+        tuition.id,
+        decision,
+      );
+      setTuitions((current) =>
+        current.map((item) =>
+          item.id === tuition.id ? { ...item, ...updatedTuition } : item,
+        ),
+      );
       setNotice({
         type: "success",
         message:
@@ -160,16 +169,28 @@ export default function AdminTuitionsManagement() {
     return (
       <section
         role="alert"
-        className="rounded-2xl border border-red-200 bg-white p-6 text-sm text-red-800"
+        className="rounded-2xl border border-red-200 bg-[var(--surface-card)] p-6 text-sm text-red-800 dark:border-red-900 dark:text-red-300"
       >
         Your account is not authorized to manage tuition posts.
       </section>
     );
   }
 
+  const statuses = ["pending", "approved", "rejected"];
+  const statusCounts = Object.fromEntries(
+    statuses.map((statusValue) => [
+      statusValue,
+      tuitions.filter((tuition) => tuition.approvalStatus === statusValue)
+        .length,
+    ]),
+  );
+  const visibleTuitions = tuitions.filter(
+    (tuition) => tuition.approvalStatus === activeStatus,
+  );
+
   return (
     <section className="space-y-5">
-      <header className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm sm:p-7">
+      <header className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5 shadow-sm sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
           Admin moderation
         </p>
@@ -182,10 +203,40 @@ export default function AdminTuitionsManagement() {
         </p>
       </header>
 
+      {status === "ready" && (
+        <nav
+          aria-label="Filter tuition posts by review status"
+          className="flex flex-wrap gap-2"
+        >
+          {statuses.map((statusValue) => {
+            const label =
+              statusValue.charAt(0).toUpperCase() + statusValue.slice(1);
+            return (
+              <button
+                key={statusValue}
+                type="button"
+                aria-pressed={activeStatus === statusValue}
+                onClick={() => setActiveStatus(statusValue)}
+                className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                  activeStatus === statusValue
+                    ? "border-[var(--brand-primary)] bg-[var(--lavender)] text-[var(--brand-plum)]"
+                    : "border-[var(--border)] bg-[var(--surface-card)] text-[var(--muted)] hover:bg-[var(--surface)]"
+                }`}
+              >
+                {label}
+                <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-xs">
+                  {statusCounts[statusValue]}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
+
       {status === "loading" && (
         <div
           role="status"
-          className="rounded-2xl border border-[var(--border)] bg-white px-5 py-8 text-center text-sm text-[var(--muted)]"
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] px-5 py-8 text-center text-sm text-[var(--muted)]"
         >
           <span className="mx-auto mb-3 block size-6 animate-spin rounded-full border-2 border-[var(--brand-lilac)] border-t-[var(--brand-primary)]" />
           Loading tuition posts awaiting review…
@@ -195,7 +246,7 @@ export default function AdminTuitionsManagement() {
       {status === "error" && (
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-white p-5 text-sm text-red-800"
+          className="rounded-2xl border border-red-200 bg-[var(--surface-card)] p-5 text-sm text-red-800 dark:border-red-900 dark:text-red-300"
         >
           <p>{errorMessage}</p>
           <button
@@ -211,25 +262,27 @@ export default function AdminTuitionsManagement() {
         </div>
       )}
 
-      {status === "ready" && tuitions.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-white px-5 py-12 text-center">
+      {status === "ready" && visibleTuitions.length === 0 && (
+        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-card)] px-5 py-12 text-center">
           <h2 className="text-base font-semibold text-[var(--charcoal)]">
-            No tuition posts awaiting review
+            No {activeStatus} tuition posts
           </h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Newly submitted posts will appear here.
+            {activeStatus === "pending"
+              ? "Newly submitted posts awaiting review will appear here."
+              : `Tuition posts marked ${activeStatus} will appear here.`}
           </p>
         </div>
       )}
 
-      {status === "ready" && tuitions.length > 0 && (
+      {status === "ready" && visibleTuitions.length > 0 && (
         <div className="space-y-4">
-          {tuitions.map((tuition) => {
+          {visibleTuitions.map((tuition) => {
             const currentDecision = processing[tuition.id];
             return (
               <article
                 key={tuition.id}
-                className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm sm:p-6"
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5 shadow-sm sm:p-6"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
@@ -240,24 +293,30 @@ export default function AdminTuitionsManagement() {
                       {tuition.title}
                     </h2>
                   </div>
-                  <div className="flex shrink-0 gap-2">
-                    <button
-                      type="button"
-                      disabled={Boolean(currentDecision)}
-                      onClick={() => handleDecision(tuition, "approve")}
-                      className="inline-flex min-h-10 items-center justify-center rounded-full bg-[var(--brand-primary)] px-4 text-sm font-semibold text-white transition hover:bg-[var(--brand-primary-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {currentDecision === "approve" ? "Approving…" : "Approve"}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={Boolean(currentDecision)}
-                      onClick={() => handleDecision(tuition, "reject")}
-                      className="inline-flex min-h-10 items-center justify-center rounded-full border border-red-200 bg-white px-4 text-sm font-semibold text-red-700 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {currentDecision === "reject" ? "Rejecting…" : "Reject"}
-                    </button>
-                  </div>
+                  {activeStatus === "pending" && (
+                    <div className="flex shrink-0 gap-2">
+                      <button
+                        type="button"
+                        disabled={Boolean(currentDecision)}
+                        onClick={() => handleDecision(tuition, "approve")}
+                        className="inline-flex min-h-10 items-center justify-center rounded-full bg-[var(--brand-primary)] px-4 text-sm font-semibold text-white transition hover:bg-[var(--brand-primary-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {currentDecision === "approve"
+                          ? "Approving…"
+                          : "Approve"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={Boolean(currentDecision)}
+                        onClick={() => handleDecision(tuition, "reject")}
+                        className="inline-flex min-h-10 items-center justify-center rounded-full border border-red-200 bg-[var(--surface-card)] px-4 text-sm font-semibold text-red-700 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950"
+                      >
+                        {currentDecision === "reject"
+                          ? "Rejecting…"
+                          : "Reject"}
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <TuitionDetails tuition={tuition} />

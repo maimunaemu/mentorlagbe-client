@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -13,6 +14,7 @@ import {
 import { Button } from "@/components/ui/Button";
 
 export function TuitionApplicationForm({ tuitionId }) {
+  const router = useRouter();
   const submissionLock = useRef(false);
   const [session, setSession] = useState(null);
   const [status, setStatus] = useState("loading");
@@ -58,6 +60,10 @@ export function TuitionApplicationForm({ tuitionId }) {
       setSubmitted(true);
       toast.success("Your application was submitted.");
     } catch (error) {
+      if (error instanceof DashboardAuthenticationError) {
+        router.replace("/sign-in");
+        return;
+      }
       const notice =
         error instanceof TuitionApplicationError ||
         error instanceof DashboardApiError

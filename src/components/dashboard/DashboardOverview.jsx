@@ -7,6 +7,7 @@ import {
   getDashboardStatistics,
 } from "@/lib/dashboard-api";
 import { useDashboardSession } from "@/components/dashboard/DashboardShell";
+import { Button } from "@/components/ui/Button";
 
 const statisticAccents = [
   "bg-[var(--brand-primary)]",
@@ -101,6 +102,41 @@ const overviewContent = {
   },
 };
 
+const overviewActions = {
+  student: [
+    { label: "Browse tuitions", href: "/tuitions", variant: "primary" },
+    {
+      label: "My applications",
+      href: "/dashboard/student/my-applications",
+      variant: "secondary",
+    },
+  ],
+  tutor: [
+    {
+      label: "My tuitions",
+      href: "/dashboard/tutor/my-tuitions",
+      variant: "primary",
+    },
+    {
+      label: "View applicants",
+      href: "/dashboard/tutor/applicants",
+      variant: "secondary",
+    },
+  ],
+  admin: [
+    {
+      label: "Review tuitions",
+      href: "/dashboard/admin/tuitions",
+      variant: "primary",
+    },
+    {
+      label: "User management",
+      href: "/dashboard/admin/users",
+      variant: "secondary",
+    },
+  ],
+};
+
 function formatCount(value) {
   return Number.isSafeInteger(value) && value >= 0
     ? value.toLocaleString()
@@ -168,7 +204,7 @@ function getEmptyState(role, data) {
 
 function StatisticCard({ label, value, description, accent }) {
   return (
-    <article className="flex min-h-36 flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm">
+    <article className="flex min-h-36 flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-sm font-semibold leading-5 text-[var(--muted)]">
           {label}
@@ -199,7 +235,7 @@ function StatisticsSkeleton({ count }) {
         <div
           key={index}
           aria-hidden="true"
-          className="min-h-36 animate-pulse rounded-2xl border border-[var(--border)] bg-white p-5"
+          className="min-h-36 animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5"
         >
           <div className="h-4 w-3/4 rounded bg-[var(--lavender)]" />
           <div className="mt-5 h-8 w-1/2 rounded bg-[var(--lavender)]" />
@@ -246,7 +282,7 @@ export function DashboardOverview({ role }) {
 
   if (status === "error" || !statistics) {
     return (
-      <section className="rounded-panel border border-[var(--border)] bg-white px-5 py-10 text-center sm:px-8">
+      <section className="rounded-panel border border-[var(--border)] bg-[var(--surface-card)] px-5 py-10 text-center sm:px-8">
         <h1 className="text-lg font-semibold text-[var(--charcoal)]">
           Overview statistics are unavailable
         </h1>
@@ -302,8 +338,20 @@ export function DashboardOverview({ role }) {
         ))}
       </div>
 
+      <div className="mt-6 flex flex-wrap gap-3">
+        {overviewActions[role].map((action) => (
+          <Button
+            key={action.href}
+            href={action.href}
+            variant={action.variant}
+          >
+            {action.label}
+          </Button>
+        ))}
+      </div>
+
       {emptyState && (
-        <div className="mt-6 rounded-2xl border border-dashed border-[var(--brand-lilac)] bg-white px-5 py-6 sm:px-6">
+        <div className="mt-6 rounded-2xl border border-dashed border-[var(--brand-lilac)] bg-[var(--surface-card)] px-5 py-6 sm:px-6">
           <h2 className="text-sm font-semibold text-[var(--charcoal)]">
             No activity yet
           </h2>

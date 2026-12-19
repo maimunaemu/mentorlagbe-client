@@ -209,7 +209,7 @@ export function DashboardLoading({ message = "Verifying your session" }) {
     <main className="container-shell flex min-h-[60vh] items-center justify-center py-12">
       <div
         role="status"
-        className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-white px-5 py-4 text-sm font-medium text-[var(--muted)] shadow-sm"
+        className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] px-5 py-4 text-sm font-medium text-[var(--muted)] shadow-sm"
       >
         <span className="size-5 animate-spin rounded-full border-2 border-[var(--brand-lilac)] border-t-[var(--brand-primary)]" />
         {message}
@@ -278,7 +278,7 @@ export function DashboardShell({ children }) {
   if (status === "error" || !session) {
     return (
       <main className="container-shell flex min-h-[60vh] items-center justify-center py-12">
-        <section className="w-full max-w-lg rounded-panel border border-[var(--border)] bg-white p-6 text-center shadow-sm sm:p-8">
+        <section className="w-full max-w-lg rounded-panel border border-[var(--border)] bg-[var(--surface-card)] p-6 text-center shadow-sm sm:p-8">
           <h1 className="text-xl font-semibold text-[var(--charcoal)]">
             Dashboard unavailable
           </h1>
@@ -323,7 +323,7 @@ export function DashboardShell({ children }) {
           <aside
             id="dashboard-sidebar"
             aria-label={`${roleTitle} dashboard sidebar`}
-            className={`fixed inset-y-0 left-0 z-50 w-[min(18rem,calc(100vw-2.5rem))] flex-col border-r border-[var(--border)] bg-white p-4 shadow-xl transition-transform duration-200 md:static md:min-h-[65vh] md:shrink-0 md:translate-x-0 md:rounded-2xl md:border md:shadow-sm md:flex ${
+            className={`fixed inset-y-0 left-0 z-50 w-[min(18rem,calc(100vw-2.5rem))] flex-col border-r border-[var(--border)] bg-[var(--surface-card)] p-4 shadow-xl transition-transform duration-200 md:static md:min-h-[65vh] md:shrink-0 md:translate-x-0 md:rounded-2xl md:border md:shadow-sm md:flex ${
               mobileSidebarOpen
                 ? "flex translate-x-0"
                 : "hidden -translate-x-full"
@@ -413,7 +413,7 @@ export function DashboardShell({ children }) {
           </aside>
 
           <div className="min-w-0 flex-1">
-            <header className="flex min-h-[4.25rem] items-center gap-2 rounded-2xl border border-[var(--border)] bg-white px-3 shadow-sm sm:gap-3 sm:px-5">
+            <header className="flex min-h-[4.25rem] items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] px-3 shadow-sm sm:gap-3 sm:px-5">
               <button
                 type="button"
                 aria-label="Open dashboard menu"

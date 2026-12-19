@@ -29,6 +29,13 @@ export class TuitionApplicationError extends Error {
   }
 }
 
+export class DashboardRecordsError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "DashboardRecordsError";
+  }
+}
+
 export class AdminModerationError extends Error {
   constructor(message) {
     super(message);
@@ -76,9 +83,9 @@ async function requestAdminTuitions(path, accessToken, method = "GET") {
   return payload.data;
 }
 
-export async function getPendingAdminTuitions(accessToken) {
+export async function getAdminTuitions(accessToken) {
   const tuitions = await requestAdminTuitions(
-    "/api/tuitions/admin/pending",
+    "/api/tuitions/admin/all",
     accessToken,
   );
   if (!Array.isArray(tuitions)) throw new DashboardApiError();
@@ -124,13 +131,6 @@ export async function submitTuitionApplication(
     throw new DashboardApiError();
   }
 
-  let payload;
-  try {
-    payload = await response.json();
-  } catch {
-    throw new DashboardApiError();
-  }
-
   if (response.status === 401) throw new DashboardAuthenticationError();
   if (response.status === 403) {
     throw new TuitionApplicationError(
@@ -142,6 +142,14 @@ export async function submitTuitionApplication(
       "Tuition applications are not available right now.",
     );
   }
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new DashboardApiError();
+  }
+
   if (!response.ok || !payload?.success) {
     throw new TuitionApplicationError(
       typeof payload?.message === "string"
@@ -234,4 +242,62 @@ export async function getDashboardStatistics(role, accessToken) {
   }
 
   return payload.data;
+}
+
+export async function getDashboardRecords(accessToken, path, collectionKey) {
+  let response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}${path}`, {
+      cache: "no-store",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+  } catch {
+    throw new DashboardApiError();
+  }
+
+  if (response.status === 401) throw new DashboardAuthenticationError();
+  if (response.status === 403) {
+    throw new DashboardRecordsError(
+      "Your account is not authorized to view this information.",
+    );
+  }
+  if (response.status === 404) {
+    throw new DashboardRecordsError(
+      "This dashboard section is not available from the service yet.",
+    );
+  }
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new DashboardApiError();
+  }
+
+  if (!response.ok || !payload?.success) {
+    throw new DashboardRecordsError(
+      typeof payload?.message === "string"
+        ? payload.message
+        : "Dashboard information could not be loaded.",
+    );
+  }
+
+  const records = Array.isArray(payload.data)
+    ? payload.data
+    : Array.isArray(payload.data?.[collectionKey])
+      ? payload.data[collectionKey]
+      : Array.isArray(payload.data?.items)
+        ? payload.data.items
+        : null;
+  if (!records) {
+    throw new DashboardApiError(
+      "The dashboard service returned an unexpected response.",
+    );
+  }
+
+  return records;
 }
