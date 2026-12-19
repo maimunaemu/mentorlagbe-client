@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { MarketplaceTuitionCard } from "@/components/tuition/MarketplaceTuitionCard";
+import { Button } from "@/components/ui/Button";
 
 const subjects = ["Math", "Physics", "Programming", "IELTS"];
 const classLevels = [
@@ -19,7 +20,7 @@ function TuitionCardSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden rounded-card border border-[var(--border)] bg-white"
+      className="overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface-card)]"
     >
       <div className="aspect-[16/7] animate-pulse bg-[var(--lavender)]" />
       <div className="space-y-4 p-5">
@@ -60,7 +61,7 @@ export function TuitionMarketplaceSkeleton({ fullPage = false }) {
 
         <div
           aria-hidden="true"
-          className="mt-8 animate-pulse rounded-panel border border-[var(--border)] bg-white p-4 sm:p-6"
+          className="mt-8 animate-pulse rounded-panel border border-[var(--border)] bg-[var(--surface-card)] p-4 sm:p-6"
         >
           <div className="h-12 rounded-xl bg-[var(--lavender)]" />
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -185,7 +186,7 @@ export function TuitionMarketplace({ initialFilters, result }) {
 
         <section
           aria-label="Search and filter tuition listings"
-          className="mt-7 rounded-panel border border-[var(--border)] bg-white p-4 shadow-sm sm:p-6"
+          className="sticky top-[4.5rem] z-30 mt-7 rounded-panel border border-[var(--border)] bg-[var(--surface-card)] p-4 shadow-card sm:p-6"
         >
           <form
             role="search"
@@ -212,12 +213,9 @@ export function TuitionMarketplace({ initialFilters, result }) {
                 className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] pl-12 pr-4 text-sm text-[var(--charcoal)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
               />
             </label>
-            <button
-              type="submit"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-[var(--brand-primary)] px-6 text-sm font-semibold text-white transition hover:bg-[var(--brand-primary-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
-            >
+            <Button type="submit" className="h-12 px-6">
               Search
-            </button>
+            </Button>
           </form>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
@@ -234,7 +232,7 @@ export function TuitionMarketplace({ initialFilters, result }) {
                     page: 1,
                   })
                 }
-                className="h-11 w-full rounded-xl border border-[var(--border)] bg-white px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+                className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
               >
                 <option value="">All subjects</option>
                 {availableSubjects.map((subject) => (
@@ -258,7 +256,7 @@ export function TuitionMarketplace({ initialFilters, result }) {
                     page: 1,
                   })
                 }
-                className="h-11 w-full rounded-xl border border-[var(--border)] bg-white px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+                className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
               >
                 <option value="">All class levels</option>
                 {availableClassLevels.map((classLevel) => (
@@ -282,7 +280,7 @@ export function TuitionMarketplace({ initialFilters, result }) {
                     page: 1,
                   })
                 }
-                className="h-11 w-full rounded-xl border border-[var(--border)] bg-white px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+                className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
               >
                 <option value="">Online or offline</option>
                 <option value="Online">Online</option>
@@ -290,14 +288,15 @@ export function TuitionMarketplace({ initialFilters, result }) {
               </select>
             </label>
 
-            <button
+            <Button
               type="button"
+              variant="secondary"
               onClick={clearFilters}
               disabled={!hasActiveFilters}
-              className="mt-auto inline-flex h-11 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-sm font-semibold text-[var(--brand-primary)] transition hover:border-[var(--brand-lilac)] hover:bg-[var(--lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2 lg:col-span-1"
+              className="mt-auto h-11 px-4 text-[var(--brand-primary)] sm:col-span-2 lg:col-span-1"
             >
               Clear filters
-            </button>
+            </Button>
           </div>
 
           {selectedFilters.length > 0 && (
@@ -344,7 +343,7 @@ export function TuitionMarketplace({ initialFilters, result }) {
           {isPending ? (
             <TuitionResultsSkeleton />
           ) : result.status === "error" ? (
-            <div className="rounded-panel border border-[var(--border)] bg-white px-5 py-10 text-center sm:px-8">
+            <div className="rounded-panel border border-[var(--border)] bg-[var(--surface-card)] px-5 py-10 text-center sm:px-8">
               <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[var(--lavender)] text-[var(--brand-primary)]">
                 <svg
                   aria-hidden="true"
@@ -376,7 +375,7 @@ export function TuitionMarketplace({ initialFilters, result }) {
               </button>
             </div>
           ) : result.tuitions.length === 0 ? (
-            <div className="rounded-panel border border-[var(--border)] bg-white px-5 py-10 text-center sm:px-8 sm:py-12">
+            <div className="rounded-panel border border-[var(--border)] bg-[var(--surface-card)] px-5 py-10 text-center sm:px-8 sm:py-12">
               <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[var(--lavender)] text-[var(--brand-primary)]">
                 <svg
                   aria-hidden="true"
@@ -423,31 +422,50 @@ export function TuitionMarketplace({ initialFilters, result }) {
               {result.totalPages > 1 && (
                 <nav
                   aria-label="Tuition results pages"
-                  className="mt-8 flex items-center justify-center gap-3"
+                  className="mt-8 flex flex-wrap items-center justify-center gap-2"
                 >
-                  <button
-                    type="button"
-                    disabled={filters.page <= 1}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={filters.page <= 1 || isPending}
                     onClick={() =>
                       applyFilters({ ...filters, page: filters.page - 1 })
                     }
-                    className="inline-flex h-10 items-center justify-center rounded-full border border-[var(--border)] px-4 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     Previous
-                  </button>
-                  <span className="text-sm text-[var(--muted)]">
-                    Page {filters.page} of {result.totalPages}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={filters.page >= result.totalPages}
+                  </Button>
+                  {Array.from(
+                    {
+                      length: Math.min(result.totalPages, 5),
+                    },
+                    (_, index) =>
+                      Math.max(
+                        1,
+                        Math.min(filters.page - 2, result.totalPages - 4),
+                      ) + index,
+                  ).map((page) => (
+                    <Button
+                      key={page}
+                      size="sm"
+                      variant={page === filters.page ? "primary" : "secondary"}
+                      aria-current={page === filters.page ? "page" : undefined}
+                      disabled={isPending}
+                      onClick={() => applyFilters({ ...filters, page })}
+                      className="min-w-10 px-3"
+                    >
+                      {page}
+                    </Button>
+                  ))}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={filters.page >= result.totalPages || isPending}
                     onClick={() =>
                       applyFilters({ ...filters, page: filters.page + 1 })
                     }
-                    className="inline-flex h-10 items-center justify-center rounded-full border border-[var(--border)] px-4 text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-[var(--lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     Next
-                  </button>
+                  </Button>
                 </nav>
               )}
             </>

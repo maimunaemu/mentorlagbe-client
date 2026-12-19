@@ -1,15 +1,15 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { getFeaturedTuitions } from "@/lib/api";
 import { TuitionCard } from "@/components/tuition/TuitionCard";
+import { Button } from "@/components/ui/Button";
 
 function TuitionSkeleton() {
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid auto-rows-fr gap-5 md:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="h-[430px] animate-pulse rounded-card border border-[var(--border)] bg-white"
+          className="h-[430px] animate-pulse rounded-card border border-[var(--border)] bg-[var(--surface-card)]"
         >
           <div className="h-40 rounded-t-[24px] bg-[var(--lavender)]" />
           <div className="m-5 h-5 w-3/4 rounded bg-[var(--lavender)]" />
@@ -25,7 +25,7 @@ async function TuitionList() {
 
   if (result.status === "error") {
     return (
-      <div className="rounded-panel border border-[var(--border)] bg-white px-6 py-12 text-center">
+      <div className="rounded-panel border border-[var(--border)] bg-[var(--surface-card)] px-6 py-12 text-center">
         <p className="text-base font-semibold text-[var(--charcoal)]">
           Tuition listings are temporarily unavailable
         </p>
@@ -38,7 +38,7 @@ async function TuitionList() {
 
   if (result.tuitions.length === 0) {
     return (
-      <div className="rounded-panel border border-[var(--border)] bg-white px-6 py-12 text-center">
+      <div className="rounded-panel border border-[var(--border)] bg-[var(--surface-card)] px-6 py-12 text-center">
         <p className="text-base font-semibold text-[var(--charcoal)]">
           New tuition opportunities are being prepared
         </p>
@@ -60,7 +60,7 @@ async function TuitionList() {
 
 export function FeaturedTuitions() {
   return (
-    <section id="featured-tuitions" className="bg-white py-section sm:py-section-lg">
+    <section id="featured-tuitions" className="bg-[var(--surface-card)] py-section sm:py-section-lg">
       <div className="container-shell">
         <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
           <div className="max-w-2xl">
@@ -71,12 +71,9 @@ export function FeaturedTuitions() {
               Featured tuitions
             </h2>
           </div>
-          <Link
-            href="/tuitions"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--border)] bg-white px-5 text-sm font-bold text-[var(--charcoal)] transition hover:border-[var(--brand-lilac)] hover:bg-[var(--lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
-          >
+          <Button href="/tuitions" variant="secondary">
             Browse all tuitions
-          </Link>
+          </Button>
         </div>
 
         <div className="mt-10">

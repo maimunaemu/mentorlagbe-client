@@ -25,8 +25,8 @@ export function MarketplaceTuitionCard({ tuition }) {
   const imageUrl = getSafeImageUrl(tuition.bannerImage);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-lilac)] hover:shadow-card">
-      <div className="relative aspect-[16/7] w-full shrink-0 overflow-hidden bg-[var(--lavender)]">
+    <article className="flex h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface-card)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-lilac)] hover:shadow-card">
+      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[var(--lavender)]">
         {imageUrl && !imageFailed ? (
           <Image
             src={imageUrl}
@@ -100,7 +100,7 @@ export function MarketplaceTuitionCard({ tuition }) {
               <p className="text-xs text-[var(--muted)]">Monthly fee</p>
               <p className="mt-0.5 truncate font-bold text-[var(--charcoal)]">
                 {typeof tuition.monthlyFee === "number"
-                  ? `$${tuition.monthlyFee}`
+                  ? `৳${tuition.monthlyFee.toLocaleString("en-BD")}`
                   : "Not listed"}
               </p>
             </div>

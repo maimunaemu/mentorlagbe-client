@@ -16,9 +16,16 @@ export class DashboardAuthenticationError extends Error {
 }
 
 export class DashboardApiError extends Error {
-  constructor() {
-    super("The dashboard service is temporarily unavailable.");
+  constructor(message = "The dashboard service is temporarily unavailable.") {
+    super(message);
     this.name = "DashboardApiError";
+  }
+}
+
+export class TuitionApplicationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "TuitionApplicationError";
   }
 }
 
@@ -93,6 +100,57 @@ export async function moderateAdminTuition(accessToken, id, decision) {
   );
   if (!tuition || typeof tuition !== "object") throw new DashboardApiError();
   return tuition;
+}
+
+export async function submitTuitionApplication(
+  accessToken,
+  tuitionId,
+  message,
+) {
+  let response;
+  try {
+    response = await fetch(`${getApiBaseUrl()}/api/applications`, {
+      method: "POST",
+      cache: "no-store",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({ tuitionId, message }),
+    });
+  } catch {
+    throw new DashboardApiError();
+  }
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new DashboardApiError();
+  }
+
+  if (response.status === 401) throw new DashboardAuthenticationError();
+  if (response.status === 403) {
+    throw new TuitionApplicationError(
+      "Only student accounts can apply for a tuition.",
+    );
+  }
+  if (response.status === 404) {
+    throw new TuitionApplicationError(
+      "Tuition applications are not available right now.",
+    );
+  }
+  if (!response.ok || !payload?.success) {
+    throw new TuitionApplicationError(
+      typeof payload?.message === "string"
+        ? payload.message
+        : "Your application could not be submitted. Please try again.",
+    );
+  }
+
+  return payload.data;
 }
 
 async function getAccessToken() {

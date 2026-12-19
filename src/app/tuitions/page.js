@@ -24,7 +24,13 @@ async function TuitionResults({ searchParams }) {
   };
   const result = await getTuitions(filters);
 
-  return <TuitionMarketplace initialFilters={filters} result={result} />;
+  return (
+    <TuitionMarketplace
+      key={JSON.stringify(filters)}
+      initialFilters={filters}
+      result={result}
+    />
+  );
 }
 
 export default function TuitionsPage({ searchParams }) {

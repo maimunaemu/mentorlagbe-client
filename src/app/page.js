@@ -1,146 +1,125 @@
-import { Button } from "@/components/ui/Button";
-import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
+import Image from "next/image";
 import Link from "next/link";
+import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
+import { HomeSearchPanel } from "@/components/home/HomeSearchPanel";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Button } from "@/components/ui/Button";
+import { Badge, SectionHeading } from "@/components/ui/Primitives";
 
 const subjects = [
   {
-    name: "Math",
+    name: "Mathematics",
+    shortName: "Math",
     code: "MATH",
-    description: "Build confidence through structured problem-solving.",
+    description: "Build problem-solving confidence, one concept at a time.",
+    className: "md:col-span-2 md:row-span-2",
+    tone: "bg-[var(--brand-plum)] text-white",
   },
   {
     name: "Physics",
     code: "PHYS",
-    description: "Understand concepts, equations, and real-world systems.",
+    description: "Connect equations with the world around you.",
+    className: "md:col-span-2",
+    tone: "bg-[var(--lavender)] text-[var(--charcoal)]",
   },
   {
     name: "Programming",
     code: "CODE",
-    description: "Learn practical coding from fundamentals to projects.",
+    description: "Learn by making useful things.",
+    className: "md:col-span-1",
+    tone: "bg-[var(--accent-gold-soft)] text-[var(--charcoal)]",
   },
   {
     name: "IELTS",
-    code: "LANG",
-    description: "Prepare strategically for every part of the exam.",
+    code: "IELTS",
+    description: "Prepare with a focused study plan.",
+    className: "md:col-span-1",
+    tone: "bg-[var(--surface-card)] text-[var(--charcoal)]",
+  },
+  {
+    name: "Chemistry",
+    code: "CHEM",
+    description: "Make the details easier to understand.",
+    className: "md:col-span-2",
+    tone: "bg-[var(--surface-card)] text-[var(--charcoal)]",
+  },
+  {
+    name: "Accounting",
+    code: "ACCT",
+    description: "Practice with clear, step-by-step guidance.",
+    className: "md:col-span-2",
+    tone: "bg-[var(--lavender)] text-[var(--charcoal)]",
   },
 ];
 
-const steps = [
-  {
-    number: "01",
-    title: "Students: Find a match",
-    description: "Browse approved tuition posts by subject, class level, and learning mode.",
-  },
-  {
-    number: "02",
-    title: "Students: Apply with clarity",
-    description: "Review the tutor, fee, and details before applying through the upcoming student account flow.",
-  },
-  {
-    number: "03",
-    title: "Tutors: Post an opportunity",
-    description: "Tutor posting is planned as a short submission followed by review; approved posts appear in the marketplace.",
-  },
-];
-
-const planGroups = [
-  {
-    audience: "For Students",
-    cta: "Explore student plans",
-    plans: [
-      {
-        name: "Free",
-        price: "$0",
-        description: "Browse approved public tuition listings.",
-      },
-      {
-        name: "Pro",
-        price: "$10",
-        description: "Student Pro benefits are being prepared.",
-      },
-    ],
-  },
-  {
-    audience: "For Tutors",
-    cta: "Explore tutor plans",
-    plans: [
-      {
-        name: "Free",
-        price: "$0",
-        description: "Create up to 2 tuition posts.",
-      },
-      {
-        name: "Pro",
-        price: "$15",
-        description: "Create tuition posts without the free-plan limit.",
-      },
-    ],
-  },
+const trustPoints = [
+  ["Admin-reviewed listings", "Tuition posts are reviewed before appearing publicly."],
+  ["Clear expectations", "Compare subject, level, mode, fee, and schedule details."],
+  ["Role-based workspaces", "Students, tutors, and admins see relevant account tools."],
+  ["Free to get started", "Browse the marketplace and create an account at no cost."],
 ];
 
 export default function Home() {
   return (
     <main>
-      <section className="overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
-        <div className="container-shell grid items-center gap-12 py-16 lg:min-h-[640px] lg:grid-cols-[1.05fr_.95fr] lg:py-20">
-          <div className="relative z-10 max-w-2xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--brand-lilac)] bg-white px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-plum)]">
-              <span className="size-2 rounded-full bg-[var(--brand-primary)]" />
-              Smart tuition and mentorship
-            </div>
-            <h1 className="text-display text-[var(--charcoal)]">
-              Find guidance.
-              <span className="block text-[var(--brand-primary)]">Build confidence.</span>
+      <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
+        <div
+          aria-hidden="true"
+          className="absolute -right-36 -top-32 size-[32rem] rounded-full bg-[var(--brand-lilac)]/25 blur-3xl"
+        />
+        <div className="container-shell relative grid items-center gap-8 py-12 sm:py-16 lg:min-h-[680px] lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:py-20">
+          <div className="z-10 max-w-2xl animate-rise-in">
+            <Badge className="border border-[var(--brand-lilac)] bg-[var(--surface-card)] text-[var(--brand-plum)]">
+              Tuition and mentorship in Bangladesh
+            </Badge>
+            <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2.35rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.045em] text-[var(--charcoal)]">
+              Find a tutor for the
+              <span className="block text-[var(--brand-primary)]">
+                next thing you want to learn.
+              </span>
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
-              MentorLagbe connects learners with tutors and mentors for focused private tuition and purposeful growth.
+            <p className="mt-5 max-w-xl text-base leading-7 text-[var(--muted)]">
+              Search reviewed tuition opportunities, compare the details, and
+              choose a learning path that fits your goals.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href="/tuitions" size="lg">
-                Browse Tuitions
-              </Button>
-              <Button href="/become-tutor" variant="secondary" size="lg">
-                Become a Tutor
-              </Button>
+            <div className="mt-7">
+              <HomeSearchPanel />
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[var(--muted)]">
+              <span className="inline-flex items-center gap-2">
+                <span className="size-2 rounded-full bg-emerald-500" />
+                Approved listings
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="size-2 rounded-full bg-[var(--accent-gold)]" />
+                Online and in-person
+              </span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[480px]" aria-label="MentorLagbe learning journey">
-            <div className="absolute -inset-8 rounded-full bg-[var(--lavender)]/70 blur-2xl" />
-            <div className="relative overflow-hidden rounded-panel border border-white bg-white p-5 shadow-card sm:p-7">
-              <div className="rounded-card bg-[var(--brand-plum)] p-6 text-white">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-lilac)]">
-                  Your learning space
-                </p>
-                <div className="mt-8 flex items-center justify-between gap-5">
-                  <div>
-                    <p className="text-xl font-semibold">A clearer next step</p>
-                    <p className="mt-2 text-sm text-white/70">Goals, sessions, and guidance</p>
-                  </div>
-                  <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white text-[var(--brand-plum)]">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-8" fill="none">
-                      <path d="m3 9 9-5 9 5-9 5-9-5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                      <path d="M7 12v4.5c2.8 2 7.2 2 10 0V12" stroke="currentColor" strokeWidth="1.7" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="rounded-[20px] border border-[var(--border)] p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Discover</p>
-                  <p className="mt-3 font-bold text-[var(--charcoal)]">Relevant tutors</p>
-                </div>
-                <div className="rounded-[20px] bg-[var(--lavender)] p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--brand-primary)]">Progress</p>
-                  <p className="mt-3 font-bold text-[var(--charcoal)]">One step at a time</p>
-                </div>
-              </div>
-              <div className="mt-5 rounded-[20px] border border-[var(--border)] p-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-[var(--charcoal)]">Learning plan</span>
-                  <span className="text-[var(--brand-primary)]">Personal</span>
-                </div>
-              </div>
+          <div className="relative mx-auto w-full max-w-[560px] lg:ml-auto">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-[var(--brand-lilac)]/45 via-transparent to-[var(--accent-gold)]/20 blur-xl"
+            />
+            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[2rem] border border-white/80 bg-[var(--surface-card)] shadow-card">
+              <Image
+                src="/learning-together.svg"
+                alt="Illustration of a student and tutor learning together"
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 1023px) 100vw, 48vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-4 left-3 rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-4 py-3 shadow-card sm:-left-5 sm:bottom-8">
+              <p className="text-xs font-semibold text-[var(--muted)]">
+                Make learning personal
+              </p>
+              <p className="mt-1 text-sm font-bold text-[var(--charcoal)]">
+                A clearer path starts here
+              </p>
             </div>
           </div>
         </div>
@@ -148,142 +127,190 @@ export default function Home() {
 
       <FeaturedTuitions />
 
-      <section id="how-it-works" className="border-y border-[var(--border)] bg-[var(--lavender)] py-section sm:py-section-lg">
+      <section className="bg-[var(--background)] py-section sm:py-section-lg">
         <div className="container-shell">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-              A simple path forward
-            </p>
-            <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
-              How MentorLagbe works
-            </h2>
+          <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+            <SectionHeading
+              eyebrow="Explore by subject"
+              title="Start with the subject on your mind"
+              subtitle="Choose a topic to see currently approved opportunities. Counts are not shown unless the platform can verify them."
+              className="max-w-xl"
+            />
+            <Link
+              href="/tuitions"
+              className="text-sm font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-dark)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] lg:justify-self-end"
+            >
+              Browse every listing <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {steps.map((step) => (
-              <article
-                key={step.number}
-                className="relative min-h-72 rounded-panel border border-white/80 bg-white p-6 sm:p-8"
-              >
-                <span className="font-mono text-sm font-bold text-[var(--brand-primary)]">
-                  {step.number}
-                </span>
-                <div className="absolute right-6 top-6 grid size-12 place-items-center rounded-full border border-[var(--border)] text-[var(--brand-primary)]">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none">
-                    <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <h3 className="mt-20 text-card-title text-[var(--charcoal)]">{step.title}</h3>
-                <p className="mt-3 leading-7 text-[var(--muted)]">{step.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="popular-subjects" className="bg-[var(--surface)] py-section sm:py-section-lg">
-        <div className="container-shell">
-          <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-                Popular subjects
-              </p>
-              <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
-                Start with what matters to you
-              </h2>
-            </div>
-            <Button href="/tuitions" variant="secondary" size="md">
-              Explore all subjects
-            </Button>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2">
             {subjects.map((subject) => (
               <Link
                 key={subject.name}
-                href={`/tuitions?subject=${encodeURIComponent(subject.name)}`}
-                className="group min-h-64 rounded-card border border-[var(--border)] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-lilac)] hover:shadow-card"
+                href={`/tuitions?subject=${encodeURIComponent(subject.shortName || subject.name)}`}
+                className={`group flex min-h-48 flex-col rounded-2xl border border-[var(--border)] p-5 transition duration-300 hover:-translate-y-1 hover:shadow-card sm:p-6 ${subject.className} ${subject.tone}`}
               >
-                <div className="grid size-14 place-items-center rounded-2xl bg-[var(--lavender)] font-mono text-xs font-bold tracking-[0.08em] text-[var(--brand-primary)] transition group-hover:bg-[var(--brand-primary)] group-hover:text-white">
+                <span
+                  aria-hidden="true"
+                  className="grid size-11 place-items-center rounded-xl border border-current/15 bg-white/10 font-mono text-[10px] font-bold tracking-wide"
+                >
                   {subject.code}
+                </span>
+                <div className="mt-auto pt-8">
+                  <h3 className="font-heading text-lg font-bold">
+                    {subject.name}
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-6 opacity-80">
+                    {subject.description}
+                  </p>
                 </div>
-                <h3 className="mt-12 text-card-title text-[var(--charcoal)]">{subject.name}</h3>
-                <p className="mt-3 leading-7 text-[var(--muted)]">{subject.description}</p>
+                <span className="mt-4 text-xs font-semibold opacity-80 transition group-hover:translate-x-1">
+                  See opportunities <span aria-hidden="true">→</span>
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="pricing-preview" className="border-y border-[var(--border)] bg-[var(--surface)] py-section sm:py-section-lg">
+      <HowItWorks />
+
+      <section className="bg-[var(--background)] py-section sm:py-section-lg">
         <div className="container-shell">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-              Simple plan preview
-            </p>
-            <h2 className="mt-4 text-section-title text-[var(--charcoal)]">
-              Plans for learners and tutors
-            </h2>
+          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            <SectionHeading
+              eyebrow="Simple, transparent plans"
+              title="Start free. Choose more when you need it."
+              subtitle="Plan details for students and tutors, shown clearly before you decide."
+              className="max-w-2xl"
+            />
+            <Button href="/pricing" variant="secondary">
+              Compare plans
+            </Button>
           </div>
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {planGroups.map((group) => (
-              <article key={group.audience} className="rounded-panel border border-[var(--border)] bg-white p-5 sm:p-6">
-                <h3 className="text-card-title text-[var(--charcoal)]">{group.audience}</h3>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {group.plans.map((plan) => (
-                    <div key={plan.name} className="rounded-card bg-[var(--lavender)] p-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-                        {plan.name}
-                      </p>
-                      <p className="mt-2 text-3xl font-bold tracking-[-0.04em] text-[var(--charcoal)]">
-                        {plan.price}
-                      </p>
-                      <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-                        {plan.description}
-                      </p>
-                    </div>
-                  ))}
+          <div className="mt-9 grid gap-5 md:grid-cols-2">
+            {[
+              {
+                name: "For Students",
+                free: "Browse approved tuition posts",
+                pro: "Student Pro — $10",
+                href: "/pricing?role=student",
+                accent: "border-[var(--border)]",
+              },
+              {
+                name: "For Tutors",
+                free: "Create a profile and share tuition opportunities",
+                pro: "Tutor Pro — $15",
+                href: "/pricing?role=tutor",
+                accent: "border-[var(--accent-gold)]",
+              },
+            ].map((plan) => (
+              <article
+                key={plan.name}
+                className={`rounded-2xl border bg-[var(--surface-card)] p-6 shadow-sm sm:p-7 ${plan.accent}`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="font-heading text-lg font-bold text-[var(--charcoal)]">
+                    {plan.name}
+                  </h3>
+                  <Badge variant={plan.name.includes("Tutor") ? "warning" : "default"}>
+                    Free + Pro
+                  </Badge>
                 </div>
-                <div className="mt-5">
-                  <Button href="/pricing" variant="secondary" size="sm">
-                    {group.cta}
-                  </Button>
-                </div>
+                <p className="mt-5 text-sm text-[var(--muted)]">{plan.free}</p>
+                <p className="mt-2 font-semibold text-[var(--charcoal)]">{plan.pro}</p>
+                <Link
+                  href={plan.href}
+                  className="mt-6 inline-flex min-h-10 items-center text-sm font-bold text-[var(--brand-primary)] hover:text-[var(--brand-primary-dark)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
+                >
+                  View plan details <span className="ml-1" aria-hidden="true">→</span>
+                </Link>
               </article>
             ))}
           </div>
-          <p className="mt-6 text-center text-sm leading-6 text-[var(--muted)]">
-            Pricing is an informational preview. Payments and plan activation are not connected yet.
+          <p className="mt-4 text-center text-xs text-[var(--muted)]">
+            Pro pricing is shown as listed; checkout and plan activation require
+            payment service support.
           </p>
         </div>
       </section>
 
-      <section className="bg-white py-section sm:py-section-lg">
-        <div className="container-shell">
-          <div className="grid gap-8 rounded-panel border border-[var(--border)] bg-[var(--lavender)] p-6 sm:p-10 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-                Built around trust
-              </p>
-              <h2 className="mt-4 max-w-xl text-section-title text-[var(--charcoal)]">
-                Useful details, clear expectations
-              </h2>
-              <p className="mt-4 max-w-xl leading-7 text-[var(--muted)]">
-                We focus on practical tuition information and avoid unverified counts or testimonials.
-              </p>
-            </div>
-            <ul className="grid gap-3">
-              {[
-                "Public listings show approved, active opportunities",
-                "Review the subject, class level, mode, fee, and tutor",
-                "No unverified platform statistics or testimonials",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-4 text-sm font-semibold text-[var(--charcoal)]">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--brand-primary)] text-xs text-white" aria-hidden="true">
-                    ✓
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+      <section className="border-y border-[var(--border)] bg-[var(--surface)] py-section sm:py-section-lg">
+        <div className="container-shell grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+          <SectionHeading
+            eyebrow="Built on clarity"
+            title="Trust the details, not inflated numbers"
+            subtitle="We focus on useful information and avoid displaying unverified platform statistics."
+            className="max-w-xl"
+          />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {trustPoints.map(([title, detail], index) => (
+              <li
+                key={title}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5"
+              >
+                <span className="font-mono text-xs font-bold text-[var(--brand-primary)]">
+                  0{index + 1}
+                </span>
+                <h3 className="mt-3 text-sm font-bold text-[var(--charcoal)]">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                  {detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-[var(--background)] py-section sm:py-section-lg">
+        <div className="container-shell flex flex-col gap-6 rounded-panel border border-[var(--border)] bg-[var(--surface-card)] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
+              Our approach
+            </p>
+            <h2 className="mt-3 text-section-title text-[var(--charcoal)]">
+              Built around clear learning goals
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+              MentorLagbe brings tuition details, review steps, and role-based
+              tools together without relying on unverified success claims.
+            </p>
+          </div>
+          <Button href="/about" variant="secondary">
+            About MentorLagbe
+          </Button>
+        </div>
+      </section>
+
+      <section className="bg-[var(--brand-plum)] py-12 text-white sm:py-16">
+        <div className="container-shell flex flex-col gap-6 rounded-2xl sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-lilac)]">
+              Take your next step
+            </p>
+            <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
+              Learning works better when it fits you.
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-white/75">
+              Join as a learner or tutor and build a profile around your goals.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:min-w-48">
+            <Button
+              href="/sign-up?role=student"
+              className="bg-white text-[var(--brand-plum)] shadow-none hover:bg-[var(--lavender)]"
+            >
+              Join as a Student
+            </Button>
+            <Button
+              href="/sign-up?role=tutor"
+              variant="secondary"
+              className="border-white/30 bg-transparent text-white hover:bg-white/10"
+            >
+              Join as a Tutor
+            </Button>
           </div>
         </div>
       </section>

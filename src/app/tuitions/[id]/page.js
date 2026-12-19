@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTuition } from "@/lib/api";
-import { Button } from "@/components/ui/Button";
+import { TuitionApplicationForm } from "@/components/tuition/TuitionApplicationForm";
 
 async function TuitionDetails({ params }) {
   const { id } = await params;
@@ -11,7 +11,7 @@ async function TuitionDetails({ params }) {
   return (
     <main className="bg-[var(--surface)] py-page sm:py-page-lg">
       <div className="container-shell max-w-4xl">
-        <article className="overflow-hidden rounded-panel border border-[var(--border)] bg-white">
+        <article className="overflow-hidden rounded-panel border border-[var(--border)] bg-[var(--surface-card)]">
           <div className="h-56 bg-[var(--lavender)]" />
           <div className="p-6 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
@@ -26,19 +26,22 @@ async function TuitionDetails({ params }) {
                 ["Level", tuition.classLevel],
                 ["Mode", tuition.mode],
                 ["Location", tuition.location || "Not specified"],
-                ["Monthly fee", typeof tuition.monthlyFee === "number" ? `$${tuition.monthlyFee}` : "Not listed"],
+                [
+                  "Monthly fee",
+                  typeof tuition.monthlyFee === "number"
+                    ? `৳${tuition.monthlyFee.toLocaleString("en-BD")}`
+                    : "Not listed",
+                ],
                 ["Days per week", tuition.daysPerWeek],
                 ["Tutor", tuition.tutorName || "Not listed"],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl border border-[var(--border)] p-4">
+                <div key={label} className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-4">
                   <dt className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">{label}</dt>
                   <dd className="mt-2 font-bold text-[var(--charcoal)]">{value || "Not listed"}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-8">
-              <Button href="/sign-in" size="lg">Sign in to apply</Button>
-            </div>
+            <TuitionApplicationForm tuitionId={String(tuition.id || id)} />
           </div>
         </article>
       </div>
@@ -52,7 +55,7 @@ export default function TuitionDetailsPage({ params }) {
       fallback={
         <main className="bg-[var(--surface)] py-page sm:py-page-lg">
           <div className="container-shell max-w-4xl">
-            <div className="h-[620px] animate-pulse rounded-panel border border-[var(--border)] bg-white" />
+            <div className="h-[620px] animate-pulse rounded-panel border border-[var(--border)] bg-[var(--surface-card)]" />
           </div>
         </main>
       }
