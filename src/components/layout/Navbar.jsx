@@ -45,7 +45,7 @@ function getImageUrl(value) {
 }
 
 function Avatar({ user }) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const [failedImageUrl, setFailedImageUrl] = useState("");
   const image = getImageUrl(user.image);
   const initials = (user.name || user.email || "Account")
     .trim()
@@ -57,7 +57,7 @@ function Avatar({ user }) {
 
   return (
     <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--lavender)] text-xs font-bold text-[var(--brand-plum)]">
-      {image && !imageFailed ? (
+      {image && failedImageUrl !== image ? (
         <Image
           src={image}
           alt=""
@@ -65,7 +65,7 @@ function Avatar({ user }) {
           sizes="36px"
           unoptimized
           className="object-cover"
-          onError={() => setImageFailed(true)}
+          onError={() => setFailedImageUrl(image)}
         />
       ) : (
         initials || "U"
@@ -239,6 +239,28 @@ export function Navbar() {
     return () => {
       active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    function handleProfileUpdated(event) {
+      const updatedProfile = event.detail?.user;
+      if (
+        !updatedProfile ||
+        typeof updatedProfile.email !== "string" ||
+        !dashboardPaths[updatedProfile.role]
+      ) {
+        return;
+      }
+      setProfile(updatedProfile);
+      setSessionStatus("authenticated");
+    }
+
+    window.addEventListener("mentorlagbe:profile-updated", handleProfileUpdated);
+    return () =>
+      window.removeEventListener(
+        "mentorlagbe:profile-updated",
+        handleProfileUpdated,
+      );
   }, []);
 
   async function handleSignOut() {

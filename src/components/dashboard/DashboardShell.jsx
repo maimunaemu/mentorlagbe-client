@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   DashboardAuthenticationError,
@@ -175,7 +181,7 @@ function getSafeImageUrl(value) {
 }
 
 function ProfileAvatar({ user }) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const [failedImageUrl, setFailedImageUrl] = useState("");
   const imageUrl = getSafeImageUrl(user.image);
   const initials = (user.name || "Account")
     .trim()
@@ -187,7 +193,7 @@ function ProfileAvatar({ user }) {
 
   return (
     <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--lavender)] text-sm font-bold text-[var(--brand-plum)]">
-      {imageUrl && !imageFailed ? (
+      {imageUrl && failedImageUrl !== imageUrl ? (
         <Image
           src={imageUrl}
           alt={`${user.name || "User"} profile`}
@@ -195,7 +201,7 @@ function ProfileAvatar({ user }) {
           sizes="40px"
           className="object-cover"
           unoptimized
-          onError={() => setImageFailed(true)}
+          onError={() => setFailedImageUrl(imageUrl)}
         />
       ) : (
         initials || "A"
@@ -234,6 +240,27 @@ export function DashboardShell({ children }) {
   const [retryCount, setRetryCount] = useState(0);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  const notifyProfileUpdated = useCallback((user) => {
+    window.dispatchEvent(
+      new CustomEvent("mentorlagbe:profile-updated", { detail: { user } }),
+    );
+  }, []);
+
+  const refreshSession = useCallback(async () => {
+    const refreshedSession = await getVerifiedDashboardSession();
+    setSession(refreshedSession);
+    notifyProfileUpdated(refreshedSession.user);
+    return refreshedSession;
+  }, [notifyProfileUpdated]);
+
+  const updateDashboardUser = useCallback(
+    (user) => {
+      setSession((current) => (current ? { ...current, user } : current));
+      notifyProfileUpdated(user);
+    },
+    [notifyProfileUpdated],
+  );
 
   useEffect(() => {
     let active = true;
@@ -307,7 +334,12 @@ export function DashboardShell({ children }) {
 
   return (
     <DashboardSessionContext.Provider
-      value={{ user, accessToken: session.accessToken }}
+      value={{
+        user,
+        accessToken: session.accessToken,
+        refreshSession,
+        updateDashboardUser,
+      }}
     >
       <div className="container-shell py-5 sm:py-7">
         {mobileSidebarOpen && (
