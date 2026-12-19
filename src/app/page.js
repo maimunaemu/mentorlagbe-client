@@ -4,7 +4,7 @@ import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
 import { HomeSearchPanel } from "@/components/home/HomeSearchPanel";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Button } from "@/components/ui/Button";
-import { Badge, SectionHeading } from "@/components/ui/Primitives";
+import { Badge, Container, SectionHeading } from "@/components/ui/Primitives";
 
 const subjects = [
   {
@@ -62,37 +62,54 @@ const trustPoints = [
 export default function Home() {
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="relative isolate overflow-hidden bg-[#17113b] text-white">
+        <div aria-hidden="true" className="home-hero-mesh absolute inset-0" />
         <div
           aria-hidden="true"
-          className="absolute -right-36 -top-32 size-[32rem] rounded-full bg-[var(--brand-lilac)]/25 blur-3xl"
+          className="home-hero-grid pointer-events-none absolute inset-0"
         />
-        <div className="container-shell relative grid items-center gap-8 py-12 sm:py-16 lg:min-h-[680px] lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:py-20">
+        <div
+          aria-hidden="true"
+          className="home-float pointer-events-none absolute -left-28 top-24 size-64 rounded-full bg-fuchsia-500/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="home-float home-float-delayed pointer-events-none absolute -right-20 bottom-10 size-72 rounded-full bg-amber-300/15 blur-3xl"
+        />
+        <Container className="relative grid items-center gap-10 py-14 sm:py-18 lg:min-h-[680px] lg:grid-cols-[1.08fr_.92fr] lg:gap-12 lg:py-20">
           <div className="z-10 max-w-2xl animate-rise-in">
-            <Badge className="border border-[var(--brand-lilac)] bg-[var(--surface-card)] text-[var(--brand-plum)]">
-              Tuition and mentorship in Bangladesh
-            </Badge>
-            <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2.35rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.045em] text-[var(--charcoal)]">
-              Find a tutor for the
-              <span className="block text-[var(--brand-primary)]">
-                next thing you want to learn.
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold tracking-wide text-violet-100 shadow-sm backdrop-blur-md">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-amber-300 shadow-[0_0_12px_rgba(252,211,77,.8)]"
+              />
+              Bangladesh&apos;s tuition marketplace
+            </span>
+            <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2.2rem,4.7vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.045em] text-white">
+              Find Your Ideal Tutor or{" "}
+              <span className="home-gradient-text">
+                Mentorship Batch Today
               </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[var(--muted)]">
-              Search reviewed tuition opportunities, compare the details, and
-              choose a learning path that fits your goals.
+            <p className="mt-5 max-w-xl text-base leading-7 text-violet-100/85 sm:text-lg">
+              Explore reviewed tuition opportunities, compare the details, and
+              find a learning path that fits your goals.
             </p>
             <div className="mt-7">
               <HomeSearchPanel />
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[var(--muted)]">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-violet-100/80">
               <span className="inline-flex items-center gap-2">
-                <span className="size-2 rounded-full bg-emerald-500" />
-                Approved listings
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 text-emerald-300" fill="none">
+                  <path d="m4 10 4 4 8-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Admin-reviewed listings
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="size-2 rounded-full bg-[var(--accent-gold)]" />
-                Online and in-person
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 text-amber-300" fill="none">
+                  <path d="M3 6.5h8v7H3zM11 9h3l3 3v1.5h-6zM6 16a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM14 16a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                </svg>
+                Online and in-person learning
               </span>
             </div>
           </div>
@@ -100,9 +117,9 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-[560px] lg:ml-auto">
             <div
               aria-hidden="true"
-              className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-[var(--brand-lilac)]/45 via-transparent to-[var(--accent-gold)]/20 blur-xl"
+              className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-violet-400/40 via-fuchsia-400/15 to-amber-300/30 blur-xl"
             />
-            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[2rem] border border-white/80 bg-[var(--surface-card)] shadow-card">
+            <div className="home-float relative aspect-[1.12/1] overflow-hidden rounded-[2rem] border border-white/50 bg-white/90 p-2 shadow-[0_32px_90px_rgba(5,3,22,0.42)] sm:p-3">
               <Image
                 src="/learning-together.svg"
                 alt="Illustration of a student and tutor learning together"
@@ -110,19 +127,42 @@ export default function Home() {
                 priority
                 unoptimized
                 sizes="(max-width: 1023px) 100vw, 48vw"
-                className="object-cover"
+                className="rounded-[1.5rem] object-cover"
               />
             </div>
-            <div className="absolute -bottom-4 left-3 rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-4 py-3 shadow-card sm:-left-5 sm:bottom-8">
-              <p className="text-xs font-semibold text-[var(--muted)]">
-                Make learning personal
-              </p>
-              <p className="mt-1 text-sm font-bold text-[var(--charcoal)]">
-                A clearer path starts here
-              </p>
+            <div className="home-float home-float-delayed absolute -left-2 top-5 z-10 flex max-w-[195px] items-center gap-3 rounded-2xl border border-white/60 bg-[var(--surface-card)]/95 p-3 shadow-card backdrop-blur sm:-left-7 sm:top-10 sm:p-4">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none">
+                  <path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>
+                <span className="block text-xs font-bold text-[var(--charcoal)]">
+                  Admin-reviewed
+                </span>
+                <span className="mt-0.5 block text-[11px] text-[var(--muted)]">
+                  Tuition listings
+                </span>
+              </span>
+            </div>
+            <div className="home-float absolute -bottom-4 right-0 z-10 flex items-center gap-3 rounded-2xl border border-white/60 bg-[var(--surface-card)]/95 p-3 shadow-card backdrop-blur sm:-right-4 sm:bottom-7 sm:p-4">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-200">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none">
+                  <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M3 10h18M8 5v14" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+              </span>
+              <span>
+                <span className="block text-xs font-bold text-[var(--charcoal)]">
+                  Flexible learning
+                </span>
+                <span className="mt-0.5 block text-[11px] text-[var(--muted)]">
+                  Online or in person
+                </span>
+              </span>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       <FeaturedTuitions />

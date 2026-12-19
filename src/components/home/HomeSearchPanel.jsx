@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 
 const subjects = [
-  "Math",
-  "Physics",
-  "Programming",
-  "IELTS",
-  "Chemistry",
-  "Accounting",
+  ["Mathematics", "Math"],
+  ["Physics", "Physics"],
+  ["Programming", "Programming"],
+  ["IELTS", "IELTS"],
+  ["Chemistry", "Chemistry"],
+  ["Accounting", "Accounting"],
 ];
 
 export function HomeSearchPanel() {
@@ -30,9 +30,9 @@ export function HomeSearchPanel() {
   }
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-4 shadow-card sm:p-5">
+    <div className="rounded-2xl border border-white/20 bg-[var(--surface-card)]/95 p-4 shadow-[0_24px_70px_rgba(12,9,38,0.3)] backdrop-blur-xl sm:p-5">
       <p className="mb-4 text-sm font-bold text-[var(--charcoal)]">
-        Search approved tuition listings
+        Find a learning opportunity
       </p>
       <form onSubmit={handleSubmit} role="search" className="grid gap-3">
         <label className="min-w-0">
@@ -43,21 +43,21 @@ export function HomeSearchPanel() {
             onChange={(event) => setSearch(event.target.value)}
             maxLength={100}
             placeholder="What would you like to learn?"
-            className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-sm text-[var(--charcoal)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+            className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 text-sm text-[var(--charcoal)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20"
           />
         </label>
-        <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
           <label>
             <span className="sr-only">Subject</span>
             <select
               value={subject}
               onChange={(event) => setSubject(event.target.value)}
-              className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+              className="h-12 w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20"
             >
               <option value="">All subjects</option>
-              {subjects.map((option) => (
-                <option key={option} value={option}>
-                  {option}
+              {subjects.map(([label, value]) => (
+                <option key={value} value={value}>
+                  {label}
                 </option>
               ))}
             </select>
@@ -67,15 +67,18 @@ export function HomeSearchPanel() {
             <select
               value={mode}
               onChange={(event) => setMode(event.target.value)}
-              className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+              className="h-12 w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--charcoal)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20"
             >
               <option value="">Any mode</option>
               <option value="Online">Online</option>
               <option value="Offline">In person</option>
             </select>
           </label>
-          <Button type="submit" className="h-12 px-5">
-            Find tutors
+          <Button
+            type="submit"
+            className="home-shine h-12 whitespace-nowrap px-4"
+          >
+            Find Tutors
           </Button>
         </div>
       </form>
@@ -84,14 +87,14 @@ export function HomeSearchPanel() {
         <span className="mr-1 text-xs font-semibold text-[var(--muted)]">
           Popular:
         </span>
-        {subjects.map((item) => (
+        {subjects.map(([label, value]) => (
           <button
-            key={item}
+            key={value}
             type="button"
-            onClick={() => router.push(`/tuitions?subject=${encodeURIComponent(item)}`)}
+            onClick={() => router.push(`/tuitions?subject=${encodeURIComponent(value)}`)}
             className="rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition hover:border-[var(--brand-lilac)] hover:bg-[var(--lavender)] hover:text-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
           >
-            {item}
+            {label}
           </button>
         ))}
       </div>
