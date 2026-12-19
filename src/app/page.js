@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
-import { HomeSearchPanel } from "@/components/home/HomeSearchPanel";
 import { HomePricing } from "@/components/home/HomePricing";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
@@ -196,8 +195,36 @@ export default function Home() {
               Explore reviewed tuition opportunities, compare the details, and
               find a learning path that fits your goals.
             </p>
-            <div className="mt-7">
-              <HomeSearchPanel />
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Button
+                href="/tuitions"
+                size="lg"
+                className="home-shine w-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 !shadow-[0_12px_32px_rgba(139,92,246,0.42)] hover:!shadow-[0_18px_42px_rgba(217,70,239,0.48)] sm:w-auto"
+              >
+                Browse Tuitions
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="size-4"
+                >
+                  <path
+                    d="M4 10h12m-5-5 5 5-5 5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Button>
+              <Button
+                href="/sign-up?role=tutor"
+                variant="secondary"
+                size="lg"
+                className="w-full !border-white/30 !bg-white/10 !text-white backdrop-blur-md hover:!bg-white/15 sm:w-auto"
+              >
+                Become a Tutor
+              </Button>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-violet-100/80">
               <span className="inline-flex items-center gap-2">
