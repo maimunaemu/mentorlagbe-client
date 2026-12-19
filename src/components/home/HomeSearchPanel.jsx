@@ -76,7 +76,7 @@ export function HomeSearchPanel() {
           </label>
           <Button
             type="submit"
-            className="home-shine h-12 whitespace-nowrap px-4"
+            className="home-shine h-12 whitespace-nowrap px-4 dark:bg-violet-700 dark:hover:bg-violet-600"
           >
             Find Tutors
           </Button>
