@@ -1,3 +1,5 @@
+import { authClient } from "@/lib/auth-client";
+
 const roles = new Set(["student", "tutor", "admin"]);
 
 function getApiBaseUrl() {
@@ -141,6 +143,10 @@ async function fetchUserProfile(accessToken) {
 }
 
 export async function getVerifiedDashboardSession() {
+  const sessionResult = await authClient.getSession();
+  if (sessionResult.error) throw new DashboardApiError();
+  if (!sessionResult.data?.user) throw new DashboardAuthenticationError();
+
   const accessToken = await getAccessToken();
   const user = await fetchUserProfile(accessToken);
   return { accessToken, user };
