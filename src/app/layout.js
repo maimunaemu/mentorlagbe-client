@@ -44,6 +44,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
       data-theme="light"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
