@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/Primitives";
+import { ScrollReveal } from "@/components/home/ScrollReveal";
 
 const journeys = {
   student: [
@@ -22,7 +23,11 @@ export function HowItWorks() {
   const [audience, setAudience] = useState("student");
 
   return (
-    <section id="how-it-works" className="bg-[var(--surface)] py-section sm:py-section-lg">
+    <ScrollReveal
+      as="section"
+      id="how-it-works"
+      className="bg-[var(--surface)] py-section sm:py-section-lg"
+    >
       <div className="container-shell">
         <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <SectionHeading
@@ -58,8 +63,10 @@ export function HowItWorks() {
           </div>
         </div>
 
-        <ol
+        <ScrollReveal
+          as="ol"
           role="tabpanel"
+          stagger
           className="relative mt-10 grid gap-5 lg:grid-cols-2"
         >
           {journeys[audience].map(([title, description], index) => (
@@ -80,8 +87,8 @@ export function HowItWorks() {
               </div>
             </li>
           ))}
-        </ol>
+        </ScrollReveal>
       </div>
-    </section>
+    </ScrollReveal>
   );
 }

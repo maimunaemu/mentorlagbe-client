@@ -345,4 +345,9 @@ a {
     opacity: 1;
     transform: none;
   }
+
+  .subject-marquee-track {
+    animation: none !important;
+    transform: none;
+  }
 }

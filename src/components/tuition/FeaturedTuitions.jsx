@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getFeaturedTuitions } from "@/lib/api";
 import { TuitionCard } from "@/components/tuition/TuitionCard";
+import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { Button } from "@/components/ui/Button";
 
 function TuitionSkeleton() {
@@ -50,17 +51,25 @@ async function TuitionList() {
   }
 
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ScrollReveal
+      as="div"
+      stagger
+      className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+    >
       {result.tuitions.map((tuition) => (
         <TuitionCard key={tuition.id} tuition={tuition} />
       ))}
-    </div>
+    </ScrollReveal>
   );
 }
 
 export function FeaturedTuitions() {
   return (
-    <section id="featured-tuitions" className="bg-[var(--surface-card)] py-section sm:py-section-lg">
+    <ScrollReveal
+      as="section"
+      id="featured-tuitions"
+      className="bg-[var(--surface-card)] py-section sm:py-section-lg"
+    >
       <div className="container-shell">
         <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
           <div className="max-w-2xl">
@@ -82,6 +91,6 @@ export function FeaturedTuitions() {
           </Suspense>
         </div>
       </div>
-    </section>
+    </ScrollReveal>
   );
 }

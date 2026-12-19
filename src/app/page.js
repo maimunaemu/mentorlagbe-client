@@ -3,6 +3,8 @@ import Link from "next/link";
 import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
 import { HomeSearchPanel } from "@/components/home/HomeSearchPanel";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { ScrollReveal } from "@/components/home/ScrollReveal";
+import { SubjectMarquee } from "@/components/home/SubjectMarquee";
 import { Button } from "@/components/ui/Button";
 import { Badge, Container, SectionHeading } from "@/components/ui/Primitives";
 
@@ -165,9 +167,14 @@ export default function Home() {
         </Container>
       </section>
 
+      <SubjectMarquee />
+
       <FeaturedTuitions />
 
-      <section className="bg-[var(--background)] py-section sm:py-section-lg">
+      <ScrollReveal
+        as="section"
+        className="bg-[var(--background)] py-section sm:py-section-lg"
+      >
         <div className="container-shell">
           <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
             <SectionHeading
@@ -183,7 +190,11 @@ export default function Home() {
               Browse every listing <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <div className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2">
+          <ScrollReveal
+            as="div"
+            stagger
+            className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2"
+          >
             {subjects.map((subject) => (
               <Link
                 key={subject.name}
@@ -209,9 +220,9 @@ export default function Home() {
                 </span>
               </Link>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
-      </section>
+      </ScrollReveal>
 
       <HowItWorks />
 
