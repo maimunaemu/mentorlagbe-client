@@ -13,6 +13,7 @@ import {
   getDashboardStatistics,
 } from "@/lib/dashboard-api";
 import { uploadProfileImage } from "@/lib/profile-api";
+import { ProSubscribeButton } from "@/components/pricing/ProSubscribeButton";
 import {
   TutorTuitionError,
   createTutorTuition,
@@ -114,7 +115,7 @@ export function TutorPostTuition() {
             tuitions, or delete an existing post from My Tuitions.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <Button href="/pricing">Upgrade to Pro</Button>
+            <ProSubscribeButton label="Upgrade to Pro" className="" />
             <Button href="/dashboard/tutor/my-tuitions" variant="secondary">View my tuitions</Button>
           </div>
         </Card>

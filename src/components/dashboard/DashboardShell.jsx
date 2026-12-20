@@ -15,6 +15,7 @@ import {
   getVerifiedDashboardSession,
 } from "@/lib/dashboard-api";
 import { Logo } from "@/components/brand/Logo";
+import { Badge } from "@/components/ui/Primitives";
 
 const DashboardSessionContext = createContext(null);
 
@@ -437,8 +438,11 @@ export function DashboardShell({ children }) {
               }`}
             >
               {!sidebarCollapsed && (
-                <p className="truncate px-2 text-xs text-[var(--muted)]">
+                <p className="flex items-center gap-1.5 truncate px-2 text-xs text-[var(--muted)]">
                   Signed in as {roleTitle}
+                  {typeof user.plan === "string" && user.plan.toLowerCase() === "pro" && (
+                    <Badge variant="warning" className="px-1.5 py-0">Pro</Badge>
+                  )}
                 </p>
               )}
             </div>
@@ -507,8 +511,13 @@ export function DashboardShell({ children }) {
                   <p className="truncate text-xs font-semibold text-[var(--charcoal)] sm:text-sm">
                     {user.name || user.email}
                   </p>
-                  <span className="inline-flex rounded-full bg-[var(--lavender)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand-plum)] sm:text-xs">
-                    {roleTitle}
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-flex rounded-full bg-[var(--lavender)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand-plum)] sm:text-xs">
+                      {roleTitle}
+                    </span>
+                    {typeof user.plan === "string" && user.plan.toLowerCase() === "pro" && (
+                      <Badge variant="warning" className="px-1.5 py-0">Pro</Badge>
+                    )}
                   </span>
                 </div>
               </div>

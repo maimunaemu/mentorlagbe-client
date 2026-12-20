@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Primitives";
+import { ProSubscribeButton } from "@/components/pricing/ProSubscribeButton";
 
 const plansByRole = {
   student: {
@@ -42,8 +43,8 @@ export function PricingPlans({ initialRole }) {
             Start free. Upgrade when it makes sense.
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-[var(--muted)]">
-            Compare the current plans for students and tutors. Paid checkout is
-            not active yet.
+            Compare the current plans for students and tutors and upgrade
+            securely with Stripe.
           </p>
         </header>
 
@@ -115,7 +116,7 @@ export function PricingPlans({ initialRole }) {
               <h2 className="font-heading text-xl font-bold text-[var(--charcoal)]">
                 {plan.proName}
               </h2>
-              <Badge variant="warning">Not available yet</Badge>
+              <Badge variant="warning">Most Popular</Badge>
             </div>
             <p className="mt-3 text-3xl font-bold tracking-tight text-[var(--charcoal)]">
               {plan.proPrice}
@@ -124,26 +125,21 @@ export function PricingPlans({ initialRole }) {
               </span>
             </p>
             <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-              The listed price is shown for reference. Pro features and payment
-              activation will be announced when checkout is supported.
+              {role === "tutor"
+                ? "Post unlimited tuition listings with the Pro Tutor plan."
+                : "Unlock Pro Student benefits with a one-time Stripe payment."}
             </p>
             <div className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--muted)]">
-              No payment will be taken from this page.
+              Secure checkout powered by Stripe. Your plan is upgraded
+              automatically after successful payment.
             </div>
-            <Button
-              type="button"
-              disabled
-              className="mt-8 w-full"
-              title="Pro checkout is not available yet"
-            >
-              Checkout unavailable
-            </Button>
+            <ProSubscribeButton label="Subscribe with Stripe" />
           </article>
         </div>
 
         <p className="mt-6 text-center text-xs leading-5 text-[var(--muted)]">
-          Plan availability may change. The platform will display payment
-          options only after a supported checkout flow is configured.
+          Pro is a one-time payment for the selected plan. The price charged
+          is based on your account role and confirmed at Stripe checkout.
         </p>
       </div>
     </main>

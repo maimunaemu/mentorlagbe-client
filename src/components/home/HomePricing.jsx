@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { Button } from "@/components/ui/Button";
 import { Badge, SectionHeading } from "@/components/ui/Primitives";
+import { ProSubscribeButton } from "@/components/pricing/ProSubscribeButton";
 
 const plansByRole = {
   student: {
@@ -125,21 +126,15 @@ export function HomePricing() {
                 </span>
               </p>
               <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-                Paid features and plan activation details will be published
-                when checkout is supported.
+                {role === "tutor"
+                  ? "Post unlimited tuition listings with the Pro Tutor plan."
+                  : "Unlock Pro Student benefits with a one-time Stripe payment."}
               </p>
               <div className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--muted)]">
-                Stripe checkout is not configured yet. No payment will be
-                taken from this page.
+                Secure checkout powered by Stripe. Your plan upgrades
+                automatically after successful payment.
               </div>
-              <Button
-                type="button"
-                disabled
-                className="home-shine mt-8 w-full"
-                title="Stripe checkout is not available yet"
-              >
-                Subscribe with Stripe
-              </Button>
+              <ProSubscribeButton className="home-shine mt-8 w-full" label="Subscribe with Stripe" />
               <Button
                 href={`/pricing?role=${role}`}
                 variant="ghost"
