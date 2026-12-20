@@ -6,7 +6,7 @@ import {
   DashboardAuthenticationError,
   getDashboardStatistics,
 } from "@/lib/dashboard-api";
-import { getStudentApplications } from "@/lib/applications-api";
+import { getStudentApplications, getTutorApplications } from "@/lib/applications-api";
 import { useDashboardSession } from "@/components/dashboard/DashboardShell";
 import { Button } from "@/components/ui/Button";
 
@@ -268,7 +268,21 @@ export function DashboardOverview({ role }) {
             acceptedApplications: applications.counts.accepted,
             pendingApplications: applications.counts.pending,
           }))
-        : getDashboardStatistics(role, accessToken);
+        : role === "tutor"
+          ? Promise.allSettled([
+              getDashboardStatistics(role, accessToken),
+              getTutorApplications(accessToken, { page: 1, limit: 1 }),
+            ]).then(([statsResult, applicantsResult]) => {
+              if (statsResult.status === "rejected") throw statsResult.reason;
+              if (applicantsResult.status === "fulfilled") {
+                return {
+                  ...statsResult.value,
+                  totalApplicantsReceived: applicantsResult.value.counts.all,
+                };
+              }
+              return statsResult.value;
+            })
+          : getDashboardStatistics(role, accessToken);
 
     request
       .then((data) => {
