@@ -39,6 +39,7 @@ const navigationByRole = {
       href: "/dashboard/student/my-applications",
       icon: "applications",
     },
+    { label: "Saved", href: "/dashboard/student/saved", icon: "saved" },
     { label: "Update Profile", href: "/dashboard/profile", icon: "profile" },
   ],
   tutor: [
@@ -146,6 +147,12 @@ function DashboardIcon({ name }) {
       <>
         <circle cx="12" cy="8" r="3.5" />
         <path d="M4 20a8 8 0 0 1 16 0" />
+      </>
+    ),
+    saved: (
+      <>
+        <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z" />
+        <path d="m9.5 8 2.5 2.5L14.5 8" />
       </>
     ),
   };
