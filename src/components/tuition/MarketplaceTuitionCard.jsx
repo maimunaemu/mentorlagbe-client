@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { getSafeImageUrl } from "@/lib/safe-image-url";
+import { BookmarkButton } from "@/components/tuition/BookmarkButton";
 
 export function MarketplaceTuitionCard({ tuition }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -12,6 +13,9 @@ export function MarketplaceTuitionCard({ tuition }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-card border border-[var(--border)] bg-[var(--surface-card)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-lilac)] hover:shadow-card">
       <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[var(--lavender)]">
+        <div className="absolute right-4 top-4 z-10">
+          <BookmarkButton tuitionId={tuition.id} />
+        </div>
         {imageUrl && !imageFailed ? (
           <Image
             src={imageUrl}

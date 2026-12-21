@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTuition } from "@/lib/api";
 import { TuitionApplicationForm } from "@/components/tuition/TuitionApplicationForm";
+import { BookmarkButton } from "@/components/tuition/BookmarkButton";
 
 async function TuitionDetails({ params }) {
   const { id } = await params;
@@ -20,6 +21,9 @@ async function TuitionDetails({ params }) {
             <h1 className="mt-4 text-page-title text-[var(--charcoal)]">
               {tuition.title}
             </h1>
+            <div className="mt-5">
+              <BookmarkButton tuitionId={String(tuition.id || id)} showLabel />
+            </div>
             <p className="mt-5 text-base leading-7 text-[var(--muted)]">{tuition.description}</p>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               {[

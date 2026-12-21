@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
 import { getSafeImageUrl } from "@/lib/safe-image-url";
+import { BookmarkButton } from "@/components/tuition/BookmarkButton";
 
 const subjectTones = {
   math: "from-violet-600 via-indigo-600 to-fuchsia-600",
@@ -39,6 +40,9 @@ export function TuitionCard({ tuition }) {
       <div
         className={`home-image-zoom relative aspect-[16/9] shrink-0 overflow-hidden bg-gradient-to-br ${tone}`}
       >
+        <div className="absolute right-4 top-4 z-10">
+          <BookmarkButton tuitionId={tuition.id} />
+        </div>
         {bannerImage ? (
           <Image
             src={bannerImage}
