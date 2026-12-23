@@ -4,11 +4,10 @@ import { createAuthClient } from "better-auth/react";
 
 export function getAuthApiBaseUrl() {
   return (
-    process.env.NEXT_PUBLIC_API_URL || ""
+    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
   ).replace(/\/$/, "");
 }
 
 export const authClient = createAuthClient({
-  // Auth requests stay same-origin; Next rewrites /api/auth/* to the API server.
-  baseURL: "/",
+  baseURL: getAuthApiBaseUrl(),
 });
