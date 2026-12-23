@@ -1,9 +1,37 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 export function TutorMatchIllustration() {
+  const artRef = useRef(null);
+  const frameRef = useRef(null);
+
+  useEffect(() => {
+    const art = artRef.current;
+    if (!art || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const move = (event) => {
+      if (frameRef.current) return;
+      frameRef.current = window.requestAnimationFrame(() => {
+        const rect = art.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 16;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 12;
+        art.style.setProperty("--tilt-x", `${y.toFixed(2)}deg`);
+        art.style.setProperty("--tilt-y", `${x.toFixed(2)}deg`);
+        frameRef.current = null;
+      });
+    };
+    const reset = () => { art.style.setProperty("--tilt-x", "0deg"); art.style.setProperty("--tilt-y", "0deg"); };
+    art.addEventListener("pointermove", move);
+    art.addEventListener("pointerleave", reset);
+    return () => { art.removeEventListener("pointermove", move); art.removeEventListener("pointerleave", reset); if (frameRef.current) window.cancelAnimationFrame(frameRef.current); };
+  }, []);
+
   return (
-    <div className="tutor-match-art relative mx-auto w-full max-w-[560px]" aria-label="Illustration showing a student matched with a tutor">
+    <div ref={artRef} className="tutor-match-art relative mx-auto w-full max-w-[560px]" aria-label="Illustration showing a student matched with a tutor">
       <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-violet-400/35 via-fuchsia-400/15 to-amber-300/20 blur-2xl" />
       <div className="relative overflow-hidden rounded-[2rem] border border-white/25 bg-[#211650]/90 p-4 shadow-[0_32px_90px_rgba(5,3,22,0.42)] sm:p-6">
         <div className="flex items-center justify-between text-xs font-semibold text-violet-200"><span>Learning board</span><span className="rounded-full border border-white/15 px-2.5 py-1 text-violet-100/75">Example match</span></div>
+        <div className="orbit-ring absolute left-1/2 top-1/2 size-[min(92vw,30rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-fuchsia-200/10" aria-hidden="true"><span>∑</span><span>⚛</span><span>&lt;/&gt;</span><span>⌕</span><span>⚗</span><span>文</span></div>
         <div className="relative mt-5 grid min-h-[300px] items-center gap-4 sm:grid-cols-[.9fr_1.1fr] sm:gap-7">
           <div className="relative z-10 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
             <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-violet-300/20 text-xl">✦</span><span><span className="block text-sm font-bold text-white">Student goal</span><span className="text-xs text-violet-200/70">Class 10 · Mathematics</span></span></div>

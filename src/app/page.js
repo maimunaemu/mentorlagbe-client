@@ -3,6 +3,7 @@ import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
 import { HomePricing } from "@/components/home/HomePricing";
 import { RoleAwareCTA } from "@/components/auth/RoleAwareCTA";
 import { TutorMatchIllustration } from "@/components/home/TutorMatchIllustration";
+import { RotatingHeroWord } from "@/components/home/RotatingHeroWord";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { SubjectMarquee } from "@/components/home/SubjectMarquee";
@@ -188,9 +189,9 @@ export default function Home() {
             </span>
             <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2.2rem,4.7vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.045em] text-white">
               Find Your Ideal Tutor or{" "}
-              <span className="home-gradient-text">
-                Mentorship Batch Today
-              </span>
+              <span className="home-gradient-text">Mentorship Batch Today</span>
+              <span className="sr-only"> Explore Mathematics, Physics, Programming, IELTS, and Chemistry tutoring.</span>
+              <RotatingHeroWord />
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-violet-100/85 sm:text-lg">
               Explore reviewed tuition opportunities, compare the details, and

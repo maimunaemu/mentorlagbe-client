@@ -211,6 +211,57 @@ a {
   -webkit-text-fill-color: transparent;
 }
 
+.hero-word-slot {
+  display: inline-block;
+  min-width: 11.5ch;
+  margin-left: 0.15em;
+  vertical-align: baseline;
+}
+
+.hero-word {
+  display: inline-block;
+  animation: hero-word-in 500ms ease-out both;
+}
+
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(0.45em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tutor-match-art {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 700ms ease-out;
+  will-change: transform;
+}
+
+.orbit-ring {
+  animation: orbit-spin 48s linear infinite;
+  box-shadow: 0 0 70px rgba(168, 85, 247, 0.16), inset 0 0 50px rgba(236, 72, 153, 0.08);
+}
+
+.orbit-ring span {
+  position: absolute;
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border: 1px solid rgba(233, 213, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.17);
+  box-shadow: 0 0 18px rgba(216, 180, 254, 0.2);
+  color: rgba(245, 208, 254, 0.78);
+  font-size: 0.8rem;
+  transform: translate(-50%, -50%);
+}
+.orbit-ring span:nth-child(1) { left: 50%; top: 0; }
+.orbit-ring span:nth-child(2) { left: 93%; top: 25%; }
+.orbit-ring span:nth-child(3) { left: 93%; top: 75%; }
+.orbit-ring span:nth-child(4) { left: 50%; top: 100%; }
+.orbit-ring span:nth-child(5) { left: 7%; top: 75%; }
+.orbit-ring span:nth-child(6) { left: 7%; top: 25%; }
+
+@keyframes orbit-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
 .home-float {
   animation: home-float 6.5s ease-in-out infinite;
 }
@@ -385,4 +436,9 @@ a {
   .matched-badge {
     animation: none;
   }
+
+  .hero-word,
+  .orbit-ring { animation: none; }
+
+  .tutor-match-art { transform: none; transition: none; }
 }
