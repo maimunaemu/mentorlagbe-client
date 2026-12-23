@@ -53,19 +53,6 @@ function getImageUrl(value) {
   }
 }
 
-function getImageError(value) {
-  if (!value) return "";
-  if (value.length > 500) return "Image URL must be 500 characters or fewer.";
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password
-      ? ""
-      : "Enter an HTTPS image URL.";
-  } catch {
-    return "Enter an HTTPS image URL.";
-  }
-}
-
 function getInitials(name, email) {
   const source = name || email || "Account";
   return source
@@ -172,11 +159,9 @@ export function ProfileSettings() {
       ? "Full name must be between 2 and 80 characters."
       : "";
   const phoneError = values ? getPhoneError(values.phone) : "";
-  const imageError = values ? getImageError(values.image) : "";
   const hasInvalidChanges =
     Boolean(nameError && values?.name !== initialValues?.name) ||
-    Boolean(phoneError && values?.phone !== initialValues?.phone) ||
-    Boolean(imageError && values?.image !== initialValues?.image);
+    Boolean(phoneError && values?.phone !== initialValues?.phone);
   const imagePreview =
     localPreview || getImageUrl(values?.image);
 
@@ -226,7 +211,7 @@ export function ProfileSettings() {
     setNameTouched(true);
     setPhoneTouched(true);
     if (hasInvalidChanges) {
-      toast.error(nameError || phoneError || imageError);
+      toast.error(nameError || phoneError);
       return;
     }
 
@@ -376,31 +361,6 @@ export function ProfileSettings() {
                 <p role="status" className="mt-3 inline-flex items-center gap-2 text-sm text-[var(--brand-primary)]">
                   <span className="size-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
                   Uploading photo…
-                </p>
-              )}
-              <label className="mt-5 block">
-                <span className="text-sm font-semibold text-[var(--charcoal)]">
-                  Or paste image URL
-                </span>
-                <input
-                  type="url"
-                  value={values.image}
-                  maxLength={500}
-                  disabled={saving}
-                  onChange={(event) => {
-                    setSelectedFile(null);
-                    setLocalPreview("");
-                    updateValue("image", event.target.value);
-                    if (fileInputRef.current) fileInputRef.current.value = "";
-                  }}
-                  placeholder="https://example.com/photo.jpg"
-                  aria-invalid={Boolean(imageError && values.image !== initialValues.image)}
-                  className={inputClassName}
-                />
-              </label>
-              {imageError && values.image !== initialValues.image && (
-                <p role="alert" className="mt-1 text-xs text-red-700 dark:text-red-300">
-                  {imageError}
                 </p>
               )}
             </div>

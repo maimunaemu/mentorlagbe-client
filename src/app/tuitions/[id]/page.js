@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getTuition } from "@/lib/api";
 import { TuitionApplicationForm } from "@/components/tuition/TuitionApplicationForm";
 import { BookmarkButton } from "@/components/tuition/BookmarkButton";
+import { TuitionBanner } from "@/components/tuition/TuitionBanner";
 
 async function TuitionDetails({ params }) {
   const { id } = await params;
@@ -13,7 +14,7 @@ async function TuitionDetails({ params }) {
     <main className="bg-[var(--surface)] py-page sm:py-page-lg">
       <div className="container-shell max-w-4xl">
         <article className="overflow-hidden rounded-panel border border-[var(--border)] bg-[var(--surface-card)]">
-          <div className="h-56 bg-[var(--lavender)]" />
+          <TuitionBanner subject={tuition.subject} image={tuition.bannerImage} />
           <div className="p-6 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
               {tuition.subject}

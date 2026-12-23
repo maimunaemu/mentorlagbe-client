@@ -157,19 +157,6 @@ export function TuitionForm({ initialValues, submitLabel, onSubmit, onCancel }) 
             Uploading banner…
           </p>
         )}
-        <label className="mt-4 block">
-          <span className={labelClass}>
-            Or banner image URL <span className="font-normal text-[var(--muted)]">(optional, https)</span>
-          </span>
-          <input
-            type="url"
-            value={values.bannerImage}
-            disabled={submitting || Boolean(bannerFile)}
-            onChange={(event) => update("bannerImage", event.target.value)}
-            placeholder="https://example.com/banner.jpg"
-            className={inputClassName}
-          />
-        </label>
       </div>
 
       <div className="grid min-w-0 gap-5 sm:grid-cols-2">

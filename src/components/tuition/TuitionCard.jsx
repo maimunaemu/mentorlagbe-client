@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import { Badge } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
 import { getSafeImageUrl } from "@/lib/safe-image-url";
@@ -31,6 +34,7 @@ export function TuitionCard({ tuition }) {
   const subject = tuition.subject || "Tuition";
   const tutorName = tuition.tutorName || "Tutor not listed";
   const bannerImage = getSafeImageUrl(tuition.bannerImage);
+  const [imageFailed, setImageFailed] = useState(false);
   const tone =
     subjectTones[subject.toLowerCase()] ||
     "from-violet-600 via-purple-600 to-fuchsia-600";
@@ -43,7 +47,7 @@ export function TuitionCard({ tuition }) {
         <div className="absolute right-4 top-4 z-10">
           <BookmarkButton tuitionId={tuition.id} />
         </div>
-        {bannerImage ? (
+        {bannerImage && !imageFailed ? (
           <Image
             src={bannerImage}
             alt=""
@@ -53,6 +57,7 @@ export function TuitionCard({ tuition }) {
             unoptimized
             loading="lazy"
             decoding="async"
+            onError={() => setImageFailed(true)}
           />
         ) : (
           <>
