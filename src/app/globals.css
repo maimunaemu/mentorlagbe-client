@@ -298,6 +298,21 @@ a {
 .book-symbol { animation: symbol-rise 7.5s ease-in-out infinite; }
 .symbol-two { animation-delay: -1.2s; }.symbol-three { animation-delay: -2.4s; }.symbol-four { animation-delay: -3.6s; }.symbol-five { animation-delay: -4.8s; }.symbol-six { animation-delay: -6s; }
 @keyframes symbol-rise { 0%, 100% { opacity: .1; transform: translateY(8px); } 35%, 70% { opacity: .9; transform: translateY(-3px); } }
+.ambient-pencil { animation: pencil-tilt 6s ease-in-out infinite; transform-origin: 90px 100px; }
+.ambient-books { animation: ambient-drift 8s ease-in-out -2s infinite; }
+.ambient-plane { animation: plane-glide 9s ease-in-out infinite; }
+.ambient-bulb { animation: bulb-pulse 5s ease-in-out -1s infinite; transform-origin: 451px 245px; }
+.ambient-globe { animation: globe-sway 7s ease-in-out -3s infinite; transform-origin: 87px 259px; }
+.ambient-stars { animation: sparkle-pop 4.5s ease-in-out -2s infinite; }
+.pencil-squiggle { animation: squiggle-draw 4.5s ease-in-out infinite; }
+.steam { animation: steam-rise 4s ease-in-out infinite; }
+@keyframes pencil-tilt { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes ambient-drift { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-6px); } }
+@keyframes plane-glide { 0%, 100% { transform: translate(0, 2px) rotate(-2deg); } 50% { transform: translate(-9px, -6px) rotate(2deg); } }
+@keyframes bulb-pulse { 0%, 100% { opacity: .65; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes globe-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes squiggle-draw { 0%, 100% { stroke-dashoffset: 30; opacity: .5; } 50% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes steam-rise { 0%, 100% { opacity: .2; transform: translateY(2px); } 50% { opacity: .8; transform: translateY(-5px); } }
 
 .home-gradient-border {
   border: 1px solid transparent;
@@ -445,8 +460,23 @@ a {
     animation: none;
   }
 
+  .ambient-pencil,
+  .ambient-books,
+  .ambient-plane,
+  .ambient-bulb,
+  .ambient-globe,
+  .ambient-stars,
+  .pencil-squiggle,
+  .steam { animation: none; }
+
   .hero-word,
   .orbit-ring { animation: none; }
 
   .book-scene { transform: none; transition: none; }
+}
+
+@media (max-width: 639px) {
+  .ambient-plane,
+  .ambient-globe,
+  .ambient-stars { display: none; }
 }
