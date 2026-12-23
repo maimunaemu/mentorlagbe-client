@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { Logo } from "@/components/brand/Logo";
+import { SessionProvider } from "@/components/providers/SessionProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -60,11 +61,13 @@ export default function RootLayout({ children }) {
         </Script>
         <ThemeProvider>
           <ToastProvider>
-            <Suspense fallback={<NavbarFallback />}>
-              <Navbar />
-            </Suspense>
-            <div className="flex-1">{children}</div>
-            <Footer />
+            <SessionProvider>
+              <Suspense fallback={<NavbarFallback />}>
+                <Navbar />
+              </Suspense>
+              <div className="flex-1">{children}</div>
+              <Footer />
+            </SessionProvider>
           </ToastProvider>
         </ThemeProvider>
       </body>

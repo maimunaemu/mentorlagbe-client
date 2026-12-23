@@ -9,11 +9,8 @@ import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
-import {
-  DashboardAuthenticationError,
-  getVerifiedDashboardSession,
-} from "@/lib/dashboard-api";
 import { Badge } from "@/components/ui/Primitives";
+import { useAppSession } from "@/components/providers/SessionProvider";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -196,8 +193,7 @@ export function Navbar() {
   const router = useRouter();
   const [mobileMenu, setMobileMenu] = useState({ pathname, open: false });
   const mobileOpen = mobileMenu.pathname === pathname && mobileMenu.open;
-  const [profile, setProfile] = useState(null);
-  const [sessionStatus, setSessionStatus] = useState("checking");
+  const { status: sessionStatus, user: profile, refresh } = useAppSession();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -219,71 +215,12 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [mobileOpen, pathname]);
 
-  useEffect(() => {
-    let active = true;
-    getVerifiedDashboardSession()
-      .then(({ user }) => {
-        if (!active) return;
-        setProfile(user);
-        setSessionStatus("authenticated");
-      })
-      .catch((error) => {
-        if (!active) return;
-        if (error instanceof DashboardAuthenticationError) {
-          setSessionStatus("guest");
-        } else {
-          setSessionStatus("unavailable");
-        }
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    function handleProfileUpdated(event) {
-      const updatedProfile = event.detail?.user;
-      if (
-        !updatedProfile ||
-        typeof updatedProfile.email !== "string" ||
-        !dashboardPaths[updatedProfile.role]
-      ) {
-        return;
-      }
-      setProfile(updatedProfile);
-      setSessionStatus("authenticated");
-    }
-
-    window.addEventListener("mentorlagbe:profile-updated", handleProfileUpdated);
-    async function handleSessionUpdated() {
-      try {
-        const { user } = await getVerifiedDashboardSession();
-        setProfile(user);
-        setSessionStatus("authenticated");
-      } catch {
-        setProfile(null);
-        setSessionStatus("guest");
-      }
-    }
-    window.addEventListener("mentorlagbe:session-updated", handleSessionUpdated);
-    return () => {
-      window.removeEventListener("mentorlagbe:session-updated", handleSessionUpdated);
-      window.removeEventListener(
-        "mentorlagbe:profile-updated",
-        handleProfileUpdated,
-      );
-    };
-  }, []);
-
   async function handleSignOut() {
     try {
       const result = await authClient.signOut();
       if (result.error) {
         throw new Error("We could not sign you out. Please try again.");
       }
-      setProfile(null);
-      setSessionStatus("guest");
       window.dispatchEvent(new Event("mentorlagbe:session-signed-out"));
       setMobileMenu({ pathname, open: false });
       toast.success("You have signed out.");
@@ -339,14 +276,14 @@ export function Navbar() {
               profile={profile}
               onSignOut={handleSignOut}
             />
-          ) : sessionStatus === "checking" ? (
+          ) : sessionStatus === "loading" ? (
             <span
               role="status"
               className="px-1 text-[10px] text-[var(--muted)] lg:px-2 lg:text-xs"
             >
               Checking account…
             </span>
-          ) : sessionStatus === "unavailable" ? (
+          ) : sessionStatus === "error" ? (
             <Button
               variant="secondary"
               size="sm"

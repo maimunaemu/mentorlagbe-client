@@ -10,10 +10,7 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  DashboardAuthenticationError,
-  getVerifiedDashboardSession,
-} from "@/lib/dashboard-api";
+import { useAppSession } from "@/components/providers/SessionProvider";
 import { Logo } from "@/components/brand/Logo";
 import { Badge } from "@/components/ui/Primitives";
 
@@ -243,9 +240,8 @@ export function useDashboardSession() {
 export function DashboardShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [session, setSession] = useState(null);
-  const [status, setStatus] = useState("loading");
-  const [retryCount, setRetryCount] = useState(0);
+  const { status, user, accessToken, refresh, updateUser } = useAppSession();
+  const session = status === "authenticated" ? { user, accessToken } : null;
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
@@ -256,59 +252,21 @@ export function DashboardShell({ children }) {
   }, []);
 
   const refreshSession = useCallback(async () => {
-    const refreshedSession = await getVerifiedDashboardSession();
-    setSession(refreshedSession);
+    const refreshedSession = await refresh();
     notifyProfileUpdated(refreshedSession.user);
     return refreshedSession;
-  }, [notifyProfileUpdated]);
+  }, [notifyProfileUpdated, refresh]);
 
   const updateDashboardUser = useCallback(
     (user) => {
-      setSession((current) => (current ? { ...current, user } : current));
+      updateUser(user);
       notifyProfileUpdated(user);
     },
-    [notifyProfileUpdated],
+    [notifyProfileUpdated, updateUser],
   );
 
-  useEffect(() => {
-    async function handleSessionUpdated() {
-      try {
-        const refreshedSession = await getVerifiedDashboardSession();
-        setSession(refreshedSession);
-        setStatus("ready");
-      } catch {
-        setStatus("error");
-      }
-    }
-    window.addEventListener("mentorlagbe:session-updated", handleSessionUpdated);
-    return () => window.removeEventListener("mentorlagbe:session-updated", handleSessionUpdated);
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    getVerifiedDashboardSession()
-      .then((verifiedSession) => {
-        if (!active) return;
-        setSession(verifiedSession);
-        setStatus("ready");
-      })
-      .catch((error) => {
-        if (!active) return;
-        if (error instanceof DashboardAuthenticationError) {
-          setStatus("redirecting");
-          router.replace("/sign-in");
-          return;
-        }
-        setStatus("error");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [retryCount, router]);
-
   const redirectPath =
-    status === "ready" && session
+    status === "authenticated" && session
       ? getRoleRedirect(pathname, session.user.role)
       : null;
 
@@ -316,7 +274,11 @@ export function DashboardShell({ children }) {
     if (redirectPath) router.replace(redirectPath);
   }, [redirectPath, router]);
 
-  if (status === "loading" || status === "redirecting" || redirectPath) {
+  useEffect(() => {
+    if (status === "unauthenticated") router.replace("/sign-in");
+  }, [router, status]);
+
+  if (status === "loading" || status === "unauthenticated" || redirectPath) {
     return (
       <DashboardLoading
         message={redirectPath ? "Opening your role dashboard" : undefined}
@@ -324,7 +286,7 @@ export function DashboardShell({ children }) {
     );
   }
 
-  if (status === "error" || !session) {
+  if (!session) {
     return (
       <main className="container-shell flex min-h-[60vh] items-center justify-center py-12">
         <section className="w-full max-w-lg rounded-panel border border-[var(--border)] bg-[var(--surface-card)] p-6 text-center shadow-sm sm:p-8">
@@ -338,8 +300,7 @@ export function DashboardShell({ children }) {
           <button
             type="button"
             onClick={() => {
-              setStatus("loading");
-              setRetryCount((count) => count + 1);
+              void refresh();
             }}
             className="mt-5 inline-flex h-11 items-center justify-center rounded-full bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--brand-primary-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
           >
@@ -350,14 +311,14 @@ export function DashboardShell({ children }) {
     );
   }
 
-  const user = session.user;
-  const navLinks = navigationByRole[user.role];
-  const roleTitle = roleTitles[user.role];
+  const profile = session.user;
+  const navLinks = navigationByRole[profile.role];
+  const roleTitle = roleTitles[profile.role];
 
   return (
     <DashboardSessionContext.Provider
       value={{
-        user,
+        user: profile,
         accessToken: session.accessToken,
         refreshSession,
         updateDashboardUser,
@@ -422,7 +383,7 @@ export function DashboardShell({ children }) {
                 {navLinks.map((item) => {
                   const isActive =
                     pathname === item.href ||
-                    (item.href !== dashboardPaths[user.role] &&
+                    (item.href !== dashboardPaths[profile.role] &&
                       pathname.startsWith(`${item.href}/`));
                   return (
                     <li key={item.href}>
@@ -461,7 +422,7 @@ export function DashboardShell({ children }) {
               {!sidebarCollapsed && (
                 <p className="flex items-center gap-1.5 truncate px-2 text-xs text-[var(--muted)]">
                   Signed in as {roleTitle}
-                  {typeof user.plan === "string" && user.plan.toLowerCase() === "pro" && (
+                  {typeof profile.plan === "string" && profile.plan.toLowerCase() === "pro" && (
                     <Badge variant="warning" className="px-1.5 py-0">Pro</Badge>
                   )}
                 </p>
@@ -527,16 +488,16 @@ export function DashboardShell({ children }) {
               </div>
 
               <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-                <ProfileAvatar user={user} />
+                <ProfileAvatar user={profile} />
                 <div className="min-w-0 max-w-[6.5rem] sm:max-w-40">
                   <p className="truncate text-xs font-semibold text-[var(--charcoal)] sm:text-sm">
-                    {user.name || user.email}
+                    {profile.name || profile.email}
                   </p>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="inline-flex rounded-full bg-[var(--lavender)] px-2 py-0.5 text-[10px] font-semibold text-[var(--brand-plum)] sm:text-xs">
                       {roleTitle}
                     </span>
-                    {typeof user.plan === "string" && user.plan.toLowerCase() === "pro" && (
+                    {typeof profile.plan === "string" && profile.plan.toLowerCase() === "pro" && (
                       <Badge variant="warning" className="px-1.5 py-0">Pro</Badge>
                     )}
                   </span>
