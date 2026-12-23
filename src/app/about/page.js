@@ -84,20 +84,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[var(--brand-plum)] py-12 text-white sm:py-16">
-        <div className="container-shell flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#17113b] via-[var(--brand-plum)] to-indigo-900 py-12 text-white sm:py-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-fuchsia-400/20 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/4 size-64 rounded-full bg-amber-300/15 blur-3xl" />
+        <div className="container-shell relative flex flex-col gap-5 rounded-3xl border border-white/15 bg-white/[0.06] p-6 shadow-[0_24px_70px_rgba(15,10,55,.25)] backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="max-w-2xl">
             <h2 className="font-heading text-2xl font-bold tracking-tight">
               Ready to explore your next step?
             </h2>
-            <p className="mt-2 text-sm leading-6 text-white/75">
+            <p className="mt-2 text-sm leading-6 text-violet-100/80">
               Browse currently approved opportunities or create an account to
               get started.
             </p>
           </div>
           <Button
             href="/tuitions"
-            className="bg-white text-[var(--brand-plum)] shadow-none hover:bg-[var(--lavender)]"
+            className="bg-amber-300 !text-[#24164f] shadow-[0_10px_26px_rgba(251,191,36,.22)] hover:bg-amber-200"
           >
             Explore tuitions
           </Button>
