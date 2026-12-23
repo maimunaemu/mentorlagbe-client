@@ -355,7 +355,7 @@ export function DashboardShell({ children }) {
             type="button"
             aria-label="Close dashboard menu"
             onClick={() => setMobileSidebarOpen(false)}
-            className="fixed inset-0 z-40 bg-[var(--charcoal)]/40 md:hidden"
+            className="fixed inset-x-0 bottom-0 top-[var(--navbar-height)] z-40 bg-[var(--charcoal)]/40 md:hidden"
           />
         )}
 
@@ -363,7 +363,7 @@ export function DashboardShell({ children }) {
           <aside
             id="dashboard-sidebar"
             aria-label={`${roleTitle} dashboard sidebar`}
-            className={`fixed inset-y-0 left-0 z-50 h-screen w-[min(18rem,calc(100vw-2.5rem))] flex-col overflow-y-auto border-r border-[var(--border)] bg-[var(--surface-card)] p-4 shadow-xl transition-[width,transform] duration-200 md:sticky md:top-5 md:h-[calc(100vh-2.5rem)] md:min-h-0 md:shrink-0 md:translate-x-0 md:rounded-2xl md:border md:shadow-sm md:flex ${
+            className={`fixed bottom-0 left-0 top-[var(--navbar-height)] z-50 h-auto w-[min(18rem,calc(100vw-2.5rem))] flex-col overflow-y-auto border-r border-[var(--border)] bg-[var(--surface-card)] p-4 shadow-xl transition-[width,transform] duration-200 md:sticky md:top-[var(--navbar-height)] md:h-[calc(100vh-var(--navbar-height))] md:min-h-0 md:shrink-0 md:translate-x-0 md:rounded-2xl md:border md:shadow-sm md:flex ${
               mobileSidebarOpen
                 ? "flex translate-x-0"
                 : "hidden -translate-x-full"
@@ -464,7 +464,7 @@ export function DashboardShell({ children }) {
           </aside>
 
           <div className="min-w-0 flex-1">
-            <header className="sticky top-5 z-30 flex min-h-[4.25rem] items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 px-3 shadow-sm backdrop-blur sm:gap-3 sm:px-5">
+            <header className="sticky top-[var(--navbar-height)] z-30 flex min-h-[4.25rem] items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 px-3 shadow-sm backdrop-blur sm:gap-3 sm:px-5">
               <button
                 type="button"
                 aria-label="Open dashboard menu"

@@ -2,6 +2,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
+  --navbar-height: 4.5rem;
   color-scheme: light;
   --background: #fbfaff;
   --foreground: #242135;

@@ -238,7 +238,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-xl transition-shadow duration-200 ${
+      className={`sticky top-0 z-[60] border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-xl transition-shadow duration-200 ${
         isScrolled ? "shadow-md" : "shadow-none"
       }`}
     >
