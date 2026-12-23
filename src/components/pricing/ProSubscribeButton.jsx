@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
-import {
-  DashboardAuthenticationError,
-  getVerifiedDashboardSession,
-} from "@/lib/dashboard-api";
+import { DashboardAuthenticationError } from "@/lib/dashboard-api";
+import { useAppSession } from "@/components/providers/SessionProvider";
 import { createProCheckoutSession } from "@/lib/payment-api";
 
 export function ProSubscribeButton({
@@ -15,32 +13,17 @@ export function ProSubscribeButton({
   label = "Subscribe with Stripe",
   variant = "primary",
   size = "md",
+  role,
 }) {
   const router = useRouter();
-  const [session, setSession] = useState(null);
-  const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
+  const { status, user, accessToken } = useAppSession();
+  const checking = status === "loading";
+  const session = accessToken ? { accessToken } : null;
 
-  useEffect(() => {
-    let active = true;
-    getVerifiedDashboardSession()
-      .then((result) => {
-        if (active) setSession(result);
-      })
-      .catch(() => {
-        if (active) setSession(null);
-      })
-      .finally(() => {
-        if (active) setChecking(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const user = session?.user;
   const isGuest = !checking && !user;
   const isAdmin = user?.role === "admin";
+  const isWrongRole = role && user && user.role !== role;
   const isPro = typeof user?.plan === "string" && user.plan.toLowerCase() === "pro";
 
   if (isGuest) {
@@ -54,10 +37,12 @@ export function ProSubscribeButton({
   if (isAdmin) {
     return (
       <Button type="button" disabled variant={variant} size={size} className={className} title="Pro plans are not available for admin accounts">
-        Not available for Admin
+        Admins cannot subscribe
       </Button>
     );
   }
+
+  if (isWrongRole) return <Button type="button" disabled variant={variant} size={size} className={className}>For {role}s only</Button>;
 
   if (isPro) {
     return (

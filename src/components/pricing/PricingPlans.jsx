@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Primitives";
 import { ProSubscribeButton } from "@/components/pricing/ProSubscribeButton";
+import { RoleAwareCTA } from "@/components/auth/RoleAwareCTA";
 
 const plansByRole = {
   student: {
@@ -102,13 +103,12 @@ export function PricingPlans({ initialRole }) {
                 </li>
               ))}
             </ul>
-            <Button
-              href={`/sign-up?role=${role}`}
+            <RoleAwareCTA
+              audience={role}
+              label={`Join as a ${plan.label}`}
               variant="secondary"
               className="mt-8 w-full"
-            >
-              Join as a {plan.label}
-            </Button>
+            />
           </article>
 
           <article className="flex flex-col rounded-panel border border-[var(--brand-lilac)] bg-[var(--surface-card)] p-6 shadow-card sm:p-8">
@@ -133,7 +133,7 @@ export function PricingPlans({ initialRole }) {
               Secure checkout powered by Stripe. Your plan is upgraded
               automatically after successful payment.
             </div>
-            <ProSubscribeButton label="Subscribe with Stripe" />
+            <ProSubscribeButton role={role} label="Upgrade to Pro" />
           </article>
         </div>
 

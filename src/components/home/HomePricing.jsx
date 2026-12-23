@@ -5,6 +5,7 @@ import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { Button } from "@/components/ui/Button";
 import { Badge, SectionHeading } from "@/components/ui/Primitives";
 import { ProSubscribeButton } from "@/components/pricing/ProSubscribeButton";
+import { RoleAwareCTA } from "@/components/auth/RoleAwareCTA";
 
 const plansByRole = {
   student: {
@@ -102,13 +103,12 @@ export function HomePricing() {
                 </li>
               ))}
             </ul>
-            <Button
-              href={`/sign-up?role=${role}`}
+            <RoleAwareCTA
+              audience={role}
+              label={`Join as a ${plan.label}`}
               variant="secondary"
               className="mt-8 w-full"
-            >
-              Join as a {plan.label}
-            </Button>
+            />
           </article>
 
           <article className="home-gradient-border flex h-full flex-col rounded-panel p-px shadow-[0_18px_56px_rgba(124,58,237,0.16)]">
@@ -134,7 +134,7 @@ export function HomePricing() {
                 Secure checkout powered by Stripe. Your plan upgrades
                 automatically after successful payment.
               </div>
-              <ProSubscribeButton className="home-shine mt-8 w-full" label="Subscribe with Stripe" />
+              <ProSubscribeButton role={role} className="home-shine mt-8 w-full" label="Upgrade to Pro" />
               <Button
                 href={`/pricing?role=${role}`}
                 variant="ghost"
