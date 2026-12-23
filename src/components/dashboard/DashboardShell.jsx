@@ -271,6 +271,20 @@ export function DashboardShell({ children }) {
   );
 
   useEffect(() => {
+    async function handleSessionUpdated() {
+      try {
+        const refreshedSession = await getVerifiedDashboardSession();
+        setSession(refreshedSession);
+        setStatus("ready");
+      } catch {
+        setStatus("error");
+      }
+    }
+    window.addEventListener("mentorlagbe:session-updated", handleSessionUpdated);
+    return () => window.removeEventListener("mentorlagbe:session-updated", handleSessionUpdated);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     getVerifiedDashboardSession()
       .then((verifiedSession) => {

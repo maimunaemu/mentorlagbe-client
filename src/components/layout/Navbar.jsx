@@ -256,11 +256,24 @@ export function Navbar() {
     }
 
     window.addEventListener("mentorlagbe:profile-updated", handleProfileUpdated);
-    return () =>
+    async function handleSessionUpdated() {
+      try {
+        const { user } = await getVerifiedDashboardSession();
+        setProfile(user);
+        setSessionStatus("authenticated");
+      } catch {
+        setProfile(null);
+        setSessionStatus("guest");
+      }
+    }
+    window.addEventListener("mentorlagbe:session-updated", handleSessionUpdated);
+    return () => {
+      window.removeEventListener("mentorlagbe:session-updated", handleSessionUpdated);
       window.removeEventListener(
         "mentorlagbe:profile-updated",
         handleProfileUpdated,
       );
+    };
   }, []);
 
   async function handleSignOut() {
@@ -271,6 +284,7 @@ export function Navbar() {
       }
       setProfile(null);
       setSessionStatus("guest");
+      window.dispatchEvent(new Event("mentorlagbe:session-signed-out"));
       setMobileMenu({ pathname, open: false });
       toast.success("You have signed out.");
       router.push("/");

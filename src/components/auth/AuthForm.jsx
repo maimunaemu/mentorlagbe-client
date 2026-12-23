@@ -271,6 +271,9 @@ export function AuthForm({ mode }) {
       }
 
       succeeded = true;
+      window.dispatchEvent(
+        new CustomEvent("mentorlagbe:session-updated", { detail: { user } }),
+      );
       setPendingAction("redirect");
       const message = isSignUp
         ? "Your account is ready. Opening your dashboard…"
@@ -283,11 +286,15 @@ export function AuthForm({ mode }) {
 
       if (isSignUp) {
         redirectTimer.current = window.setTimeout(
-          () => router.replace(destination),
+          () => {
+            router.replace(destination);
+            router.refresh();
+          },
           650,
         );
       } else {
         router.replace(destination);
+        router.refresh();
       }
     } catch (error) {
       const message = getErrorMessage(
