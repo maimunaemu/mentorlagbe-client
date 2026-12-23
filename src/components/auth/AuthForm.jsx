@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Logo } from "@/components/brand/Logo";
 import { authClient, getAuthApiBaseUrl } from "@/lib/auth-client";
-import { getVerifiedDashboardSession } from "@/lib/dashboard-api";
+import { useAppSession } from "@/components/providers/SessionProvider";
 import { Button } from "@/components/ui/Button";
 
 const dashboardPaths = {
@@ -152,6 +152,7 @@ export function AuthForm({ mode }) {
   const isSignUp = mode === "sign-up";
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { refresh } = useAppSession();
   const requestedRole = searchParams.get("role");
   const submissionLock = useRef(false);
   const redirectTimer = useRef(null);
@@ -264,16 +265,26 @@ export function AuthForm({ mode }) {
         return;
       }
 
-      const { user } = await getVerifiedDashboardSession();
+      window.dispatchEvent(new Event("mentorlagbe:session-updated"));
+      const session = await Promise.race([
+        refresh(),
+        new Promise((_, reject) =>
+          window.setTimeout(
+            () => reject(new Error("Could not load your session, please try again")),
+            8000,
+          ),
+        ),
+      ]);
+      const user = session?.user;
+      if (!user?.role) {
+        throw new Error("Could not load your session, please try again");
+      }
       const destination = dashboardPaths[user.role];
       if (!destination) {
         throw new Error("Your account does not have a supported role.");
       }
 
       succeeded = true;
-      window.dispatchEvent(
-        new CustomEvent("mentorlagbe:session-updated", { detail: { user } }),
-      );
       setPendingAction("redirect");
       const message = isSignUp
         ? "Your account is ready. Opening your dashboard…"
