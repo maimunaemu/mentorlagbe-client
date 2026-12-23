@@ -419,6 +419,10 @@ a {
   animation: subject-marquee 42s linear infinite;
 }
 
+.subject-marquee-sequence {
+  min-width: 100vw;
+}
+
 .subject-marquee:hover .subject-marquee-track,
 .subject-marquee:focus-within .subject-marquee-track {
   animation-play-state: paused;
@@ -447,6 +451,14 @@ a {
   .subject-marquee-track {
     animation: none !important;
     transform: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .subject-marquee-sequence {
+    min-width: 0;
+    flex-wrap: wrap;
   }
 
   .book-glow-layer,

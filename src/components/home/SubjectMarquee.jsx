@@ -11,7 +11,7 @@ const subjects = [
 
 function SubjectTrack() {
   return (
-    <div className="flex w-max items-center gap-3 px-3">
+    <div className="subject-marquee-sequence flex w-max items-center justify-around gap-3 px-3">
       {subjects.map((subject) => (
         <span
           key={subject}
