@@ -193,10 +193,16 @@ export async function getDashboardStatistics(role, accessToken) {
   return payload.data;
 }
 
-export async function getDashboardRecords(accessToken, path, collectionKey) {
+export async function getDashboardRecords(
+  accessToken,
+  path,
+  collectionKey,
+  { page, includePagination = false } = {},
+) {
+  const requestPath = page ? `${path}?page=${encodeURIComponent(page)}` : path;
   let response;
   try {
-    response = await fetch(`${getApiBaseUrl()}${path}`, {
+    response = await fetch(`${getApiBaseUrl()}${requestPath}`, {
       cache: "no-store",
       credentials: "include",
       headers: {
@@ -235,7 +241,9 @@ export async function getDashboardRecords(accessToken, path, collectionKey) {
     );
   }
 
-  const records = Array.isArray(payload.data)
+  const records = Array.isArray(payload[collectionKey])
+    ? payload[collectionKey]
+    : Array.isArray(payload.data)
     ? payload.data
     : Array.isArray(payload.data?.[collectionKey])
       ? payload.data[collectionKey]
@@ -248,5 +256,14 @@ export async function getDashboardRecords(accessToken, path, collectionKey) {
     );
   }
 
-  return records;
+  if (!includePagination) return records;
+
+  return {
+    records,
+    page: Number.isSafeInteger(payload.page) ? payload.page : page ?? 1,
+    total: Number.isSafeInteger(payload.total) ? payload.total : records.length,
+    totalPages: Number.isSafeInteger(payload.totalPages)
+      ? payload.totalPages
+      : 1,
+  };
 }

@@ -20,6 +20,7 @@ export default function AdminUsersPage() {
       endpoint="/api/admin/users"
       collectionKey="users"
       fields={fields}
+      paginated
       emptyTitle="No user profiles found"
       emptyDescription="Registered user profiles will appear here when the service provides them."
     />

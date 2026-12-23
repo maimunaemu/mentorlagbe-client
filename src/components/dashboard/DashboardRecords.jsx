@@ -46,6 +46,7 @@ export function DashboardRecords({
   emptyDescription,
   actionHref,
   actionLabel,
+  paginated = false,
 }) {
   const { accessToken } = useDashboardSession();
   const router = useRouter();
@@ -53,13 +54,27 @@ export function DashboardRecords({
   const [status, setStatus] = useState("loading");
   const [errorMessage, setErrorMessage] = useState("");
   const [retryCount, setRetryCount] = useState(0);
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState({
+    page: 1,
+    total: 0,
+    totalPages: 1,
+  });
 
   useEffect(() => {
     let active = true;
-    getDashboardRecords(accessToken, endpoint, collectionKey)
-      .then((items) => {
+    getDashboardRecords(accessToken, endpoint, collectionKey, {
+      page: paginated ? page : undefined,
+      includePagination: paginated,
+    })
+      .then((result) => {
         if (!active) return;
-        setRecords(items);
+        if (paginated) {
+          setRecords(result.records);
+          setPagination(result);
+        } else {
+          setRecords(result);
+        }
         setStatus("ready");
       })
       .catch((error) => {
@@ -80,7 +95,20 @@ export function DashboardRecords({
     return () => {
       active = false;
     };
-  }, [accessToken, collectionKey, endpoint, retryCount, router]);
+  }, [accessToken, collectionKey, endpoint, page, paginated, retryCount, router]);
+
+  function changePage(nextPage) {
+    if (nextPage < 1 || nextPage > pagination.totalPages || nextPage === page) {
+      return;
+    }
+    setStatus("loading");
+    setPage(nextPage);
+  }
+
+  const pageNumbers = Array.from(
+    { length: pagination.totalPages },
+    (_, index) => index + 1,
+  );
 
   return (
     <section className="space-y-5">
@@ -143,29 +171,71 @@ export function DashboardRecords({
       )}
 
       {status === "ready" && records.length > 0 && (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {records.map((record, index) => (
-            <article
-              key={getRecordId(record, index)}
-              className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5 shadow-sm"
+        <div className="space-y-5">
+          <div className="grid gap-4 lg:grid-cols-2">
+            {records.map((record, index) => (
+              <article
+                key={getRecordId(record, index)}
+                className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5 shadow-sm"
+              >
+                <dl className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                  {fields.map((field) => (
+                    <div key={field.key} className="min-w-0">
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+                        {field.label}
+                      </dt>
+                      <dd className="mt-1 break-words text-sm font-medium text-[var(--charcoal)]">
+                        {formatField(readField(record, field.key), field.format)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>
+          {paginated && pagination.totalPages > 1 && (
+            <nav
+              aria-label={`${title} pagination`}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-4"
             >
-              <dl className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
-                {fields.map((field) => (
-                  <div key={field.key} className="min-w-0">
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-                      {field.label}
-                    </dt>
-                    <dd className="mt-1 break-words text-sm font-medium text-[var(--charcoal)]">
-                      {formatField(
-                        readField(record, field.key),
-                        field.format,
-                      )}
-                    </dd>
-                  </div>
+              <p className="text-sm text-[var(--muted)]">
+                Page {pagination.page} of {pagination.totalPages} · {pagination.total} users
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={page === 1}
+                  onClick={() => changePage(page - 1)}
+                >
+                  Previous
+                </Button>
+                {pageNumbers.map((pageNumber) => (
+                  <button
+                    key={pageNumber}
+                    type="button"
+                    aria-current={pageNumber === page ? "page" : undefined}
+                    onClick={() => changePage(pageNumber)}
+                    className={`size-10 rounded-full text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
+                      pageNumber === page
+                        ? "bg-[var(--brand-primary)] text-white"
+                        : "border border-[var(--border)] text-[var(--charcoal)] hover:bg-[var(--surface)]"
+                    }`}
+                  >
+                    {pageNumber}
+                  </button>
                 ))}
-              </dl>
-            </article>
-          ))}
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={page === pagination.totalPages}
+                  onClick={() => changePage(page + 1)}
+                >
+                  Next
+                </Button>
+              </div>
+            </nav>
+          )}
         </div>
       )}
     </section>

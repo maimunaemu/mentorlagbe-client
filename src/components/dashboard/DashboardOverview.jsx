@@ -144,34 +144,26 @@ function formatCount(value) {
     : "Not available";
 }
 
-function formatRevenue(revenue) {
-  if (!Array.isArray(revenue)) return "Not available";
-  if (revenue.length === 0) return "0";
+function formatRevenue(amount, currency) {
+  if (typeof amount !== "number" || !Number.isFinite(amount)) {
+    return "Not available";
+  }
+  if (amount === 0) return "0";
 
-  return revenue
-    .map(({ currency, amountMinor }) => {
-      if (
-        typeof currency !== "string" ||
-        !/^[a-z]{3}$/i.test(currency) ||
-        typeof amountMinor !== "number" ||
-        !Number.isFinite(amountMinor)
-      ) {
-        return "Not available";
-      }
+  const currencyCode =
+    typeof currency === "string" && /^[a-z]{3}$/i.test(currency)
+      ? currency.toUpperCase()
+      : null;
+  if (!currencyCode) return String(amount);
 
-      const currencyCode = currency.toUpperCase();
-      try {
-        const formatter = new Intl.NumberFormat(undefined, {
-          style: "currency",
-          currency: currencyCode,
-        });
-        const fractionDigits = formatter.resolvedOptions().maximumFractionDigits;
-        return formatter.format(amountMinor / 10 ** fractionDigits);
-      } catch {
-        return `${currencyCode} ${amountMinor}`;
-      }
-    })
-    .join(" / ");
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency: currencyCode,
+    }).format(amount);
+  } catch {
+    return `${currencyCode} ${amount}`;
+  }
 }
 
 function getCardValue(key, data) {
@@ -181,7 +173,13 @@ function getCardValue(key, data) {
       : "Not available";
   }
   if (key === "totalStripeRevenue") {
-    return formatRevenue(data.totalStripeRevenue);
+    return formatRevenue(data.totalRevenue, data.currency);
+  }
+  if (key === "pendingTuitions") {
+    return formatCount(data.tuitions?.pending);
+  }
+  if (key === "approvedTuitions") {
+    return formatCount(data.tuitions?.approved);
   }
   return formatCount(data[key]);
 }
@@ -195,8 +193,8 @@ function getEmptyState(role, data) {
   }
   if (
     role === "admin" &&
-    data.pendingTuitions === 0 &&
-    data.approvedTuitions === 0
+    data.tuitions?.pending === 0 &&
+    data.tuitions?.approved === 0
   ) {
     return "There are no pending or approved tuition posts to review yet.";
   }

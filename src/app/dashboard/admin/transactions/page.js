@@ -6,11 +6,12 @@ export const metadata = {
 
 const fields = [
   { key: "userEmail", label: "Account" },
-  { key: "plan", label: "Plan" },
-  { key: "amountMinor", label: "Amount (minor units)" },
+  { key: "planName", label: "Plan" },
+  { key: "amount", label: "Amount" },
   { key: "currency", label: "Currency" },
-  { key: "status", label: "Payment status" },
-  { key: "createdAt", label: "Date", format: "date" },
+  { key: "paymentStatus", label: "Payment status" },
+  { key: "paidAt", label: "Payment Date", format: "date" },
+  { key: "transactionId", label: "Transaction ID" },
 ];
 
 export default function AdminTransactionsPage() {
@@ -18,8 +19,8 @@ export default function AdminTransactionsPage() {
     <DashboardRecords
       title="Transactions"
       description="Review payment records reported by the payment service."
-      endpoint="/api/admin/transactions"
-      collectionKey="transactions"
+      endpoint="/api/admin/payments"
+      collectionKey="payments"
       fields={fields}
       emptyTitle="No transaction records"
       emptyDescription="Payment records will appear here when the service provides them."
