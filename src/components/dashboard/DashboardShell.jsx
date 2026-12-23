@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { useAppSession } from "@/components/providers/SessionProvider";
 import { Logo } from "@/components/brand/Logo";
 import { Badge } from "@/components/ui/Primitives";
@@ -275,7 +276,10 @@ export function DashboardShell({ children }) {
   }, [redirectPath, router]);
 
   useEffect(() => {
-    if (status === "unauthenticated") router.replace("/sign-in");
+    if (status === "unauthenticated") {
+      toast.error("Please sign in to continue");
+      router.replace("/sign-in");
+    }
   }, [router, status]);
 
   if (status === "loading" || status === "unauthenticated" || redirectPath) {

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Primitives";
-import { getVerifiedDashboardSession } from "@/lib/dashboard-api";
+import { useAppSession } from "@/components/providers/SessionProvider";
 import { verifyProPayment } from "@/lib/payment-api";
 
 const dashboardPaths = {
@@ -15,26 +16,34 @@ const dashboardPaths = {
 
 export function PaymentSuccess() {
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const { status, accessToken, refresh } = useAppSession();
   const sessionId = searchParams.get("session_id");
   const [state, setState] = useState(sessionId ? "loading" : "error");
   const [message, setMessage] = useState(
     sessionId ? "" : "No checkout session was provided. If you completed payment, please check your dashboard or contact support.",
   );
-  const [user, setUser] = useState(null);
+  const [verifiedUser, setVerifiedUser] = useState(null);
+
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      toast.error("Please sign in to continue");
+      router.replace("/sign-in");
+    }
+  }, [router, status]);
 
   useEffect(() => {
     let active = true;
-    if (!sessionId) {
+    if (!sessionId || status !== "authenticated" || !accessToken) {
       return undefined;
     }
 
     async function verify() {
       try {
-        const session = await getVerifiedDashboardSession();
-        await verifyProPayment(session.accessToken, sessionId);
-        const refreshed = await getVerifiedDashboardSession();
+        await verifyProPayment(accessToken, sessionId);
+        const refreshed = await refresh();
         if (!active) return;
-        setUser(refreshed.user);
+        setVerifiedUser(refreshed.user);
         if (typeof window !== "undefined") {
           window.dispatchEvent(
             new CustomEvent("mentorlagbe:profile-updated", { detail: { user: refreshed.user } }),
@@ -56,9 +65,19 @@ export function PaymentSuccess() {
     return () => {
       active = false;
     };
-  }, [sessionId]);
+  }, [accessToken, refresh, sessionId, status]);
 
-  const dashboardHref = user ? dashboardPaths[user.role] || "/dashboard" : "/dashboard";
+  const dashboardHref = verifiedUser ? dashboardPaths[verifiedUser.role] || "/dashboard" : "/dashboard";
+
+  if (status !== "authenticated") {
+    return (
+      <main className="bg-[var(--surface)] py-page sm:py-page-lg">
+        <div className="container-shell max-w-xl">
+          <p role="status" className="text-center text-sm text-[var(--muted)]">Verifying your sessionâ€¦</p>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="bg-[var(--surface)] py-page sm:py-page-lg">
@@ -75,7 +94,7 @@ export function PaymentSuccess() {
               <Badge variant="warning">Pro</Badge>
               <h1 className="mt-4 font-heading text-2xl font-bold text-[var(--charcoal)]">You&apos;re now on the Pro plan</h1>
               <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-                Payment verified successfully. Your {user?.role === "tutor" ? "Pro Tutor" : user?.role === "student" ? "Pro Student" : "Pro"} plan is now active.
+                Payment verified successfully. Your {verifiedUser?.role === "tutor" ? "Pro Tutor" : verifiedUser?.role === "student" ? "Pro Student" : "Pro"} plan is now active.
               </p>
               <Button href={dashboardHref} className="mt-6 w-full">Go to Dashboard</Button>
             </>
