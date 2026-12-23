@@ -340,11 +340,12 @@ export function AuthForm({ mode }) {
     setNotice(null);
 
     try {
+      const clientOrigin = window.location.origin;
       const request = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard",
-        newUserCallbackURL: "/dashboard",
-        errorCallbackURL: `${isSignUp ? "/sign-up" : "/sign-in"}?authError=google`,
+        callbackURL: new URL("/dashboard", clientOrigin).toString(),
+        newUserCallbackURL: new URL("/dashboard", clientOrigin).toString(),
+        errorCallbackURL: new URL("/sign-in?error=google", clientOrigin).toString(),
         ...(isSignUp ? { additionalData: { role } } : {}),
       });
 
@@ -386,9 +387,14 @@ export function AuthForm({ mode }) {
         : googleStatus === "checking"
           ? "Checking Google sign-in availability…"
           : null;
+  useEffect(() => {
+    if (searchParams.get("error") === "google" && !authErrorDismissed) {
+      toast.error("Google authentication could not be completed. Try again or use email and password.");
+    }
+  }, [authErrorDismissed, searchParams]);
   const visibleNotice =
     notice ||
-    (searchParams.get("authError") === "google" && !authErrorDismissed
+    (searchParams.get("error") === "google" && !authErrorDismissed
       ? {
           type: "error",
           message:
