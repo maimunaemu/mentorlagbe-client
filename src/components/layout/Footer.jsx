@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { CurrentYear } from "@/components/layout/CurrentYear";
+import { RoleAwareCTA } from "@/components/auth/RoleAwareCTA";
 
 const footerLinks = [
   ["Browse Tuitions", "/tuitions"],
@@ -41,12 +42,12 @@ export function Footer() {
           <ul className="mt-4 space-y-3">
             {footerLinks.map(([label, href]) => (
               <li key={label}>
-                <Link
+                {label === "Become a Tutor" ? <RoleAwareCTA audience="tutor" label={label} variant="ghost" className="h-auto p-0 text-sm font-normal" /> : <Link
                   href={href}
                   className="text-sm text-[var(--muted)] transition hover:text-[var(--brand-primary)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
                 >
                   {label}
-                </Link>
+                </Link>}
               </li>
             ))}
           </ul>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FeaturedTuitions } from "@/components/tuition/FeaturedTuitions";
 import { HomePricing } from "@/components/home/HomePricing";
+import { RoleAwareCTA } from "@/components/auth/RoleAwareCTA";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ScrollReveal } from "@/components/home/ScrollReveal";
 import { SubjectMarquee } from "@/components/home/SubjectMarquee";
@@ -217,14 +218,13 @@ export default function Home() {
                   />
                 </svg>
               </Button>
-              <Button
-                href="/sign-up?role=tutor"
+              <RoleAwareCTA
+                audience="tutor"
+                label="Become a Tutor"
                 variant="secondary"
                 size="lg"
                 className="w-full !border-white/30 !bg-white/10 !text-white backdrop-blur-md hover:!bg-white/15 sm:w-auto"
-              >
-                Become a Tutor
-              </Button>
+              />
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-violet-100/80">
               <span className="inline-flex items-center gap-2">
@@ -464,19 +464,17 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[340px] lg:flex-col">
-              <Button
-                href="/sign-up?role=student"
+              <RoleAwareCTA
+                audience="student"
+                label="Join as Student"
                 className="home-shine bg-white !text-[#17113b] shadow-none hover:bg-[var(--lavender)]"
-              >
-                Join as Student
-              </Button>
-              <Button
-                href="/sign-up?role=tutor"
+              />
+              <RoleAwareCTA
+                audience="tutor"
+                label="Join as Tutor"
                 variant="secondary"
                 className="border-white/30 bg-transparent text-white hover:bg-white/10"
-              >
-                Join as Tutor
-              </Button>
+              />
             </div>
           </div>
         </Container>

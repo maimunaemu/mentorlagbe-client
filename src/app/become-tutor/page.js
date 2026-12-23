@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { RoleAwareCTA } from "@/components/auth/RoleAwareCTA";
 
 export const metadata = { title: "Become a Tutor" };
 
@@ -10,11 +11,9 @@ export default function BecomeTutorPage() {
         <h1 className="mt-4 text-page-title text-[var(--charcoal)]">
           Tutor registration is coming soon
         </h1>
-        <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--muted)]">
-          Account creation and tutor verification will be available once authentication onboarding is implemented.
-        </p>
+        <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--muted)]">Create a tutor account to share your expertise and post tuition opportunities.</p>
         <div className="mt-8">
-          <Button href="/tuitions" variant="secondary">Browse tuitions</Button>
+          <RoleAwareCTA audience="tutor" label="Join as a Tutor" />
         </div>
       </div>
     </main>
