@@ -14,6 +14,8 @@ import { toast } from "sonner";
 import { useAppSession } from "@/components/providers/SessionProvider";
 import { Logo } from "@/components/brand/Logo";
 import { Badge } from "@/components/ui/Primitives";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { authClient } from "@/lib/auth-client";
 
 const DashboardSessionContext = createContext(null);
 
@@ -243,8 +245,27 @@ export function DashboardShell({ children }) {
   const router = useRouter();
   const { status, user, accessToken, refresh, updateUser } = useAppSession();
   const session = status === "authenticated" ? { user, accessToken } : null;
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try { return window.localStorage.getItem("mentorlagbe:sidebar-collapsed") === "true"; } catch { return false; }
+  });
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    try { window.localStorage.setItem("mentorlagbe:sidebar-collapsed", String(sidebarCollapsed)); } catch {}
+  }, [sidebarCollapsed]);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => { if (event.key === "Escape") setMobileSidebarOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
+  async function handleSignOut() {
+    await authClient.signOut();
+    window.dispatchEvent(new Event("mentorlagbe:session-signed-out"));
+    router.push("/");
+  }
 
   const notifyProfileUpdated = useCallback((user) => {
     window.dispatchEvent(
@@ -342,7 +363,7 @@ export function DashboardShell({ children }) {
           <aside
             id="dashboard-sidebar"
             aria-label={`${roleTitle} dashboard sidebar`}
-            className={`fixed inset-y-0 left-0 z-50 w-[min(18rem,calc(100vw-2.5rem))] flex-col border-r border-[var(--border)] bg-[var(--surface-card)] p-4 shadow-xl transition-transform duration-200 md:static md:min-h-[65vh] md:shrink-0 md:translate-x-0 md:rounded-2xl md:border md:shadow-sm md:flex ${
+            className={`fixed inset-y-0 left-0 z-50 h-screen w-[min(18rem,calc(100vw-2.5rem))] flex-col overflow-y-auto border-r border-[var(--border)] bg-[var(--surface-card)] p-4 shadow-xl transition-[width,transform] duration-200 md:sticky md:top-5 md:h-[calc(100vh-2.5rem)] md:min-h-0 md:shrink-0 md:translate-x-0 md:rounded-2xl md:border md:shadow-sm md:flex ${
               mobileSidebarOpen
                 ? "flex translate-x-0"
                 : "hidden -translate-x-full"
@@ -374,6 +395,11 @@ export function DashboardShell({ children }) {
                 </svg>
               </button>
             </div>
+
+            {!sidebarCollapsed && <div className="mt-5 flex items-center gap-3 rounded-xl bg-[var(--surface)] p-3">
+              <ProfileAvatar user={profile} />
+              <div className="min-w-0"><p className="truncate text-sm font-semibold text-[var(--charcoal)]">{profile.name || profile.email}</p><p className="text-xs text-[var(--muted)]">{roleTitle}</p></div>
+            </div>}
 
             <p
               className={`mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--muted)] ${
@@ -431,11 +457,14 @@ export function DashboardShell({ children }) {
                   )}
                 </p>
               )}
+              <button type="button" onClick={handleSignOut} className="mt-3 flex min-h-10 w-full items-center rounded-xl px-3 text-sm font-semibold text-red-700 hover:bg-red-50" title="Sign out">
+                <span className="truncate">Sign Out</span>
+              </button>
             </div>
           </aside>
 
           <div className="min-w-0 flex-1">
-            <header className="flex min-h-[4.25rem] items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] px-3 shadow-sm sm:gap-3 sm:px-5">
+            <header className="sticky top-5 z-30 flex min-h-[4.25rem] items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 px-3 shadow-sm backdrop-blur sm:gap-3 sm:px-5">
               <button
                 type="button"
                 aria-label="Open dashboard menu"
@@ -492,6 +521,7 @@ export function DashboardShell({ children }) {
               </div>
 
               <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
+                <ThemeToggle />
                 <ProfileAvatar user={profile} />
                 <div className="min-w-0 max-w-[6.5rem] sm:max-w-40">
                   <p className="truncate text-xs font-semibold text-[var(--charcoal)] sm:text-sm">
