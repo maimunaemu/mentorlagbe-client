@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   DashboardAuthenticationError,
   getVerifiedDashboardSession,
@@ -15,10 +22,14 @@ export function SessionProvider({ children }) {
     accessToken: null,
     error: false,
   });
+  const retryCount = useRef(0);
+  const retryTimer = useRef(null);
+  const refreshRef = useRef(null);
 
   const refresh = useCallback(async () => {
     try {
       const session = await getVerifiedDashboardSession();
+      retryCount.current = 0;
       setState({
         status: "authenticated",
         user: session.user,
@@ -31,14 +42,26 @@ export function SessionProvider({ children }) {
         setState({ status: "unauthenticated", user: null, accessToken: null, error: false });
         return null;
       }
-      setState((current) => ({
-        ...current,
-        status: current.user ? "authenticated" : "loading",
-        error: true,
-      }));
-      throw error;
+      setState((current) => {
+        if (!current.user && retryCount.current < 3) {
+          retryCount.current += 1;
+          retryTimer.current = window.setTimeout(
+            () => void refreshRef.current?.(),
+            5000,
+          );
+        }
+        return {
+          ...current,
+          status: current.user ? "authenticated" : "unauthenticated",
+          error: true,
+        };
+      });
+      return null;
     }
   }, []);
+  useEffect(() => {
+    refreshRef.current = refresh;
+  }, [refresh]);
 
   const updateUser = useCallback((user) => {
     setState((current) => ({ ...current, status: "authenticated", user, error: false }));
@@ -54,6 +77,7 @@ export function SessionProvider({ children }) {
     window.addEventListener("mentorlagbe:session-signed-out", handleSignedOut);
     window.addEventListener("focus", handleFocus);
     return () => {
+      if (retryTimer.current) window.clearTimeout(retryTimer.current);
       window.removeEventListener("mentorlagbe:session-updated", handleSessionUpdated);
       window.removeEventListener("mentorlagbe:session-signed-out", handleSignedOut);
       window.removeEventListener("focus", handleFocus);

@@ -193,7 +193,7 @@ export function Navbar() {
   const router = useRouter();
   const [mobileMenu, setMobileMenu] = useState({ pathname, open: false });
   const mobileOpen = mobileMenu.pathname === pathname && mobileMenu.open;
-  const { status: sessionStatus, user: profile, refresh } = useAppSession();
+  const { status: sessionStatus, user: profile, error: sessionError, refresh } = useAppSession();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -272,11 +272,18 @@ export function Navbar() {
         <div className="hidden min-w-0 items-center justify-end gap-1 md:flex lg:gap-2">
           <ThemeToggle />
           {sessionStatus === "authenticated" && profile ? (
-            <AccountMenu
-              pathname={pathname}
-              profile={profile}
-              onSignOut={handleSignOut}
-            />
+            <div className="flex items-center gap-2">
+              {sessionError && (
+                <span className="text-[10px] text-[var(--muted)]" role="status">
+                  Account refresh unavailable
+                </span>
+              )}
+              <AccountMenu
+                pathname={pathname}
+                profile={profile}
+                onSignOut={handleSignOut}
+              />
+            </div>
           ) : sessionStatus === "loading" ? (
             <span
               role="status"
@@ -284,15 +291,6 @@ export function Navbar() {
             >
               Checking account…
             </span>
-          ) : sessionStatus === "error" ? (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => window.location.reload()}
-              className="px-2 text-xs"
-            >
-              Retry account check
-            </Button>
           ) : (
             <>
               <Button
@@ -367,13 +365,22 @@ export function Navbar() {
             </div>
             {sessionStatus === "authenticated" && profile ? (
               <div className="mt-4 border-t border-[var(--border)] pt-4">
+                {sessionError && (
+                  <p className="mb-2 text-xs text-[var(--muted)]" role="status">
+                    Account refresh unavailable. Your current session remains active.
+                  </p>
+                )}
                 <MobileAccountLinks
                   profile={profile}
                   onSignOut={handleSignOut}
                   onNavigate={closeMobileMenu}
                 />
               </div>
-            ) : sessionStatus === "guest" ? (
+            ) : sessionStatus === "loading" ? (
+              <p role="status" className="mt-4 text-sm text-[var(--muted)]">
+                Checking account…
+              </p>
+            ) : (
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <Button
                   href="/sign-in"
@@ -386,12 +393,6 @@ export function Navbar() {
                   Sign up
                 </Button>
               </div>
-            ) : (
-              <p role="status" className="mt-4 text-sm text-[var(--muted)]">
-                {sessionStatus === "checking"
-                  ? "Checking account…"
-                  : "Account status is unavailable. Refresh to try again."}
-              </p>
             )}
           </nav>
       </div>
