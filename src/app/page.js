@@ -13,9 +13,13 @@ import { Badge, Container, SectionHeading } from "@/components/ui/Primitives";
 const subjects = [
   {
     name: "Mathematics",
-    query: "Math",
+    query: "Mathematics",
     icon: "math",
     description: "Build problem-solving confidence, one concept at a time.",
+    detail: "From school basics to university-level problem solving.",
+    topics: ["Algebra", "Geometry", "Trigonometry", "Calculus", "Statistics"],
+    levels: ["Class 6-10", "SSC", "HSC", "A-Level", "University"],
+    featured: true,
     className: "col-span-2 row-span-1 md:row-span-2",
     tone: "from-violet-700 via-indigo-700 to-fuchsia-600 text-white",
   },
@@ -24,6 +28,8 @@ const subjects = [
     query: "Physics",
     icon: "physics",
     description: "Connect equations with the world around you.",
+    detail: "Build intuition from motion and forces to modern physics.",
+    topics: ["Mechanics", "Electricity", "Waves"],
     className: "col-span-2 md:col-span-2",
     tone: "from-blue-700 via-indigo-600 to-violet-600 text-white",
   },
@@ -56,6 +62,8 @@ const subjects = [
     query: "Accounting",
     icon: "accounting",
     description: "Practice with clear, step-by-step guidance.",
+    detail: "Work through concepts with practical examples and exercises.",
+    topics: ["Ledger", "Finance", "Costing"],
     className: "col-span-2 md:col-span-2",
     tone: "from-amber-100 via-orange-200 to-rose-200 text-slate-950",
   },
@@ -285,13 +293,52 @@ export default function Home() {
                   <p className="mt-1.5 max-w-sm text-xs leading-5 opacity-85 sm:text-sm">
                     {subject.description}
                   </p>
+                  {subject.detail && (
+                    <p className="mt-2 max-w-sm text-xs leading-5 opacity-85 sm:text-sm">
+                      {subject.detail}
+                    </p>
+                  )}
+                  {subject.topics && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {subject.topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="rounded-full border border-current/20 bg-white/10 px-2 py-1 text-[10px] font-semibold leading-none"
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {subject.levels && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {subject.levels.map((level) => (
+                        <span
+                          key={level}
+                          className="rounded-full border border-current/15 bg-black/10 px-2 py-1 text-[10px] font-semibold leading-none"
+                        >
+                          {level}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold">
-                    Explore subject
+                    {subject.featured
+                      ? `Browse ${subject.name} tuitions`
+                      : "Explore subject"}
                     <span aria-hidden="true" className="transition group-hover:translate-x-1">
                       →
                     </span>
                   </span>
                 </div>
+                {subject.featured && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-5 right-6 text-3xl font-semibold tracking-widest text-white/15"
+                  >
+                    π Σ ±
+                  </span>
+                )}
               </Link>
             ))}
           </ScrollReveal>
