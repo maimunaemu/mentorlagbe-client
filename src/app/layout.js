@@ -66,7 +66,9 @@ export default function RootLayout({ children }) {
                 <Navbar />
               </Suspense>
               <div className="flex-1">{children}</div>
-              <Footer />
+              <Suspense fallback={null}>
+                <Footer />
+              </Suspense>
             </SessionProvider>
           </ToastProvider>
         </ThemeProvider>
