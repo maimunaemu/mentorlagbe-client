@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { authClient } from "@/lib/auth-client";
+import { authClient, clearStoredAuthToken } from "@/lib/auth-client";
 import { Badge } from "@/components/ui/Primitives";
 import { useAppSession } from "@/components/providers/SessionProvider";
 
@@ -218,6 +218,7 @@ export function Navbar() {
   async function handleSignOut() {
     try {
       const result = await authClient.signOut();
+      clearStoredAuthToken();
       if (result.error) {
         throw new Error("We could not sign you out. Please try again.");
       }

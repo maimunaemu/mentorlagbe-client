@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { useAppSession } from "@/components/providers/SessionProvider";
 import { Logo } from "@/components/brand/Logo";
 import { Badge } from "@/components/ui/Primitives";
-import { authClient } from "@/lib/auth-client";
+import { authClient, clearStoredAuthToken } from "@/lib/auth-client";
 
 const DashboardSessionContext = createContext(null);
 
@@ -262,6 +262,7 @@ export function DashboardShell({ children }) {
 
   async function handleSignOut() {
     await authClient.signOut();
+    clearStoredAuthToken();
     window.dispatchEvent(new Event("mentorlagbe:session-signed-out"));
     router.push("/");
   }

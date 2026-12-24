@@ -1,4 +1,8 @@
-import { authClient } from "@/lib/auth-client";
+import {
+  authClient,
+  getAuthApiBaseUrl,
+  getStoredAuthToken,
+} from "@/lib/auth-client";
 
 const roles = new Set(["student", "tutor", "admin"]);
 
@@ -111,11 +115,17 @@ export async function moderateAdminTuition(accessToken, id, decision) {
 }
 
 async function getAccessToken() {
+  const storedAuthToken = getStoredAuthToken();
   const response = await fetch(`${getApiBaseUrl()}/api/auth/token`, {
     method: "GET",
     cache: "no-store",
     credentials: "include",
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+      ...(storedAuthToken
+        ? { Authorization: `Bearer ${storedAuthToken}` }
+        : {}),
+    },
   });
 
   if (response.status === 401) throw new DashboardAuthenticationError();
@@ -158,7 +168,20 @@ async function fetchUserProfile(accessToken) {
 }
 
 export async function getVerifiedDashboardSession() {
-  const sessionResult = await authClient.getSession();
+  let sessionResult = await authClient.getSession();
+  if ((!sessionResult.data?.user || sessionResult.error) && getStoredAuthToken()) {
+    const response = await fetch(`${getAuthApiBaseUrl()}/api/auth/get-session`, {
+      cache: "no-store",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${getStoredAuthToken()}`,
+      },
+    });
+    if (response.ok) {
+      sessionResult = { data: await response.json(), error: null };
+    }
+  }
   if (sessionResult.error) throw new DashboardApiError();
   if (!sessionResult.data?.user) throw new DashboardAuthenticationError();
 
