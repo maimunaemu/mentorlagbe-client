@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/Logo";
 import { authClient, getAuthApiBaseUrl } from "@/lib/auth-client";
 import { useAppSession } from "@/components/providers/SessionProvider";
 import { Button } from "@/components/ui/Button";
+import { SHOW_GOOGLE_AUTH } from "@/config/auth";
 
 const dashboardPaths = {
   student: "/dashboard/student",
@@ -608,6 +609,7 @@ export function AuthForm({ mode }) {
           </Button>
         </form>
 
+        {SHOW_GOOGLE_AUTH && <>
         <div className="my-5 flex items-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-[var(--border)]" />
           <span className="text-xs font-semibold tracking-[0.12em] text-[var(--muted)]">
@@ -637,6 +639,7 @@ export function AuthForm({ mode }) {
             {googleMessage}
           </p>
         )}
+        </>}
 
         <p className="mt-6 text-center text-sm text-[var(--muted)]">
           {isSignUp ? (
