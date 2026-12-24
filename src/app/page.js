@@ -259,13 +259,13 @@ export default function Home() {
           <ScrollReveal
             as="div"
             stagger
-            className="mt-9 grid auto-rows-[150px] grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6"
+            className="mt-9 grid auto-rows-auto grid-cols-2 items-stretch gap-4 md:grid-cols-4 lg:grid-cols-6"
           >
             {subjects.map((subject) => (
               <Link
                 key={subject.name}
                 href={`/tuitions?subject=${encodeURIComponent(subject.query)}`}
-                className={`home-bento-tile group relative isolate flex min-h-[150px] flex-col overflow-hidden rounded-3xl border border-white/30 bg-gradient-to-br p-5 shadow-sm sm:p-6 ${subject.className} ${subject.tone}`}
+                className={`home-bento-tile group relative isolate flex min-h-[190px] flex-col overflow-hidden rounded-3xl border border-white/30 bg-gradient-to-br p-5 shadow-sm sm:min-h-[180px] sm:p-6 ${subject.className} ${subject.tone}`}
               >
                 <span
                   aria-hidden="true"
