@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function Logo({ compact = false }) {
+export function Logo({ compact = false, variant = "default" }) {
   return (
     <Link
       href="/"
@@ -29,8 +29,8 @@ export function Logo({ compact = false }) {
         </svg>
       </span>
       {!compact && (
-        <span className="text-lg font-bold tracking-[-0.03em] text-[var(--charcoal)]">
-          Mentor<span className="text-[var(--brand-primary)]">Lagbe</span>
+        <span className={`text-lg font-bold tracking-[-0.03em] ${variant === "onDark" ? "text-white" : "text-[var(--charcoal)]"}`}>
+          Mentor<span className={variant === "onDark" ? "text-amber-300" : "text-[var(--brand-primary)]"}>Lagbe</span>
         </span>
       )}
     </Link>

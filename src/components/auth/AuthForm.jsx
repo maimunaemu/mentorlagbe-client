@@ -410,8 +410,8 @@ export function AuthForm({ mode }) {
             aria-hidden="true"
             className="absolute -right-20 -top-20 size-72 rounded-full border-[40px] border-white/10"
           />
-          <div className="relative z-10 inline-flex w-fit rounded-xl bg-white px-4 py-3">
-            <Logo />
+          <div className="relative z-10 inline-flex w-fit rounded-xl border border-white/15 bg-white/10 px-4 py-3">
+            <Logo variant="onDark" />
           </div>
           <div className="relative z-10">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-lilac)]">
