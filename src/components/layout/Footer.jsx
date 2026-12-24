@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { CurrentYear } from "@/components/layout/CurrentYear";
 import { RoleAwareCTA } from "@/components/auth/RoleAwareCTA";
@@ -27,9 +26,6 @@ function SocialIcon({ label, children }) {
 }
 
 export function Footer() {
-  const pathname = usePathname();
-  if (pathname.startsWith("/dashboard")) return null;
-
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface-card)]">
       <div className="container-shell grid gap-8 py-12 sm:grid-cols-2 sm:py-14 lg:grid-cols-[1.3fr_.8fr_1fr] lg:gap-12">

@@ -348,7 +348,7 @@ export function DashboardShell({ children }) {
         updateDashboardUser,
       }}
     >
-      <div className="container-shell py-5 sm:py-7">
+      <div className="container-shell flex min-h-[calc(100vh-var(--navbar-height))] flex-col py-5 sm:py-7">
         {mobileSidebarOpen && (
           <button
             type="button"
@@ -358,7 +358,7 @@ export function DashboardShell({ children }) {
           />
         )}
 
-        <div className="flex min-h-[65vh] items-start gap-0 md:gap-5">
+        <div className="flex flex-1 items-start gap-0 md:gap-5">
           <aside
             id="dashboard-sidebar"
             aria-label={`${roleTitle} dashboard sidebar`}
