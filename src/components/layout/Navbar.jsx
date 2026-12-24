@@ -245,7 +245,7 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="container-shell grid min-h-18 grid-cols-[auto_1fr_auto] items-center gap-2 md:gap-3"
+        className="container-shell flex min-h-18 items-center justify-between gap-2 md:grid md:grid-cols-[auto_1fr_auto] md:gap-3"
       >
         <Logo />
 
