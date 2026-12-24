@@ -14,7 +14,6 @@ import { toast } from "sonner";
 import { useAppSession } from "@/components/providers/SessionProvider";
 import { Logo } from "@/components/brand/Logo";
 import { Badge } from "@/components/ui/Primitives";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
 
 const DashboardSessionContext = createContext(null);
@@ -521,7 +520,6 @@ export function DashboardShell({ children }) {
               </div>
 
               <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-                <ThemeToggle />
                 <ProfileAvatar user={profile} />
                 <div className="min-w-0 max-w-[6.5rem] sm:max-w-40">
                   <p className="truncate text-xs font-semibold text-[var(--charcoal)] sm:text-sm">
