@@ -16,11 +16,7 @@ const subjects = [
     query: "Mathematics",
     icon: "math",
     description: "Build problem-solving confidence, one concept at a time.",
-    detail: "From school basics to university-level problem solving.",
-    topics: ["Algebra", "Geometry", "Trigonometry", "Calculus", "Statistics"],
-    levels: ["Class 6-10", "SSC", "HSC", "A-Level", "University"],
-    featured: true,
-    className: "col-span-2 row-span-1 md:row-span-2",
+    topics: ["Algebra", "Geometry", "Calculus"],
     tone: "from-violet-700 via-indigo-700 to-fuchsia-600 text-white",
   },
   {
@@ -28,9 +24,7 @@ const subjects = [
     query: "Physics",
     icon: "physics",
     description: "Connect equations with the world around you.",
-    detail: "Build intuition from motion and forces to modern physics.",
-    topics: ["Mechanics", "Electricity", "Waves"],
-    className: "col-span-2 md:col-span-2",
+    topics: ["Mechanics", "Optics", "Electricity"],
     tone: "from-blue-700 via-indigo-600 to-violet-600 text-white",
   },
   {
@@ -38,7 +32,7 @@ const subjects = [
     query: "Programming",
     icon: "code",
     description: "Learn by making useful things.",
-    className: "col-span-1",
+    topics: ["Web", "Python", "DSA"],
     tone: "from-amber-300 via-orange-300 to-rose-300 text-slate-950",
   },
   {
@@ -46,7 +40,7 @@ const subjects = [
     query: "IELTS",
     icon: "language",
     description: "Prepare with a focused study plan.",
-    className: "col-span-1",
+    topics: ["Speaking", "Writing", "Listening"],
     tone: "from-pink-600 via-rose-600 to-fuchsia-600 text-white",
   },
   {
@@ -54,7 +48,7 @@ const subjects = [
     query: "Chemistry",
     icon: "chemistry",
     description: "Make the details easier to understand.",
-    className: "col-span-1",
+    topics: ["Organic", "Inorganic", "Physical"],
     tone: "from-emerald-700 via-teal-600 to-cyan-600 text-white",
   },
   {
@@ -62,9 +56,7 @@ const subjects = [
     query: "Accounting",
     icon: "accounting",
     description: "Practice with clear, step-by-step guidance.",
-    detail: "Work through concepts with practical examples and exercises.",
-    topics: ["Ledger", "Finance", "Costing"],
-    className: "col-span-2 md:col-span-2",
+    topics: ["Basics", "Costing", "Reporting"],
     tone: "from-amber-100 via-orange-200 to-rose-200 text-slate-950",
   },
   {
@@ -72,7 +64,7 @@ const subjects = [
     query: "English",
     icon: "english",
     description: "Strengthen communication through practical learning.",
-    className: "col-span-1",
+    topics: ["Grammar", "Reading", "Vocabulary"],
     tone: "from-sky-700 via-blue-700 to-indigo-700 text-white",
   },
   {
@@ -80,7 +72,7 @@ const subjects = [
     query: "Biology",
     icon: "biology",
     description: "Explore living systems with clear explanations.",
-    className: "col-span-1",
+    topics: ["Cells", "Genetics", "Ecology"],
     tone: "from-lime-100 via-emerald-200 to-teal-200 text-slate-950",
   },
 ];
@@ -267,39 +259,25 @@ export default function Home() {
           <ScrollReveal
             as="div"
             stagger
-            className="mt-9 grid auto-rows-auto grid-cols-2 items-stretch gap-4 md:grid-cols-4 lg:grid-cols-6"
+            className="mt-9 grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {subjects.map((subject) => (
               <Link
                 key={subject.name}
                 href={`/tuitions?subject=${encodeURIComponent(subject.query)}`}
-                className={`home-bento-tile group relative isolate flex min-h-[190px] flex-col overflow-hidden rounded-3xl border border-white/30 bg-gradient-to-br p-5 shadow-sm sm:min-h-[180px] sm:p-6 ${subject.className} ${subject.tone}`}
+                className={`home-bento-tile group relative isolate flex h-full flex-col rounded-3xl border border-white/30 bg-gradient-to-br p-5 shadow-sm sm:p-6 ${subject.tone}`}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-7 -top-8 size-28 rounded-full border-[18px] border-current/10"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-12 right-10 size-28 rounded-full border-[16px] border-current/10"
-                />
-                <span className="relative grid size-11 place-items-center rounded-xl border border-current/15 bg-white/15 backdrop-blur-sm">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-current/15 bg-gradient-to-br from-white/25 to-white/10 backdrop-blur-sm">
                   <SubjectIcon name={subject.icon} />
                 </span>
-                <div className="relative mt-auto pt-6">
+                <div className="flex flex-1 flex-col pt-6">
                   <h3 className="font-heading text-lg font-bold leading-tight">
                     {subject.name}
                   </h3>
                   <p className="mt-1.5 max-w-sm text-xs leading-5 opacity-85 sm:text-sm">
                     {subject.description}
                   </p>
-                  {subject.detail && (
-                    <p className="mt-2 max-w-sm text-xs leading-5 opacity-85 sm:text-sm">
-                      {subject.detail}
-                    </p>
-                  )}
-                  {subject.topics && (
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                       {subject.topics.map((topic) => (
                         <span
                           key={topic}
@@ -309,36 +287,13 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
-                  )}
-                  {subject.levels && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {subject.levels.map((level) => (
-                        <span
-                          key={level}
-                          className="rounded-full border border-current/15 bg-black/10 px-2 py-1 text-[10px] font-semibold leading-none"
-                        >
-                          {level}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold">
-                    {subject.featured
-                      ? `Browse ${subject.name} tuitions`
-                      : "Explore subject"}
+                  <span className="mt-auto inline-flex items-center gap-1 pt-6 text-xs font-bold">
+                    Browse tuitions
                     <span aria-hidden="true" className="transition group-hover:translate-x-1">
                       →
                     </span>
                   </span>
                 </div>
-                {subject.featured && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-5 right-6 text-3xl font-semibold tracking-widest text-white/15"
-                  >
-                    π Σ ±
-                  </span>
-                )}
               </Link>
             ))}
           </ScrollReveal>
